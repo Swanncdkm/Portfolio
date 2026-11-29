@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ecd08a"/>
+      <stop offset="1" stop-color="#7d6223"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="#0f0a0b" stroke="url(#g)" stroke-width="3"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#c19a3e" stroke-opacity=".5" stroke-width="1"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="url(#g)">SC</text>
+</svg>

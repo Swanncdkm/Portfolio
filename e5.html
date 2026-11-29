@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Épreuve E5 · Swann Couppé</title>
+  <meta name="description" content="Épreuve E5 du BTS SIO — Support et mise à disposition de services informatiques : présentation et documents du projet de migration d'Acronis vers Microsoft Defender, par Swann Couppé.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/deck.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body data-page="e5">
+  <header class="site-header" id="site-header"></header>
+
+  <main id="contenu" class="container">
+    <section class="page-hero">
+      <div class="intro">
+        <p class="kicker">Bloc 1 · Épreuve professionnelle</p>
+        <h1>Épreuve E5</h1>
+        <p class="subtitle">Support et mise à disposition de services informatiques</p>
+        <p class="lead">
+          L'épreuve E5 évalue les compétences du bloc 1, communes aux options SISR et SLAM.
+          Ma réalisation : la migration de la protection des 240 postes d'Agiléva,
+          d'Acronis Cyber Protect vers Microsoft Defender, menée en alternance du 11 septembre au 16 octobre 2026.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#presentation">Voir la présentation</a>
+          <a class="btn btn-ghost" href="#documents">Documents du projet</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="presentation">
+      <h2 class="section-title">Présentation</h2>
+      <p class="section-lead">
+        Le support de mon oral, avec le commentaire de chaque diapositive. Naviguez avec les flèches
+        du clavier, les boutons ou la barre de progression ; cliquez sur une capture pour l'agrandir.
+      </p>
+
+      <div class="deck" data-deck>
+        <div class="deck-stage">
+
+          <!-- 1 · Couverture -->
+          <section class="slide slide-cover" data-titre="Introduction">
+            <div class="sl-cover">
+              <div>
+                <p class="sl-kicker">BTS SIO · Option SISR · Session 2027</p>
+                <h3 class="sl-title">Épreuve E5</h3>
+                <p class="sl-sub">Support et mise à disposition de services informatiques</p>
+                <p class="sl-cover-name">Swann Couppé</p>
+                <p class="sl-cover-role">Technicien support informatique en alternance</p>
+                <span class="sl-pill"><i data-ico="shield"></i>Migration de 240 postes d'Acronis vers Microsoft Defender</span>
+              </div>
+              <div class="sl-logo">
+                <img src="assets/img/e5/logo-agileva-blanc.png" alt="Agileva">
+                <div>
+                  <p class="sl-p"><b>Alternance chez Agileva</b></p>
+                  <p class="sl-small">Cabinet d'expertise-comptable<br>Service informatique · pôle support</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Bonjour. Je m'appelle Swann Couppé, je suis technicien support informatique en alternance chez Agileva, un cabinet d'expertise-comptable. Je vais d'abord vous présenter l'entreprise et mes missions de l'année. Ensuite, le projet que j'ai mené : remplacer la protection de nos 240 ordinateurs, Acronis, par Microsoft Defender. Je terminerai par ma veille et mon bilan.</p>
+            </div>
+          </section>
+
+          <!-- 2 · Agileva -->
+          <section class="slide" data-titre="Agileva, cabinet d'expertise-comptable" hidden>
+            <div>
+              <p class="sl-kicker">01 · L'entreprise</p>
+              <h3 class="sl-title">Agileva, cabinet d'expertise-comptable</h3>
+              <p class="sl-sub">« L'expertise-comptable, les services en + »</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-stats" style="grid-template-columns: repeat(4, 1fr)">
+                <div class="sl-stat"><b>~200</b><span>salariés</span></div>
+                <div class="sl-stat"><b>240</b><span>postes Windows</span></div>
+                <div class="sl-stat"><b>7</b><span>services métier</span></div>
+                <div class="sl-stat"><b>14</b><span>au service informatique</span></div>
+              </div>
+              <div class="sl-row" style="grid-template-columns: 1fr 1fr">
+                <div class="sl-card">
+                  <p class="sl-h">Un environnement 100 % Microsoft</p>
+                  <div class="sl-chips">
+                    <span class="sl-chip"><i data-ico="server"></i>Active Directory</span>
+                    <span class="sl-chip"><i data-ico="cloud"></i>Microsoft Intune</span>
+                    <span class="sl-chip"><i data-ico="id"></i>Microsoft Entra ID</span>
+                    <span class="sl-chip"><i data-ico="grid"></i>Microsoft 365</span>
+                  </div>
+                </div>
+                <div class="sl-card">
+                  <p class="sl-h">Le service informatique</p>
+                  <dl class="sl-defs">
+                    <div><dt class="sl-gold">Support · 7</dt><dd><span class="sl-gold">mon équipe</span></dd></div>
+                    <div><dt>Développement · 4</dt><dd>applications internes</dd></div>
+                    <div><dt>Réseau · 2</dt><dd>administrateurs</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Agileva est un cabinet d'expertise-comptable d'environ 200 salariés, répartis en sept services, avec 240 ordinateurs sous Windows. Tout l'environnement est Microsoft : Active Directory pour les comptes, Intune pour gérer les postes à distance, Microsoft 365 pour la bureautique.</p>
+              <p>Le service informatique compte quatorze personnes. Je fais partie du support, l'équipe qui aide les utilisateurs au quotidien.</p>
+            </div>
+          </section>
+
+          <!-- 3 · Missions -->
+          <section class="slide" data-titre="Mes missions de l'année" hidden>
+            <div>
+              <p class="sl-kicker">02 · Mes missions</p>
+              <h3 class="sl-title">Mes missions de l'année</h3>
+              <p class="sl-sub">Trois missions, et celle qui est devenue un projet</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-row sl-cols-3">
+                <div class="sl-card">
+                  <span class="sl-index is-big">01</span>
+                  <p class="sl-mission"><i data-ico="support"></i>Le ticketing</p>
+                </div>
+                <div class="sl-card">
+                  <span class="sl-index is-big">02</span>
+                  <p class="sl-mission"><i data-ico="server"></i>La gestion du parc</p>
+                </div>
+                <div class="sl-card sl-card-gold">
+                  <span class="sl-index is-big">03</span>
+                  <p class="sl-mission"><i data-ico="shield"></i>La sécurité des postes</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Mon année tourne autour de trois missions : le ticketing, la gestion du parc et la sécurité des postes. C'est de la troisième qu'est né mon projet.</p>
+            </div>
+          </section>
+
+          <!-- 4 · Ticketing -->
+          <section class="slide" data-titre="Le ticketing avec Redmine" hidden>
+            <div>
+              <p class="sl-kicker">02 · Mes missions · 1/3</p>
+              <h3 class="sl-title">Le ticketing avec Redmine</h3>
+              <p class="sl-sub">Toutes les demandes au même endroit</p>
+            </div>
+            <div class="sl-body">
+              <ol class="sl-flow">
+                <li><span class="sl-num">1</span><span><b>Réception</b><small>la demande arrive</small></span></li>
+                <li><span class="sl-num">2</span><span><b>Analyse</b><small>quoi, quelle urgence</small></span></li>
+                <li><span class="sl-num">3</span><span><b>Traitement</b><small>ou transmission</small></span></li>
+                <li><span class="sl-num">4</span><span><b>Clôture</b><small>réponse à l'utilisateur</small></span></li>
+              </ol>
+              <div class="sl-row" style="grid-template-columns: 0.8fr 1.2fr">
+                <div class="sl-stat">
+                  <b>50 %</b><span>de mon temps</span>
+                  <p class="sl-p" style="margin-top: 0.8em">Comptes · postes · logiciels · impression</p>
+                </div>
+                <div class="sl-card">
+                  <p class="sl-h"><i data-ico="cycle"></i>Pourquoi tout tracer</p>
+                  <ul class="sl-list">
+                    <li>Savoir <b>qui a demandé quoi</b>, et quand</li>
+                    <li>Repérer ce qui revient, et <b>traiter la cause</b></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Au quotidien, la moitié de mon temps, c'est le support. Toutes les demandes passent par Redmine, notre outil de tickets. Une demande arrive, je regarde ce que c'est et si c'est urgent, je la traite ou je la transmets à la bonne personne, puis je la clôture en répondant à l'utilisateur.</p>
+              <p>Ça va du mot de passe oublié à l'imprimante en panne. Et tout tracer permet de repérer les problèmes qui reviennent, pour s'attaquer à leur cause.</p>
+            </div>
+          </section>
+
+          <!-- 5 · Parc -->
+          <section class="slide" data-titre="La gestion du parc informatique" hidden>
+            <div>
+              <p class="sl-kicker">02 · Mes missions · 2/3</p>
+              <h3 class="sl-title">La gestion du parc informatique</h3>
+              <p class="sl-sub">Deux volets : le logiciel et le matériel</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-row" style="grid-template-columns: 1fr 1fr">
+                <div class="sl-card">
+                  <p class="sl-h"><i data-ico="cloud"></i>Logiciel</p>
+                  <dl class="sl-defs">
+                    <div><dt>Active Directory</dt><dd>comptes et droits</dd></div>
+                    <div><dt>Microsoft Intune</dt><dd>état des postes</dd></div>
+                    <div><dt>Microsoft Entra ID</dt><dd>groupes d'appareils</dd></div>
+                  </dl>
+                </div>
+                <div class="sl-card">
+                  <p class="sl-h"><i data-ico="monitor"></i>Matériel</p>
+                  <dl class="sl-defs">
+                    <div><dt>Préparation</dt><dd>des nouveaux postes</dd></div>
+                    <div><dt>Remise</dt><dd>et prise en main</dd></div>
+                    <div><dt>Suivi</dt><dd>du stock</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <div class="sl-callout"><i data-ico="trend"></i><span>Ce travail m'a fait connaître <b>le parc en détail</b> : un atout pour le projet.</span></div>
+            </div>
+            <div class="slide-notes">
+              <p>Ma deuxième mission, c'est la gestion du parc. Côté logiciel, je gère les comptes et les droits dans Active Directory, et je suis l'état des postes dans Intune. Côté matériel, je prépare les nouveaux ordinateurs, je les remets aux collaborateurs et je suis le stock.</p>
+              <p>C'est ce travail qui m'a fait connaître le parc en détail, et ça m'a beaucoup servi pour le projet.</p>
+            </div>
+          </section>
+
+          <!-- 6 · Sécurité -->
+          <section class="slide" data-titre="La sécurité des postes" hidden>
+            <div>
+              <p class="sl-kicker">02 · Mes missions · 3/3</p>
+              <h3 class="sl-title">La sécurité des postes</h3>
+              <p class="sl-sub">Acronis Cyber Protect au quotidien</p>
+            </div>
+            <div class="sl-row" style="grid-template-columns: 1fr 1fr 1fr; flex: 1">
+              <figure class="sl-shot" style="--h: 24em">
+                <figcaption>Acronis : sauvegarde, antivirus, filtrage web</figcaption>
+                <img src="assets/img/e5/acronis-plan.png" alt="Agent Acronis Cyber Protect : modules sauvegarde, antivirus et filtrage d'URL">
+              </figure>
+              <div class="sl-card">
+                <p class="sl-h"><i data-ico="cycle"></i>Mon rôle</p>
+                <ol class="sl-steps-v">
+                  <li><span class="sl-num">1</span><span><b>Repérer</b> <small>les postes en défaut</small></span></li>
+                  <li><span class="sl-num">2</span><span><b>Rétablir</b> <small>la communication</small></span></li>
+                  <li><span class="sl-num">3</span><span><b>Relancer</b> <small>les sauvegardes</small></span></li>
+                </ol>
+              </div>
+              <div class="sl-card">
+                <p class="sl-h"><i data-ico="alert"></i>Trois problèmes qui revenaient</p>
+                <dl class="sl-defs is-stacked">
+                  <div><dt>Postes muets</dt><dd>après ~15 jours sans utilisation</dd></div>
+                  <div><dt>Sauvegardes en échec</dt><dd>sur ces mêmes postes</dd></div>
+                  <div><dt>Logiciel lourd</dt><dd>des postes ralentis</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Troisième mission : la sécurité des postes. La protection était assurée par Acronis, qui faisait à la fois la sauvegarde et l'antivirus. Mon rôle, c'était de surveiller la console et de remettre en route les postes en défaut.</p>
+              <p>Et trois problèmes revenaient sans cesse : des postes qui ne communiquaient plus après une quinzaine de jours sans être utilisés, des sauvegardes en échec sur ces mêmes postes, et un logiciel lourd qui ralentissait les machines.</p>
+            </div>
+          </section>
+
+          <!-- 7 · Le déclic -->
+          <section class="slide" data-titre="Le déclic : réparer ou remplacer ?" hidden>
+            <div>
+              <p class="sl-kicker">03 · Le projet</p>
+              <h3 class="sl-title">Le déclic&nbsp;: réparer ou remplacer&nbsp;?</h3>
+              <p class="sl-sub">Au bout d'un an, le problème n'était plus les postes, mais l'outil</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-row" style="grid-template-columns: 1.15fr 1fr">
+                <div class="sl-stack">
+                  <div class="sl-stats" style="grid-template-columns: repeat(3, auto); justify-content: start">
+                    <div class="sl-stat"><b>114</b><span>alertes</span></div>
+                    <div class="sl-stat"><b>22</b><span>sauvegardes en échec</span></div>
+                    <div class="sl-stat"><b>9</b><span>postes invisibles</span></div>
+                  </div>
+                  <figure class="sl-shot" style="--h: 14em">
+                    <figcaption>La console Acronis : des postes utilisés tous les jours, qu'elle ne voyait plus</figcaption>
+                    <img src="assets/img/e5/acronis-alertes.png" alt="Console Acronis : 114 alertes actives, dont 22 échecs de sauvegarde et 9 machines hors connexion depuis plus de 30 jours">
+                  </figure>
+                </div>
+                <div class="sl-card sl-card-gold">
+                  <p class="sl-h">Ma proposition</p>
+                  <p class="sl-p">Je réparais les mêmes postes, mois après mois.</p>
+                  <p class="sl-p" style="margin-top: 0.8em">J'ai proposé au DSI de <b>remplacer la solution</b> : le contrat Acronis arrivait à échéance.</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Au bout d'un an, j'ai fait le point dans la console : 114 alertes, 22 sauvegardes en échec, et 9 postes que la console ne voyait plus depuis un mois, alors qu'ils étaient utilisés tous les jours.</p>
+              <p>Et c'étaient souvent les mêmes : je les réparais, ils retombaient. J'ai compris que le problème ne venait pas des postes, mais de l'outil. Le contrat Acronis arrivait à échéance : j'ai proposé au DSI de le remplacer, et j'ai mené le projet.</p>
+            </div>
+          </section>
+
+          <!-- 8 · Choix -->
+          <section class="slide" data-titre="Le choix de la solution" hidden>
+            <div>
+              <p class="sl-kicker">03 · Le projet · étude</p>
+              <h3 class="sl-title">Le choix de la solution</h3>
+              <p class="sl-sub">Trois options, quatre critères fixés avant l'étude</p>
+            </div>
+            <div class="sl-body">
+              <table class="sl-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Critère</th>
+                    <th scope="col">A · Garder Acronis</th>
+                    <th scope="col" class="is-pick">B · Microsoft Defender</th>
+                    <th scope="col">C · Un autre éditeur</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Fonctionnalités</th><td><span class="sl-rate r-bon">Bon</span></td><td class="is-pick"><span class="sl-rate r-moyen">Moyen</span></td><td><span class="sl-rate r-bon">Bon</span></td></tr>
+                  <tr><th scope="row">Fiabilité</th><td><span class="sl-rate r-faible">Faible</span></td><td class="is-pick"><span class="sl-rate r-bon">Bon</span></td><td><span class="sl-rate r-moyen">Moyen</span></td></tr>
+                  <tr><th scope="row">Coût</th><td><span class="sl-rate r-moyen">Moyen</span></td><td class="is-pick"><span class="sl-rate r-bon">Bon</span></td><td><span class="sl-rate r-faible">Faible</span></td></tr>
+                  <tr><th scope="row">Gestion</th><td><span class="sl-rate r-moyen">Moyen</span></td><td class="is-pick"><span class="sl-rate r-bon">Bon</span></td><td><span class="sl-rate r-faible">Faible</span></td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th scope="row">Note pondérée / 5</th><td>2,6</td><td class="is-pick">4,4</td><td>2,9</td></tr>
+                </tfoot>
+              </table>
+              <p class="sl-callout"><span><b>Defender retenu :</b> déjà inclus dans notre abonnement Microsoft et géré depuis Intune. Son seul point faible : <b>il ne sauvegarde pas</b>.</span></p>
+            </div>
+            <div class="slide-notes">
+              <p>Avant de choisir, j'ai comparé trois options : garder Acronis, passer à Microsoft Defender, ou prendre un autre éditeur. J'ai fixé quatre critères avant de commencer, pour ne pas justifier après coup un choix déjà fait.</p>
+              <p>Acronis est complet, mais peu fiable, et c'est justement notre problème. Un autre éditeur, c'est un nouveau contrat à payer. Defender obtient la meilleure note, 4,4 sur 5 : il est intégré à Windows, déjà compris dans notre abonnement Microsoft 365, et il se gère depuis Intune, que l'équipe connaît. Son seul point faible : il ne fait pas de sauvegarde. J'y reviens.</p>
+            </div>
+          </section>
+
+          <!-- 9 · Paliers -->
+          <section class="slide" data-titre="La méthode : avancer par paliers" hidden>
+            <div>
+              <p class="sl-kicker">03 · Le projet · méthode</p>
+              <h3 class="sl-title">La méthode&nbsp;: avancer par paliers</h3>
+              <p class="sl-sub">Chaque palier validé avant d'ouvrir le suivant</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-row" style="grid-template-columns: 0.85fr 1.25fr">
+                <div class="sl-stack">
+                  <ol class="sl-ladder">
+                    <li style="--w: 46%"><span class="sl-num">01</span><b>3 postes de test</b></li>
+                    <li style="--w: 58%"><span class="sl-num">02</span><b>2 utilisateurs · sauvegarde</b></li>
+                    <li style="--w: 72%"><span class="sl-num">03</span><b>12 postes pilotes · 7 services</b></li>
+                    <li style="--w: 86%" class="is-key"><span class="sl-num">04</span><b>Feu vert du DSI · 8 octobre</b></li>
+                    <li style="--w: 100%"><span class="sl-num">05</span><b>4 lots · du 8 au 15 octobre</b></li>
+                  </ol>
+                  <p class="sl-small">Si le pilote échouait, les autres postes restaient sous Acronis, <b>donc protégés</b>.</p>
+                </div>
+                <figure class="sl-shot is-wide">
+                  <figcaption>Le suivi sur monday.com : des tests au dernier lot</figcaption>
+                  <img src="assets/img/e5/monday-paliers.png" alt="Tableau monday.com « Acronis To Defender » : tests, pilote, Go / No Go et les quatre lots, tous au statut Fait">
+                </figure>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Pour ne prendre aucun risque, j'ai avancé par paliers, du plus petit au plus grand. D'abord trois postes de test. Puis la sauvegarde, sur deux utilisateurs seulement, parce que ce sont des données comptables. Ensuite douze postes pilotes, un par service, avec une liste de contrôles et un procès-verbal de recette.</p>
+              <p>C'est seulement après le feu vert du DSI, le 8 octobre, que j'ai déployé le reste du parc, en quatre lots, jusqu'au 15 octobre. Tout était suivi sur monday.com. Et si le pilote avait échoué, les autres postes restaient sous Acronis, donc toujours protégés.</p>
+            </div>
+          </section>
+
+          <!-- 10 · Principe -->
+          <section class="slide" data-titre="Un groupe, aucune coupure" hidden>
+            <div>
+              <p class="sl-kicker">03 · Le projet · déploiement</p>
+              <h3 class="sl-title">Un groupe, aucune coupure</h3>
+              <p class="sl-sub">Ajouter un poste au groupe suffit : la bascule se fait toute seule</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-states">
+                <div class="sl-state">
+                  <p>1 · Avant</p>
+                  <ul><li>Acronis <span class="sl-badge b-on">actif</span></li><li>Defender <span class="sl-badge b-off">inactif</span></li></ul>
+                </div>
+                <div class="sl-arrow"><i data-ico="arrow"></i>ajout au groupe</div>
+                <div class="sl-state">
+                  <p>2 · Bascule</p>
+                  <ul><li>Defender <span class="sl-badge b-mid">surveille</span></li><li>Acronis <span class="sl-badge b-on">encore actif</span></li></ul>
+                </div>
+                <div class="sl-arrow"><i data-ico="arrow"></i>retrait d'Acronis</div>
+                <div class="sl-state is-target">
+                  <p>3 · Cible</p>
+                  <ul><li>Defender <span class="sl-badge b-on">actif</span></li><li>Acronis <span class="sl-badge b-off">retiré</span></li></ul>
+                </div>
+              </div>
+              <p class="sl-small"><b>Le poste n'est jamais sans protection.</b></p>
+              <figure class="sl-shot is-wide">
+                <figcaption>Les 7 stratégies de sécurité, créées une fois dans Intune et attachées au groupe</figcaption>
+                <img src="assets/img/e5/intune-strategies.png" alt="Intune : les sept stratégies Cfg-Win-MSDefender (pare-feu, EDR, contrôle de périphériques, antivirus, ASR, IA)">
+              </figure>
+            </div>
+            <div class="slide-notes">
+              <p>Le déploiement repose sur une idée simple. J'ai créé une seule fois sept stratégies de sécurité dans Intune, et je les ai attachées à un groupe. Pour protéger un poste avec Defender, il suffit de l'ajouter à ce groupe : tout le reste se fait automatiquement.</p>
+              <p>Et à aucun moment le poste ne reste sans protection. Tant qu'Acronis est là, Defender se met en retrait : il ne bloque pas, mais il surveille déjà. Quand je retire Acronis, Defender prend le relais tout seul.</p>
+            </div>
+          </section>
+
+          <!-- 11 · Sauvegarde -->
+          <section class="slide" data-titre="Le point dur : la sauvegarde" hidden>
+            <div>
+              <p class="sl-kicker">03 · Le projet · difficulté</p>
+              <h3 class="sl-title">Le point dur&nbsp;: la sauvegarde</h3>
+              <p class="sl-sub">Defender ne sauvegarde pas : j'ai développé la solution</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-callout"><i data-ico="alert"></i><span><b>Le besoin :</b> une vingtaine de postes sauvegardaient avec Acronis les données de Cegestion, le logiciel de facturation.</span></div>
+              <div>
+                <p class="sl-small" style="margin-bottom: 0.9em; letter-spacing: 0.1em; text-transform: uppercase">Ce que j'ai développé : le trajet d'une sauvegarde</p>
+                <ol class="sl-flow">
+                  <li><span class="sl-num"><i data-ico="folder"></i></span><span><b>C:\Cegestion</b><small>sur le poste</small></span></li>
+                  <li><span class="sl-num"><i data-ico="code"></i></span><span><b>Script PowerShell</b><small>déployé par Intune</small></span></li>
+                  <li><span class="sl-num"><i data-ico="archive"></i></span><span><b>Archive .zip</b><small>chaque jour</small></span></li>
+                  <li><span class="sl-num"><i data-ico="cloud"></i></span><span><b>OneDrive</b><small>de l'utilisateur</small></span></li>
+                </ol>
+              </div>
+              <p class="sl-small"><b>Écartées :</b> Azure Backup et Microsoft 365 Backup (payants), SharePoint, remédiations Intune (licence absente).</p>
+              <p class="sl-small"><span class="sl-gold">Limite assumée :</span> l'archive n'est pas chiffrée par le script, seule la protection de OneDrive s'applique.</p>
+            </div>
+            <div class="slide-notes">
+              <p>Le vrai point dur, c'était la sauvegarde. Une vingtaine de postes utilisaient Acronis pour sauvegarder les données de Cegestion, notre logiciel de facturation. Retirer Acronis sans solution, c'était perdre ces sauvegardes.</p>
+              <p>J'ai étudié quatre pistes, mais elles étaient payantes, sans intérêt, ou demandaient une licence que nous n'avons pas. J'ai donc écrit un script PowerShell, déployé par Intune, qui copie chaque jour ces données dans une archive, sur le OneDrive de l'utilisateur. Une limite que j'assume : cette archive n'est pas chiffrée par le script, seule la protection de OneDrive s'applique.</p>
+            </div>
+          </section>
+
+          <!-- 12 · Résultat -->
+          <section class="slide" data-titre="Le résultat : deux preuves" hidden>
+            <div>
+              <p class="sl-kicker">03 · Le projet · résultat</p>
+              <h3 class="sl-title">Le résultat&nbsp;: deux preuves</h3>
+              <p class="sl-sub">Le parc est sous Defender, plus aucun poste chez Acronis</p>
+            </div>
+            <div class="sl-body" style="gap: 1.6em">
+              <figure class="sl-shot is-wide">
+                <figcaption>Portail Defender · inventaire des appareils (vue filtrée sur 30 jours)</figcaption>
+                <img src="assets/img/e5/defender-inventaire.png" alt="Portail Microsoft Defender : inventaire des appareils, 209 appareils, 0 à risque élevé">
+              </figure>
+              <figure class="sl-shot is-wide">
+                <figcaption>Console Acronis · plus aucun poste rattaché, le contrat peut être arrêté</figcaption>
+                <img src="assets/img/e5/acronis-plans-zero.png" alt="Console Acronis : les deux plans de protection n'ont plus aucun poste rattaché">
+              </figure>
+              <p class="sl-banner"><span>Projet clos le <b>16 octobre 2026</b></span><span><b>240</b> postes sur 240</span><span><b>0</b> poste chez Acronis</span><span><b>2 563 € HT</b> économisés par an</span></p>
+            </div>
+            <div class="slide-notes">
+              <p>Le résultat se voit sur ces deux captures. En haut, le portail Defender : le parc apparaît dans l'inventaire, sans aucun poste à risque élevé. En bas, la console Acronis : plus aucun poste rattaché, le contrat peut être arrêté.</p>
+              <p>Le projet est clos le 16 octobre : les 240 postes sont sous Defender, sans acheter une seule licence. Et comme Acronis coûtait 0,89 € par poste et par mois, l'entreprise économise 2 563 € par an.</p>
+            </div>
+          </section>
+
+          <!-- 13 · Veille -->
+          <section class="slide" data-titre="Veille technologique" hidden>
+            <div>
+              <p class="sl-kicker">04 · Veille</p>
+              <h3 class="sl-title">Veille technologique</h3>
+              <p class="sl-sub">Suivre l'évolution des outils que j'ai déployés</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-row" style="grid-template-columns: 1fr 1.1fr">
+                <div class="sl-card">
+                  <p class="sl-h"><i data-ico="trend"></i>Ce que je suis</p>
+                  <dl class="sl-defs is-stacked">
+                    <div><dt class="sl-gold">La famille Defender</dt><dd>postes, messagerie, comptes, applications</dd></div>
+                    <div><dt>Defender XDR</dt><dd>relie les alertes entre elles</dd></div>
+                    <div><dt>Security Copilot</dt><dd>l'IA aide à analyser les incidents</dd></div>
+                  </dl>
+                </div>
+                <div class="sl-card sl-card-gold">
+                  <p class="sl-h"><i data-ico="rss"></i>Ma veille, dans Firefox : Feedbro</p>
+                  <p class="sl-p">Une <b>extension intégrée à Firefox</b> qui rassemble mes flux RSS au même endroit.</p>
+                  <ul class="sl-list" style="margin-top: 0.9em; gap: 0.5em">
+                    <li><b>7 sources</b> rangées par outil : Defender, Intune, Windows 11, PowerShell, sécurité</li>
+                    <li>Microsoft, IT-Connect en français, alertes du CERT-FR</li>
+                    <li>Un compteur dans Firefox signale les nouveaux articles</li>
+                  </ul>
+                  <a class="sl-link" href="https://addons.mozilla.org/fr/firefox/addon/feedbroreader/" target="_blank" rel="noopener">Feedbro sur addons.mozilla.org ↗</a>
+                </div>
+              </div>
+              <div class="sl-callout"><i data-ico="monitor"></i><span>Et toujours <b>un essai sur un poste isolé</b> avant de toucher au parc.</span></div>
+            </div>
+            <div class="slide-notes">
+              <p>Ma veille porte sur les outils que j'ai déployés. Defender est en fait une famille : notre projet couvre les postes, mais il existe aussi des versions pour la messagerie, les comptes et les applications. Je suis aussi deux évolutions : Defender XDR, qui relie les alertes entre elles, et Security Copilot, une intelligence artificielle qui aide à analyser les incidents.</p>
+              <p>Pour suivre tout ça, j'utilise Feedbro, une extension intégrée à Firefox qui rassemble mes sources au même endroit : les blogs de Microsoft, IT-Connect en français, et les alertes du CERT-FR, le service de l'État qui signale les failles de sécurité. Et avant d'appliquer une nouveauté, je la teste toujours sur un poste isolé.</p>
+            </div>
+          </section>
+
+          <!-- 14 · Bilan -->
+          <section class="slide" data-titre="Bilan" hidden>
+            <div>
+              <p class="sl-kicker">05 · Bilan</p>
+              <h3 class="sl-title">Bilan&nbsp;: les exigences tenues</h3>
+              <p class="sl-sub">Et ce que j'en retiens</p>
+            </div>
+            <div class="sl-row" style="grid-template-columns: 1fr 1fr; flex: 1">
+              <div class="sl-card">
+                <p class="sl-h">Les six exigences du cahier des charges</p>
+                <ul class="sl-checks">
+                  <li><i data-ico="check"></i>Les mêmes protections qu'Acronis</li>
+                  <li><i data-ico="check"></i>Aucun surcoût</li>
+                  <li><i data-ico="check"></i>Des sauvegardes sans interruption</li>
+                  <li><i data-ico="check"></i>Aucune coupure de protection</li>
+                  <li><i data-ico="check"></i>Aucun passage sur les postes</li>
+                  <li><i data-ico="check"></i>Une méthode reproductible</li>
+                </ul>
+              </div>
+              <div class="sl-stack">
+                <div class="sl-card">
+                  <p class="sl-h">Les compétences du bloc 1</p>
+                  <div class="sl-chips">
+                    <span class="sl-chip"><i data-ico="server"></i>Gérer le patrimoine</span>
+                    <span class="sl-chip"><i data-ico="support"></i>Répondre aux incidents</span>
+                    <span class="sl-chip"><i data-ico="project"></i>Travailler en mode projet</span>
+                    <span class="sl-chip"><i data-ico="shield"></i>Mettre un service à disposition</span>
+                  </div>
+                </div>
+                <div class="sl-card sl-card-gold" style="flex: 1">
+                  <p class="sl-h"><i data-ico="alert"></i>L'erreur qui m'a le plus appris</p>
+                  <p class="sl-p">Publiée en mode <b>Utilisateur</b>, l'application marchait sur mon poste, mais pas chez les autres. En mode <b>Système</b>, elle a marché partout.</p>
+                  <p class="sl-p" style="margin-top: 0.6em"><b class="sl-gold">Tester depuis le poste de l'utilisateur, pas depuis le mien.</b></p>
+                </div>
+              </div>
+            </div>
+            <p class="sl-banner"><span><b>Les limites assumées</b></span><span>serveurs et mobiles hors périmètre</span><span>archive non chiffrée</span><span>certaines règles encore en test</span></p>
+            <div class="slide-notes">
+              <p>Le cahier des charges fixait six exigences, qui servaient de critères de validation : elles sont toutes respectées. Sur les trente-deux tâches du projet, j'en ai mené dix-huit seul. Ce projet mobilise quatre compétences du bloc 1, de la gestion du patrimoine au travail en mode projet.</p>
+              <p>Je retiens surtout une erreur. J'avais publié l'application de sauvegarde en mode Utilisateur : elle marchait sur mon poste, parce que je suis administrateur, mais elle échouait chez tous les autres. Recréée en mode Système, elle a marché du premier coup. Depuis, je teste depuis le poste de l'utilisateur, pas depuis le mien.</p>
+              <p>Il reste des limites, que j'assume : les serveurs et les mobiles étaient hors périmètre, l'archive n'est pas chiffrée, et certaines règles de sécurité sont encore en test.</p>
+            </div>
+          </section>
+
+          <!-- 15 · Fin -->
+          <section class="slide slide-cover" data-titre="Merci de votre écoute" hidden>
+            <div class="sl-cover">
+              <div>
+                <p class="sl-kicker">Conclusion</p>
+                <h3 class="sl-title">Merci de votre écoute</h3>
+                <p class="sl-sub">Avez-vous des questions ?</p>
+                <p class="sl-cover-name">Swann Couppé</p>
+                <p class="sl-cover-role">Technicien support informatique en alternance · Agileva</p>
+                <span class="sl-pill"><i data-ico="trend"></i>Objectif : licence professionnelle systèmes et réseaux</span>
+              </div>
+              <div class="sl-stack">
+                <p class="sl-h">Le projet en quatre chiffres</p>
+                <div class="sl-stats sl-stats-2">
+                  <div class="sl-stat"><b>240/240</b><span>postes sous Defender</span></div>
+                  <div class="sl-stat"><b>0</b><span>poste chez Acronis</span></div>
+                  <div class="sl-stat"><b>2 563 €</b><span>économisés par an</span></div>
+                  <div class="sl-stat"><b>16/10</b><span>projet clos</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Pour conclure : les 240 postes sont protégés par Defender, plus aucun n'est chez Acronis, l'entreprise économise 2 563 euros par an, et le projet a été clos le 16 octobre. Pour la suite, je vise une licence professionnelle systèmes et réseaux. Merci de votre écoute, je suis prêt à répondre à vos questions.</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Compétences évaluées</h2>
+      <div class="comp-grid">
+        <article class="comp-card">
+          <span class="comp-code">B1.1</span>
+          <div>
+            <h3>Gérer le patrimoine informatique</h3>
+            <p>Recenser les ressources, gérer les sauvegardes et les habilitations, assurer la continuité de service.</p>
+          </div>
+        </article>
+        <article class="comp-card">
+          <span class="comp-code">B1.2</span>
+          <div>
+            <h3>Répondre aux incidents et aux demandes d'assistance et d'évolution</h3>
+            <p>Collecter, suivre et orienter les demandes, traiter les incidents et les demandes d'évolution.</p>
+          </div>
+        </article>
+        <article class="comp-card">
+          <span class="comp-code">B1.3</span>
+          <div>
+            <h3>Développer la présence en ligne de l'organisation</h3>
+            <p>Participer à la valorisation de l'image de l'organisation sur les médias numériques.</p>
+          </div>
+        </article>
+        <article class="comp-card">
+          <span class="comp-code">B1.4</span>
+          <div>
+            <h3>Travailler en mode projet</h3>
+            <p>Analyser les objectifs, planifier les activités et évaluer les indicateurs de suivi d'un projet.</p>
+          </div>
+        </article>
+        <article class="comp-card">
+          <span class="comp-code">B1.5</span>
+          <div>
+            <h3>Mettre à disposition des utilisateurs un service informatique</h3>
+            <p>Tester, déployer un service et accompagner les utilisateurs dans sa prise en main.</p>
+          </div>
+        </article>
+        <article class="comp-card">
+          <span class="comp-code">B1.6</span>
+          <div>
+            <h3>Organiser son développement professionnel</h3>
+            <p>Mettre en place son environnement d'apprentissage, assurer une veille et gérer son identité professionnelle.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="documents">
+      <h2 class="section-title">Documents du projet</h2>
+      <p class="section-lead">Les sept documents du projet, à lire directement ici. Chacun reste téléchargeable au format PDF.</p>
+      <!-- DOCS:START (généré par _docs/build_reader.py) -->
+      <div class="reader" data-reader>
+        <div class="reader-tabs" role="tablist" aria-label="Documents du projet">
+          <button type="button" role="tab" id="tab-dossier" aria-controls="doc-dossier" aria-selected="true"><span class="reader-tab-num">01</span><span class="reader-tab-label">Dossier E5</span><span class="reader-tab-meta">20 p.</span></button><button type="button" role="tab" id="tab-cadrage" aria-controls="doc-cadrage" aria-selected="false" tabindex="-1"><span class="reader-tab-num">02</span><span class="reader-tab-label">Note de cadrage</span><span class="reader-tab-meta">6 p.</span></button><button type="button" role="tab" id="tab-comparaison" aria-controls="doc-comparaison" aria-selected="false" tabindex="-1"><span class="reader-tab-num">03</span><span class="reader-tab-label">Comparaison</span><span class="reader-tab-meta">5 p.</span></button><button type="button" role="tab" id="tab-cahier" aria-controls="doc-cahier" aria-selected="false" tabindex="-1"><span class="reader-tab-num">04</span><span class="reader-tab-label">Cahier des charges</span><span class="reader-tab-meta">5 p.</span></button><button type="button" role="tab" id="tab-procedure" aria-controls="doc-procedure" aria-selected="false" tabindex="-1"><span class="reader-tab-num">05</span><span class="reader-tab-label">Procédure</span><span class="reader-tab-meta">3 p.</span></button><button type="button" role="tab" id="tab-exploitation" aria-controls="doc-exploitation" aria-selected="false" tabindex="-1"><span class="reader-tab-num">06</span><span class="reader-tab-label">Exploitation</span><span class="reader-tab-meta">6 p.</span></button><button type="button" role="tab" id="tab-retrait" aria-controls="doc-retrait" aria-selected="false" tabindex="-1"><span class="reader-tab-num">07</span><span class="reader-tab-label">Retrait d'Acronis</span><span class="reader-tab-meta">4 p.</span></button>
+        </div>
+        
+        <article class="reader-panel" role="tabpanel" id="doc-dossier" aria-labelledby="tab-dossier">
+          <header class="doc-cover">
+            <p class="doc-kicker">BTS SIO  ·  OPTION SISR  ·  ÉPREUVE E5</p>
+            <h3 class="doc-title">Migration de la protection des postes de travail</h3>
+            <p class="doc-subtitle">D'Acronis Cyber Protect vers Microsoft Defender for Endpoint, piloté avec Microsoft Intune</p>
+            <div class="doc-stats"><div><b>240</b><span>postes Windows</span></div><div><b>5</b><span>semaines</span></div><div><b>7</b><span>jalons de validation</span></div><div><b>0</b><span>coupure de protection</span></div></div>
+            <dl class="doc-meta-list"><div><dt>Candidat</dt><dd>Swann Couppé</dd></div><div><dt>Contexte</dt><dd>Réalisation professionnelle en entreprise</dd></div><div><dt>Période</dt><dd>Du 11 septembre au 16 octobre 2026</dd></div><div><dt>Pilotage</dt><dd>monday.com (board, Gantt, dépendances)</dd></div></dl>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e5/E5-Dossier-Migration-Acronis-Defender-Swann-Couppe.pdf" download="E5-Dossier-Migration-Acronis-Defender-Swann-Couppe.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">20 pages · 525 Ko</span>
+            </div>
+          </header>
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="Sommaire du document">
+              <details open>
+                <summary>Sommaire</summary>
+                <ol><li><a href="#dossier-s1"><span>1</span>Contexte et existant</a></li><li><a href="#dossier-s2"><span>2</span>Besoin, objectifs et contraintes</a></li><li><a href="#dossier-s3"><span>3</span>Étude comparative et choix de la solution</a></li><li><a href="#dossier-s4"><span>4</span>Architecture et principe de déploiement</a></li><li><a href="#dossier-s5"><span>5</span>Organisation et pilotage</a></li><li><a href="#dossier-s6"><span>6</span>Planning</a></li><li><a href="#dossier-s7"><span>7</span>Mise en œuvre technique</a></li><li><a href="#dossier-s8"><span>8</span>Tests et recette</a></li><li><a href="#dossier-s9"><span>9</span>Gestion des risques</a></li><li><a href="#dossier-s10"><span>10</span>Suivi, résultats et perspectives</a></li><li><a href="#dossier-s11"><span>11</span>Compétences du référentiel mobilisées</a></li><li><a href="#dossier-s12"><span>12</span>Conclusion</a></li><li><a href="#dossier-s13"><span>A</span>Annexe – Glossaire</a></li><li><a href="#dossier-s14"><span>B</span>Annexe – Liste des tâches</a></li><li><a href="#dossier-s15"><span>C</span>Annexe – Preuves d'exécution</a></li></ol>
+              </details>
+            </nav>
+            <div class="doc-body">
+<h4 class="doc-h1" id="dossier-s1"><span class="doc-num">1</span><span>Contexte et existant</span></h4>
+<p>L'entreprise dispose d'un parc de <b>240 postes de travail sous Windows</b>. Son système d'information repose sur les services Microsoft : les comptes et les groupes sont gérés dans <b>Microsoft Entra ID</b>, les postes sont administrés à distance avec <b>Microsoft Intune</b>.</p>
+<p>Les postes sont protégés par <b>Acronis Cyber Protect</b>, qui installe un agent sur chaque poste et dispose de sa propre console, séparée des outils Microsoft. Le plan de protection appliqué au parc comporte <b>trois modules</b> :</p>
+<div class="doc-table"><table><thead><tr><th>Module du plan Acronis</th><th>Ce qu'il fait</th></tr></thead><tbody><tr><td><b>Sauvegarde</b></td><td>Sauvegarde du poste, et des données de Cegestion (logiciel de facturation) sur 20 à 30 postes</td></tr><tr><td><b>Protection contre les virus et les malware</b></td><td>Antivirus du poste</td></tr><tr><td><b>Filtrage d'URL</b></td><td>Blocage des sites dangereux</td></tr></tbody></table></div>
+<h5 class="doc-h2">Les dysfonctionnements constatés</h5>
+<p>Au quotidien, trois problèmes reviennent :</p>
+<ul><li><b>Perte de communication :</b> lorsqu'un poste n'est pas utilisé pendant environ 15 jours, le service Acronis s'arrête ou ne répond plus. La console d'administration ne peut alors plus joindre le poste.</li><li><b>Sauvegardes en échec :</b> dans les mêmes conditions, les sauvegardes de ces postes échouent.</li><li><b>Consommation de ressources :</b> l'agent utilise beaucoup de mémoire vive (RAM), ce qui pèse sur les performances des postes.</li></ul>
+<p>Un poste qui ne communique plus avec la console n'est plus surveillé : le service informatique ne peut plus garantir qu'il est protégé, ni qu'il est sauvegardé. C'est ce constat qui est à l'origine du projet.</p>
+<p><b>Mon rôle :</b> technicien support informatique, je pilote ce projet de bout en bout, du cadrage jusqu'au bilan final.</p>
+<h4 class="doc-h1" id="dossier-s2"><span class="doc-num">2</span><span>Besoin, objectifs et contraintes</span></h4>
+<p>L'entreprise souhaite une protection <b>fiable</b>, <b>légère</b> et <b>gérée avec les outils Microsoft déjà en place</b> : une seule console d'administration, une détection et réponse aux menaces (EDR) et, si possible, la suppression d'une licence tierce.</p>
+<aside class="doc-callout is-info"><p><b>Objectif :</b> 100 % des 240 postes protégés par Microsoft Defender (antivirus actif et EDR) et Acronis retiré, sans aucune coupure de protection, au plus tard le <b>16 octobre 2026</b>.</p></aside>
+<h5 class="doc-h2">Les trois fonctions d'Acronis à remplacer</h5>
+<p>Le projet ne peut pas retirer Acronis sans remplacer ce qu'il apportait réellement. Chaque module du plan actuel a donc été traité séparément :</p>
+<div class="doc-table"><table><thead><tr><th>Fonction assurée par Acronis</th><th>Remplacement retenu</th><th>État</th></tr></thead><tbody><tr><td><b>Antivirus et anti-malware</b></td><td>Microsoft Defender Antivirus, complété par l'EDR</td><td>Réglé</td></tr><tr><td><b>Filtrage d'URL</b></td><td>Protection réseau et filtrage de contenu web de Defender</td><td>Réglé</td></tr><tr><td><b>Sauvegarde du poste</b></td><td>OneDrive (sauvegarde des dossiers connus de l'utilisateur)</td><td>Réglé</td></tr><tr><td><b>Sauvegarde de Cegestion (20 à 30 postes)</b></td><td>Sauvegarde développée en interne : PowerShell déployé en application Win32 Intune, dépôt dans OneDrive</td><td>Réglé</td></tr></tbody></table></div>
+<aside class="doc-callout is-ok"><p><b>Point ouvert au départ, réglé :</b> au cadrage, la sauvegarde de Cegestion n'avait pas de remplacement. La règle posée a été de ne pas basculer ces postes tant qu'une solution ne serait pas validée : Acronis y restait en place, et le projet avançait sur les autres. La solution a été développée en interne (étape 6) et ces postes ont été basculés comme les autres.</p></aside>
+<h5 class="doc-h2">Contraintes</h5>
+<ul><li><b>Délai :</b> 5 semaines, du 11 septembre au 16 octobre 2026, sans marge.</li><li><b>Continuité :</b> aucun poste ne doit rester sans protection pendant la bascule.</li><li><b>Utilisateurs :</b> pas d'interruption de travail, et une information avant chaque étape qui les concerne.</li><li><b>Sauvegarde :</b> aucune donnée sauvegardée aujourd'hui ne doit cesser de l'être.</li></ul>
+<h5 class="doc-h2">Périmètre</h5>
+<p>Le projet concerne les 240 postes Windows. Les serveurs et les appareils mobiles n'en font pas partie.</p>
+<h4 class="doc-h1" id="dossier-s3"><span class="doc-num">3</span><span>Étude comparative et choix de la solution</span></h4>
+<p>Le choix s'appuie sur quatre axes, définis à partir des problèmes constatés et des attentes du service informatique. Trois options sont comparées : <b>conserver Acronis</b>, passer à <b>Microsoft Defender</b>, ou changer pour un <b>autre éditeur</b> (ESET, Bitdefender…).</p>
+<div class="doc-table"><table><thead><tr><th>Axe</th><th>Ce que la solution doit garantir</th></tr></thead><tbody><tr><td><b>1 · Fonctions</b></td><td>Au minimum les trois modules d'Acronis utilisés aujourd'hui.</td></tr><tr><td><b>2 · Fiabilité</b></td><td>Plus de pertes de communication ni de plantages comme avec Acronis.</td></tr><tr><td><b>3 · Coût</b></td><td>Un coût inférieur à Acronis, sauf si la plus-value le justifie.</td></tr><tr><td><b>4 · Gestion</b></td><td>Une administration simple pour le service informatique.</td></tr></tbody></table></div>
+<h5 class="doc-h2">Axe 1 – Fonctions</h5>
+<p>Les trois modules utilisés trouvent leur équivalent chez Microsoft, et Defender apporte en plus l'<b>EDR</b> : là où l'antivirus bloque les menaces connues, l'EDR surveille le poste en continu, détecte les comportements suspects et permet de réagir à distance, par exemple en isolant un poste du réseau. Seule la sauvegarde de Cegestion reste à traiter (section 2).</p>
+<h5 class="doc-h2">Axe 2 – Fiabilité</h5>
+<ul><li><b>Plus d'agent tiers :</b> la protection Defender est intégrée à Windows 10 et 11 et mise à jour par Microsoft. Il n'y a plus de service externe susceptible de s'arrêter.</li><li><b>Communication directe avec le cloud :</b> chaque poste envoie ses informations au service Microsoft dès qu'il est connecté à Internet, sans serveur intermédiaire.</li><li><b>Problèmes détectés rapidement :</b> le portail Defender classe chaque poste selon son état (actif, inactif après 7 jours sans signal, mal configuré), ce qui rend visible le problème constaté avec Acronis.</li></ul>
+<h5 class="doc-h2">Axe 3 – Coût</h5>
+<div class="doc-table"><table><thead><tr><th>Abonnement</th><th>Édition de Defender</th><th>EDR</th></tr></thead><tbody><tr><td><b>Microsoft 365 Business Premium</b></td><td>Defender for Business (jusqu'à 300 utilisateurs), inclus</td><td>Oui</td></tr><tr><td><b>Microsoft 365 E3</b></td><td>Defender for Endpoint Plan 1, inclus</td><td>Non</td></tr><tr><td><b>Microsoft 365 E5</b></td><td>Defender for Endpoint Plan 2, inclus</td><td>Oui</td></tr><tr><td><b>Autre abonnement</b></td><td>Defender for Business seul : à partir de 2,60 € HT par utilisateur et par mois</td><td>Oui</td></tr></tbody></table></div>
+<p>Si l'abonnement inclut déjà Defender, la licence ne coûte rien de plus et l'arrêt du contrat Acronis est une économie directe. Sinon, l'offre seule revient à environ <b>6 240 € HT par an</b> pour 200 utilisateurs, à comparer au contrat Acronis. La licence se compte <b>par utilisateur et non par poste</b> : une licence couvre jusqu'à cinq appareils clients, si bien que les 200 licences du cabinet couvrent largement les 240 postes.</p>
+<aside class="doc-callout is-ok"><p><b>Économie réalisée :</b> le contrat Acronis revenait à <b>0,89 € HT par poste et par mois</b>. Sur les 240 postes du parc, son arrêt représente une <b>économie réalisée d'environ 2 563 € HT par an</b>. À ne pas confondre avec les 6 240 € ci-dessus, qui sont un <em>coût évité</em> : ce que Defender aurait coûté s'il avait fallu l'acheter.</p></aside>
+<h5 class="doc-h2">Axe 4 – Gestion</h5>
+<ul><li><b>Des outils déjà maîtrisés :</b> les réglages se font dans Intune et les groupes dans Entra ID.</li><li><b>Une seule console :</b> alertes, analyses et inventaire des postes sur security.microsoft.com, en français.</li><li><b>Aucun serveur à maintenir :</b> le service est hébergé par Microsoft et se met à jour automatiquement.</li></ul>
+<h5 class="doc-h2">Grille de décision</h5>
+<p>Chaque option reçoit une note de 1 à 5 par axe. Les axes ne pèsent pas tous pareil : les <b>fonctionnalités</b> et la <b>fiabilité</b> comptent pour 30 % chacune, puisque ce sont les raisons mêmes du projet ; le <b>coût</b> et la <b>gestion</b> pour 20 % chacun. La note finale est la moyenne pondérée.</p>
+<div class="doc-table"><table><thead><tr><th>Axe (poids)</th><th>A — Acronis conservé</th><th>B — Microsoft Defender</th><th>C — Autre éditeur</th></tr></thead><tbody><tr><td><b>Fonctionnalités 30 %</b></td><td><b>5</b> Toutes les fonctions, sauvegarde comprise</td><td><b>4</b> Protection complète et EDR, mais pas de sauvegarde</td><td><b>4</b> Fonctions de protection comparables</td></tr><tr><td><b>Fiabilité 30 %</b></td><td><b>1</b> Pertes de communication et sauvegardes en échec constatées</td><td><b>4</b> Intégré à Windows, liaison directe au cloud ; vérifié en recette</td><td><b>3</b> Nouvel agent tiers, fiabilité inconnue</td></tr><tr><td><b>Coût 20 %</b></td><td><b>2</b> 0,89 € HT par poste et par mois, en plus de Microsoft 365</td><td><b>5</b> Inclus dans l'abonnement déjà payé (sinon noté 3)</td><td><b>2</b> Licence en plus de Microsoft 365</td></tr><tr><td><b>Gestion 20 %</b></td><td><b>2</b> Console séparée des outils du quotidien</td><td><b>5</b> Intune et Entra ID, déjà utilisés</td><td><b>2</b> Nouvelle console à apprendre</td></tr><tr><td><b>Note pondérée / 5</b></td><td><b>2,6</b></td><td><b>4,4</b></td><td><b>2,9</b></td></tr></tbody></table></div>
+<p class="doc-note">Acronis reste la solution la plus complète — c'est la seule qui sauvegarde — mais elle est notée 1 sur l'axe qui a déclenché le projet. Defender obtient la meilleure note sur trois des quatre axes et ne descend jamais en dessous de 4. Même si Defender n'avait pas été inclus dans l'abonnement, sa note de coût serait tombée de 5 à 3 et il resterait en tête avec 4,0 sur 5.</p>
+<aside class="doc-callout is-info"><p><b>Décision :</b> Microsoft Defender est retenu, avec la meilleure note pondérée (<b>4,4 sur 5</b>). C'est la seule option sans point faible ; son unique réserve, l'absence de sauvegarde, est traitée par un développement interne.</p></aside>
+<h4 class="doc-h1" id="dossier-s4"><span class="doc-num">4</span><span>Architecture et principe de déploiement</span></h4>
+<p>Intune applique les stratégies de sécurité au groupe d'appareils, les postes remontent leurs informations au portail Defender, et Acronis disparaît à la fin du projet.</p>
+<figure class="doc-figure"><img src="assets/img/e5/docs/dossier-1.png" alt="Architecture cible. En pointillés : l'existant retiré en fin de projet." loading="lazy"><figcaption>Architecture cible. En pointillés : l'existant retiré en fin de projet.</figcaption></figure>
+<h5 class="doc-h2">Principe n° 1 : la sécurité est portée par un groupe</h5>
+<p>Toutes les stratégies de sécurité sont créées une seule fois, puis <b>affectées à un groupe d'appareils</b> : <b>INTU-Cfg-Win-MSDefender</b>. Déployer Defender sur un poste revient donc simplement à <b>ajouter ce poste au groupe</b> : il reçoit automatiquement l'ensemble des réglages. C'est ce qui permet d'avancer par étapes (3 postes, puis 15, puis la flotte) sans jamais retoucher la configuration.</p>
+<h5 class="doc-h2">Principe n° 2 : ne jamais laisser un poste sans protection</h5>
+<p>Quand un poste est relié à Defender alors qu'Acronis est encore installé, l'antivirus Microsoft se met automatiquement en <b>mode passif</b> : il ne bloque rien, mais l'EDR surveille déjà le poste, et Acronis reste l'antivirus principal. Dès qu'Acronis est désinstallé, Defender <b>redevient actif automatiquement</b>.</p>
+<figure class="doc-figure"><img src="assets/img/e5/docs/dossier-2.png" alt="Les trois états d'un poste pendant la migration." loading="lazy"><figcaption>Les trois états d'un poste pendant la migration.</figcaption></figure>
+<aside class="doc-callout is-warn"><p><b>Point de vigilance :</b> sur les versions récentes d'Acronis, l'agent est protégé contre la désinstallation. L'utilitaire de retrait est donc validé lors du test n° 1, avant tout déploiement.</p></aside>
+<h4 class="doc-h1" id="dossier-s5"><span class="doc-num">5</span><span>Organisation et pilotage</span></h4>
+<p>Le projet est découpé en <b>sept phases</b>, chacune fermée par un <b>jalon</b> de validation. Le déploiement est assuré par le <b>service support</b> ; la direction informatique n'intervient qu'aux jalons.</p>
+<h5 class="doc-h2">Qui fait quoi</h5>
+<div class="doc-table"><table><thead><tr><th>Rôle</th><th>Qui</th><th>Ce qu'il prend en charge</th></tr></thead><tbody><tr><td><b>Support (pilotage)</b></td><td>Moi</td><td>Pilotage du projet, planning et suivi, relevé de l'existant, communication aux utilisateurs, tests, recette, retrait d'Acronis, documentation</td></tr><tr><td><b>Support (technique)</b></td><td>Mon collègue</td><td>Création du groupe et des stratégies de sécurité, contrôles de sécurité du parc et de l'infrastructure, accès d'administration, accompagnement technique</td></tr><tr><td><b>DSI</b></td><td>Direction informatique</td><td>Validation des jalons : Go projet, Go / No Go du déploiement, clôture. Décisions sur les sauvegardes et le contrat Acronis</td></tr></tbody></table></div>
+<p>Le suivi se fait dans <b>monday.com</b> : une phase par groupe, et pour chaque tâche un responsable, un statut, des dates et un livrable. Les dépendances alimentent directement le diagramme de Gantt.</p>
+<h5 class="doc-h2">Jalons de validation</h5>
+<div class="doc-table"><table><thead><tr><th>Jalon</th><th>Date</th><th>Critère de validation</th></tr></thead><tbody><tr><td><b>0.4 Go projet</b></td><td>mer. 16/09</td><td>Solution validée, remplacements décidés</td></tr><tr><td><b>1.4 Prérequis validés</b></td><td>ven. 18/09</td><td>Postes dans Intune, groupes créés</td></tr><tr><td><b>2.5 Sécurités prêtes</b></td><td>mar. 29/09</td><td>Stratégies affectées au groupe</td></tr><tr><td><b>3.4 Tests concluants</b></td><td>ven. 02/10</td><td>Les 3 cas validés</td></tr><tr><td><b>4.4 Go / No Go déploiement</b></td><td>jeu. 08/10</td><td>Pilote concluant, déploiement décidé</td></tr><tr><td><b>5.6 100 % du parc sous Defender</b></td><td>ven. 16/10</td><td>Plus aucun poste actif sous Acronis</td></tr><tr><td><b>6.4 Clôture du projet</b></td><td>ven. 16/10</td><td>Documentation remise, bilan validé</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="dossier-s6"><span class="doc-num">6</span><span>Planning</span></h4>
+<p>Démarrage le vendredi 11 septembre, clôture le vendredi 16 octobre 2026 : 26 jours ouvrés, 29 tâches dont 7 jalons.</p>
+<figure class="doc-figure"><img src="assets/img/e5/docs/dossier-3.png" alt="Diagramme de Gantt (identique au tableau monday.com). Losanges : jalons. Zones grises : week-ends." loading="lazy"><figcaption>Diagramme de Gantt (identique au tableau monday.com). Losanges : jalons. Zones grises : week-ends.</figcaption></figure>
+<h4 class="doc-h1" id="dossier-s7"><span class="doc-num">7</span><span>Mise en œuvre technique</span></h4>
+<h5 class="doc-h2">Étape 1 – Préparer l'environnement</h5>
+<ul><li><b>Inventaire :</b> export des postes depuis Intune, contrôle de l'enrôlement et des versions de Windows. Windows 10 n'est plus supporté depuis le 14 octobre 2025, hors mises à jour de sécurité étendues.</li><li><b>Groupe de sécurité :</b> création dans Entra ID du groupe d'appareils <b>INTU-Cfg-Win-MSDefender</b> (type Sécurité, appartenance Affecté), qui portera toutes les stratégies.</li><li><b>Droits d'accès :</b> rôles dédiés dans le portail Defender ; le rôle Administrateur général est réservé aux urgences.</li></ul>
+<h5 class="doc-h2">Étape 2 – Relier Intune et Defender</h5>
+<p>Dans le portail Defender, on active l'option <b>Connexion Microsoft Intune</b> (Paramètres &gt; Points de terminaison &gt; Fonctionnalités avancées). Dans Intune, on active la connexion des appareils Windows (Sécurité du point de terminaison &gt; Microsoft Defender for Endpoint). L'état de la connexion doit passer à « Activé ».</p>
+<h5 class="doc-h2">Étape 3 – Créer les sécurités et les affecter au groupe</h5>
+<p>Sept stratégies ont été créées dans Intune, puis affectées au groupe. C'est le cœur du projet : une fois ce travail fait, le déploiement ne consiste plus qu'à ajouter des postes au groupe.</p>
+<div class="doc-table"><table><thead><tr><th>Stratégie Intune</th><th>Type</th><th>À quoi elle sert</th></tr></thead><tbody><tr><td><b>Cfg-Win-MSDefender-AV</b></td><td>Microsoft Defender Antivirus</td><td>Protection en temps réel, protection cloud, protection réseau</td></tr><tr><td><b>Cfg-Win-MSDefender-ASR</b></td><td>Attack Surface Reduction Rules</td><td>Blocage des comportements à risque (mode audit au départ)</td></tr><tr><td><b>Cfg-Win-MSDefender-EDR</b></td><td>Endpoint detection and response</td><td>Relier le poste au service Defender (intégration)</td></tr><tr><td><b>Cfg-Win-MSDefender-FW</b></td><td>Windows Firewall</td><td>Profils du pare-feu Windows (domaine, privé, public)</td></tr><tr><td><b>Cfg-Win-MSDefender-FW-Rules</b></td><td>Windows Firewall Rules</td><td>Règles de flux autorisés</td></tr><tr><td><b>Cfg-Win-MSDefender-CtrlPC</b></td><td>Device Control</td><td>Contrôle des périphériques (clés USB)</td></tr><tr><td><b>Cfg-Win-MSDefender-AI</b></td><td>Defender AI agent runtime</td><td>Analyse assistée des alertes</td></tr></tbody></table></div>
+<p class="doc-note">La protection contre les falsifications est activée en complément : elle empêche un utilisateur ou un logiciel malveillant de désactiver Defender.</p>
+<h5 class="doc-h2">Étape 4 – Retirer Acronis</h5>
+<ul><li>Le retrait se fait avec l'utilitaire de désinstallation d'Acronis utilisé par le service informatique.</li><li>Il est validé lors du test n° 1, pour vérifier qu'il passe bien la protection contre la désinstallation.</li><li>Il n'est lancé sur un poste qu'une fois Defender vérifié dessus.</li></ul>
+<h5 class="doc-h2">Étape 5 – Vérifier chaque poste</h5>
+<p>Sur un poste, la commande PowerShell suivante indique l'état de Defender :</p>
+<pre><code>Get-MpComputerStatus |
+  Select-Object AMRunningMode, RealTimeProtectionEnabled,
+                IsTamperProtected, AntivirusSignatureLastUpdated</code></pre>
+<p><b>AMRunningMode</b> affiche « Passive Mode » tant qu'Acronis est présent, puis « Normal » une fois Acronis retiré. Pour l'ensemble du parc, on utilise le rapport Intune « État de l'agent antivirus » et l'inventaire des appareils du portail Defender, qui donne pour chaque poste son état d'intégration et l'état de santé de son capteur.</p>
+<h5 class="doc-h2">Étape 6 – Remplacer la sauvegarde de Cegestion</h5>
+<p>C'est le seul point sur lequel Defender n'apporte pas de réponse : il protège, il ne sauvegarde pas. Une vingtaine de postes confiaient à Acronis les données de <b>Cegestion</b>, le logiciel de facturation. Quatre pistes ont été écartées — Azure Backup et Microsoft 365 Backup (payants), une bibliothèque SharePoint (rien de plus que OneDrive) et les remédiations Intune (licence absente). La sauvegarde a donc été <b>écrite en interne</b>, en PowerShell, et déployée comme application Win32 dans Intune.</p>
+<div class="doc-table"><table><thead><tr><th>Point</th><th>Choix retenu</th></tr></thead><tbody><tr><td><b>Ce qui est sauvegardé</b></td><td>C:\Cegestion\Comptabilité, dossiers BaseCOM et Sauvegardes</td></tr><tr><td><b>Où</b></td><td>OneDrive Entreprise de l'utilisateur, une archive par poste : Cegestion_&lt;NOMDUPC&gt;.zip</td></tr><tr><td><b>Quand</b></td><td>À l'ouverture de session (+ 2 min) et chaque jour à 12 h 30, rattrapée si le poste était en veille</td></tr><tr><td><b>Exécution</b></td><td>Application Win32 Intune, exécutée en tant que <b>Système</b></td></tr><tr><td><b>Affectation</b></td><td>Groupe d'<b>utilisateurs</b> INTU-App-Win-BackupCegestion, qui contient USRS-AllSalaries</td></tr><tr><td><b>Détection</b></td><td>Clé de registre HKLM\SOFTWARE\SauvegardeCegestion, valeur Version</td></tr></tbody></table></div>
+<p class="doc-note">L'archive remplace la précédente au même emplacement : <b>l'historique des versions de OneDrive</b> fournit les versions antérieures sans faire grossir le stockage. Limite assumée : l'archive n'est pas chiffrée par le script, seule la protection de OneDrive s'applique.</p>
+<h5 class="doc-h2">Deux affectations de nature différente</h5>
+<p>Les deux briques du projet ne visent pas la même chose, et c'est voulu :</p>
+<div class="doc-table"><table><thead><tr><th>Defender</th><th>Sauvegarde Cegestion</th></tr></thead><tbody><tr><td><b>Cible de l'affectation</b> Groupe d'appareils INTU-Cfg-Win-MSDefender</td><td>Groupe d'utilisateurs INTU-App-Win-BackupCegestion</td></tr><tr><td><b>Ce qui déclenche</b> L'appartenance du poste au groupe</td><td>L'ouverture de session d'un salarié</td></tr><tr><td><b>Conséquence</b> Un poste est protégé même sans utilisateur attribué</td><td>La sauvegarde suit l'utilisateur, quel que soit le poste</td></tr></tbody></table></div>
+<p class="doc-note">C'est ce qui permet de protéger un poste en stock, ouvert avec le compte générique du service informatique : il reçoit Defender parce qu'il est dans le groupe d'appareils, mais pas la sauvegarde, puisqu'aucune donnée utilisateur n'y est encore. Elle s'installera d'elle-même à la première session d'un salarié.</p>
+<h4 class="doc-h1" id="dossier-s8"><span class="doc-num">8</span><span>Tests et recette</span></h4>
+<p>La validation se fait en deux temps : d'abord trois postes représentatifs des trois situations possibles, puis les 12 postes pilotes.</p>
+<h5 class="doc-h2">Premier niveau : trois postes, trois situations</h5>
+<div class="doc-table"><table><thead><tr><th>Test</th><th>Poste</th><th>Ce que l'on vérifie</th></tr></thead><tbody><tr><td>1</td><td>Poste équipé d'Acronis</td><td>Defender passe en mode passif à l'ajout au groupe, puis en mode Normal après le retrait d'Acronis par l'utilitaire</td></tr><tr><td>2</td><td>Poste sans Acronis</td><td>Defender devient actif et intégré dès l'ajout au groupe ; l'alerte de test remonte dans le portail</td></tr><tr><td>3</td><td>Poste neuf, hors domaine</td><td>Après création du poste et enrôlement, l'ajout au groupe suffit à appliquer toutes les stratégies</td></tr></tbody></table></div>
+<p class="doc-note">Ces trois cas couvrent toutes les situations du parc : postes existants avec Acronis, postes déjà sans Acronis, et postes installés après le projet.</p>
+<h5 class="doc-h2">Les postes sans utilisateur nommé</h5>
+<p>Tous les postes ne sont pas attribués à un salarié : postes en stock, postes partagés, machines préparées à l'avance. Comme la licence se compte par utilisateur, ces postes ne seraient rattachés à personne. Le service informatique dispose pour cela d'un <b>compte générique</b>, qui sert à ouvrir la session la première fois : il joint le poste au domaine et déclenche l'enrôlement dans Intune. Le poste entre alors dans le groupe de sécurité et reçoit les sept stratégies comme n'importe quel autre.</p>
+<p>C'est ce qui permet d'annoncer <b>240 postes sur 240</b> : l'embarquement ne dépend pas de la présence d'un utilisateur sur la machine, mais de son appartenance au groupe. Le test 3 ci-dessus — un poste neuf hors domaine — valide précisément ce chemin.</p>
+<h5 class="doc-h2">Second niveau : le pilote de 12 postes</h5>
+<p>Les 12 postes pilotes ont été choisis dans les <b>sept services</b> de l'entreprise, à raison d'un à trois par service, afin de couvrir tous les logiciels métier. Les contrôles suivants sont consignés dans un procès-verbal de recette :</p>
+<div class="doc-table"><table><thead><tr><th>Contrôle</th><th>Méthode</th><th>Résultat attendu</th></tr></thead><tbody><tr><td><b>Intégration à Defender</b></td><td>Inventaire des appareils du portail</td><td>État d'intégration « Intégré », capteur actif</td></tr><tr><td><b>Mode de l'antivirus</b></td><td>Get-MpComputerStatus (AMRunningMode)</td><td>« Passive Mode » puis « Normal » après retrait</td></tr><tr><td><b>Protection en temps réel</b></td><td>Fichier de test EICAR</td><td>Fichier bloqué, alerte générée</td></tr><tr><td><b>Anti-falsification</b></td><td>Get-MpComputerStatus (IsTamperProtected)</td><td>Valeur « True »</td></tr><tr><td><b>Retrait d'Acronis</b></td><td>Résultat de l'utilitaire, console Acronis</td><td>Agent désinstallé, poste absent de la console</td></tr><tr><td><b>Applications métier</b></td><td>Tests par les utilisateurs des 7 services</td><td>Aucun blocage ni ralentissement</td></tr><tr><td><b>Consommation mémoire</b></td><td>RAM au repos mesurée avant et après</td><td>RAM utilisée inférieure à la mesure de départ</td></tr><tr><td><b>Reprise après inactivité</b></td><td>Poste éteint plusieurs jours, puis rallumé</td><td>Poste de nouveau actif dans le portail</td></tr></tbody></table></div>
+<h5 class="doc-h2">Quand le pilote est-il concluant ?</h5>
+<p>Le déploiement n'est décidé que si <b>tous</b> les contrôles sont au vert, que l'utilitaire retire Acronis sans erreur sur au moins 11 postes sur 12, et qu'aucun logiciel métier n'est bloqué sans solution.</p>
+<p><b>Si le pilote n'est pas concluant</b>, les 228 autres postes restent sous Acronis et donc protégés. On corrige le problème, on refait le test sur les postes concernés, puis on reprend la décision.</p>
+<h4 class="doc-h1" id="dossier-s9"><span class="doc-num">9</span><span>Gestion des risques</span></h4>
+<p>Les principaux risques sont identifiés dès le cadrage, avec une mesure pour chacun.</p>
+<div class="doc-table"><table><thead><tr><th>Risque</th><th>Criticité</th><th>Mesure prévue</th></tr></thead><tbody><tr><td><b>Aucune marge avant le 16/10</b></td><td>Élevée</td><td>Décisions clés en 2 jours, point quotidien, binôme sur les vagues</td></tr><tr><td><b>Sauvegarde Cegestion sans remplacement</b></td><td>Élevée</td><td>Ces postes ne sont pas basculés tant que la solution n'est pas validée ; Acronis y reste actif. Risque levé : sauvegarde développée en interne</td></tr><tr><td><b>Échec de la désinstallation d'Acronis</b></td><td>Élevée</td><td>Utilitaire validé lors du test n° 1 avant tout déploiement</td></tr><tr><td><b>Blocage d'un logiciel métier</b></td><td>Moyenne</td><td>Pilote couvrant les 7 services, règles ASR en audit, exclusions validées</td></tr><tr><td><b>Poste sans protection pendant la bascule</b></td><td>Moyenne</td><td>Ajout au groupe avant tout retrait, contrôle poste par poste</td></tr><tr><td><b>Postes hors ligne ou nomades</b></td><td>Moyenne</td><td>Suivi quotidien, relances, intervention sur place</td></tr><tr><td><b>Defender bloqué en mode passif après le retrait</b></td><td>Moyenne</td><td>Contrôle d'AMRunningMode, redémarrage et nettoyage des traces si besoin</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="dossier-s10"><span class="doc-num">10</span><span>Suivi, résultats et perspectives</span></h4>
+<p>La réussite du projet se mesure avec les indicateurs suivants :</p>
+<div class="doc-table"><table><thead><tr><th>Indicateur</th><th>Cible</th><th>Source</th></tr></thead><tbody><tr><td><b>Postes avec Defender actif</b></td><td>240 / 240</td><td>Rapport Intune « État de l'agent antivirus »</td></tr><tr><td><b>Postes intégrés à l'EDR</b></td><td>100 %</td><td>Inventaire des appareils du portail Defender</td></tr><tr><td><b>Postes encore sous Acronis</b></td><td>0</td><td>Console Acronis</td></tr><tr><td><b>Mémoire utilisée au repos (échantillon)</b></td><td>En baisse</td><td>Mesures avant (tâche 1.2) et après (recette 4.3)</td></tr><tr><td><b>Postes injoignables après inactivité</b></td><td>0</td><td>État de santé des capteurs, portail Defender</td></tr><tr><td><b>Incidents liés à la migration</b></td><td>Aucun incident majeur</td><td>Outil de gestion des tickets</td></tr><tr><td><b>Respect de l'échéance</b></td><td>16/10/2026</td><td>Tableau monday.com</td></tr></tbody></table></div>
+<h5 class="doc-h2">Points de sécurité relevés pendant les tests</h5>
+<p>Le portail Defender donne, pour chaque poste, des recommandations de sécurité. Les premiers postes intégrés en ont fait remonter plusieurs, qui alimentent le plan de durcissement :</p>
+<ul><li>le <b>profil de domaine du pare-feu</b> est désactivé sur certains postes, alors que les stratégies de pare-feu existent : leur application est à vérifier ;</li><li>des postes signalent une <b>communication du capteur dégradée</b> ou une collecte de données incomplète ;</li><li>le <b>blocage des applications indésirables (PUA)</b> et l'<b>accès contrôlé aux dossiers</b> ne sont pas encore activés en mode blocage ;</li><li>aucune <b>analyse antivirus complète</b> n'a encore été planifiée sur le parc ;</li><li>de nombreux <b>logiciels tiers</b> sont en retard de version (navigateurs, utilitaires), ce qui pèse sur le niveau d'exposition des postes ;</li><li>l'annuaire contient des <b>objets appareils en double</b>, à nettoyer pour fiabiliser les affectations.</li></ul>
+<h5 class="doc-h2">Perspectives</h5>
+<ul><li>passer les règles ASR en blocage, après 2 à 4 semaines d'audit ;</li><li>traiter les recommandations ci-dessus et suivre le niveau de sécurité du parc ;</li><li>étendre la protection aux serveurs et aux appareils mobiles.</li></ul>
+<h4 class="doc-h1" id="dossier-s11"><span class="doc-num">11</span><span>Compétences du référentiel mobilisées</span></h4>
+<div class="doc-table"><table><thead><tr><th>Bloc</th><th>Compétence</th><th>Mise en œuvre dans le projet</th></tr></thead><tbody><tr><td><b>Bloc 2 · E5</b></td><td>Concevoir une solution d'infrastructure réseau</td><td>Étude comparative sur quatre axes, remplacement des trois fonctions d'Acronis, architecture cible, plan de migration sans interruption</td></tr><tr><td><b>Bloc 2 · E5</b></td><td>Installer, tester et déployer une solution d'infrastructure réseau</td><td>Connexion Intune – Defender, stratégies affectées à un groupe, tests sur trois situations, pilote sur 7 services, déploiement au parc</td></tr><tr><td><b>Bloc 2 · E5</b></td><td>Exploiter, dépanner et superviser une solution d'infrastructure réseau</td><td>Suivi par les rapports Intune et le portail Defender, traitement des postes en échec, documentation d'exploitation</td></tr><tr><td><b>Bloc 1</b></td><td>Travailler en mode projet</td><td>Planification dans monday.com, jalons, répartition des rôles, gestion des risques</td></tr><tr><td><b>Bloc 1</b></td><td>Gérer le patrimoine informatique</td><td>Inventaire des 240 postes, licences, contrat Acronis</td></tr><tr><td><b>Bloc 1</b></td><td>Mettre à disposition des utilisateurs un service informatique</td><td>Communication, accompagnement, documentation</td></tr><tr><td><b>Bloc 3</b></td><td>Sécuriser les équipements et les usages des utilisateurs</td><td>EDR, règles ASR, pare-feu, contrôle des périphériques, protection contre les falsifications</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="dossier-s12"><span class="doc-num">12</span><span>Conclusion</span></h4>
+<p>Ce projet remplace une solution devenue peu fiable par une protection intégrée aux outils Microsoft de l'entreprise. La démarche retenue (étude comparative, sécurités portées par un groupe, tests sur trois situations, pilote couvrant les sept services, puis déploiement) permet de migrer 240 postes en cinq semaines sans jamais les laisser sans protection.</p>
+<p>Pour le service informatique, le gain est double : une seule console à gérer, et des postes dont l'état est visible en permanence. Pour moi, ce projet mobilise l'ensemble des compétences du bloc 2 : concevoir une solution, la déployer, puis l'exploiter et la superviser.</p>
+<h4 class="doc-h1" id="dossier-s13"><span class="doc-num">A</span><span>Annexe – Glossaire</span></h4>
+<div class="doc-table"><table><thead><tr><th>Terme</th><th>Définition</th></tr></thead><tbody><tr><td><b>ASR</b></td><td>Attack Surface Reduction : règles qui bloquent des comportements souvent utilisés par les logiciels malveillants.</td></tr><tr><td><b>EDR</b></td><td>Endpoint Detection and Response : surveillance continue du poste, détection des comportements suspects et réaction à distance.</td></tr><tr><td><b>EICAR</b></td><td>Fichier de test inoffensif, reconnu par tous les antivirus, qui sert à vérifier qu'une protection fonctionne.</td></tr><tr><td><b>Groupe d'appareils</b></td><td>Liste de postes dans Entra ID à laquelle on affecte des stratégies ; ajouter un poste au groupe lui applique les réglages.</td></tr><tr><td><b>Intégration</b></td><td>Raccordement d'un poste au service Defender for Endpoint (en anglais : onboarding).</td></tr><tr><td><b>Jalon</b></td><td>Point de validation qui marque la fin d'une phase du projet.</td></tr><tr><td><b>Microsoft Entra ID</b></td><td>Annuaire cloud des comptes, des groupes et des appareils (anciennement Azure AD).</td></tr><tr><td><b>Microsoft Intune</b></td><td>Service de gestion à distance des appareils et de leurs réglages.</td></tr><tr><td><b>Mode passif</b></td><td>État de l'antivirus Defender quand un autre antivirus est actif ; l'EDR continue de fonctionner.</td></tr><tr><td><b>Protection anti-falsification</b></td><td>Empêche un utilisateur ou un logiciel malveillant de désactiver Defender.</td></tr><tr><td><b>PUA</b></td><td>Potentially Unwanted Application : logiciel indésirable, que Defender peut bloquer.</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="dossier-s14"><span class="doc-num">B</span><span>Annexe – Liste des tâches</span></h4>
+<div class="doc-table"><table><thead><tr><th>N°</th><th>Tâche</th><th>Responsable</th><th>Dates</th><th>Livrable</th></tr></thead><tbody><tr><td>0.1</td><td>Rédiger la note de cadrage et répartir les rôles</td><td>Support (pilotage)</td><td>11/09 – 14/09</td><td>Note de cadrage validée</td></tr><tr><td>0.2</td><td>Comparer les solutions sur 4 axes (fonctions, fiabilité, coût, gestion)</td><td>Support (pilotage) + Support (technique)</td><td>11/09 – 14/09</td><td>Tableau comparatif</td></tr><tr><td>0.3</td><td>Décider du remplacement des 3 fonctions Acronis conservées</td><td>Support (technique)</td><td>15/09</td><td>Décision écrite</td></tr><tr><td>0.4</td><td>JALON – Go projet</td><td>DSI (validation)</td><td>16/09</td><td>Solution validée, remplacements décidés</td></tr><tr><td>1.1</td><td>Inventorier les 240 postes dans Intune et mettre Windows à jour</td><td>Support (technique)</td><td>16/09 – 18/09</td><td>Parc inventorié et à jour</td></tr><tr><td>1.2</td><td>Relever les modules du plan Acronis et mesurer la RAM utilisée</td><td>Support (pilotage)</td><td>16/09</td><td>Fiche de configuration et mesures</td></tr><tr><td>1.3</td><td>Créer les groupes INTU-Cfg-Win-MSDefender (appareils) et INTU-App-Win-BackupCegestion (utilisateurs)</td><td>Support (technique)</td><td>16/09</td><td>Les 2 groupes créés</td></tr><tr><td>1.4</td><td>JALON – Prérequis validés</td><td>Support (pilotage)</td><td>18/09</td><td>Postes dans Intune, groupes créés</td></tr><tr><td>2.1</td><td>Relier Intune au portail Defender (connecteur)</td><td>Support (technique)</td><td>18/09</td><td>Connexion activée</td></tr><tr><td>2.2</td><td>Créer les stratégies de protection (AV, ASR, EDR, contrôle de périphériques, analyse assistée)</td><td>Support (technique)</td><td>23/09 – 25/09</td><td>5 stratégies affectées au groupe</td></tr><tr><td>2.3</td><td>Créer les stratégies de pare-feu (FW et FW-Rules)</td><td>Support (technique)</td><td>28/09</td><td>2 stratégies affectées au groupe</td></tr><tr><td>2.4</td><td>Développer, déployer et valider la sauvegarde Cegestion vers OneDrive</td><td>Support (pilotage)</td><td>24/09 – 07/10</td><td>Application Intune déployée, copies vérifiées dans OneDrive</td></tr><tr><td>2.5</td><td>JALON – Sécurités prêtes et appliquées au groupe</td><td>Support (pilotage)</td><td>29/09</td><td>Stratégies affectées au groupe</td></tr><tr><td>3.1</td><td>Test 1 : poste équipé d'Acronis (bascule automatique)</td><td>Support (pilotage) + Support (technique)</td><td>30/09</td><td>Defender passif puis actif</td></tr><tr><td>3.2</td><td>Test 2 : poste sans Acronis</td><td>Support (technique)</td><td>30/09</td><td>Defender actif et intégré</td></tr><tr><td>3.3</td><td>Test 3 : poste neuf hors domaine (création de poste)</td><td>Support (technique)</td><td>01/10</td><td>Poste protégé dès son enrôlement</td></tr><tr><td>3.4</td><td>JALON – Tests techniques concluants</td><td>Support (pilotage)</td><td>02/10</td><td>Les 3 cas validés</td></tr><tr><td>4.1</td><td>Ajouter les 12 postes pilotes au groupe de sécurité</td><td>Support (technique)</td><td>05/10</td><td>12 postes visibles dans Defender</td></tr><tr><td>4.2</td><td>Contrôler la bascule sur les 12 postes pilotes</td><td>Support (pilotage)</td><td>06/10</td><td>Defender actif sur les 12 postes</td></tr><tr><td>4.3</td><td>Recette : contrôles et retours des 7 services</td><td>Support (pilotage)</td><td>07/10</td><td>PV de recette</td></tr><tr><td>4.4</td><td>JALON – Go / No Go déploiement</td><td>DSI (validation)</td><td>08/10</td><td>Pilote concluant, déploiement décidé</td></tr><tr><td>5.1</td><td>Déployer le lot 1 — 53 postes (groupe INTU-WIN-PC-Grp01)</td><td>Support (pilotage) + Support (technique)</td><td>08/10</td><td>Lot 1 imbriqué dans le groupe de sécurité</td></tr><tr><td>5.2</td><td>Déployer le lot 2 — 53 postes (groupe INTU-WIN-PC-Grp02)</td><td>Support (pilotage) + Support (technique)</td><td>09/10</td><td>Lot 2 imbriqué dans le groupe de sécurité</td></tr><tr><td>5.3</td><td>Déployer le lot 3 — 53 postes (groupe INTU-WIN-PC-Grp03)</td><td>Support (pilotage) + Support (technique)</td><td>12/10</td><td>Lot 3 imbriqué dans le groupe de sécurité</td></tr><tr><td>5.4</td><td>Déployer le lot 4 — 52 postes (groupe INTU-WIN-PC-Grp04)</td><td>Support (pilotage) + Support (technique)</td><td>15/10</td><td>Lot 4 imbriqué dans le groupe de sécurité</td></tr><tr><td>5.5</td><td>Suivre la bascule lot par lot et rattraper les postes en échec</td><td>Support (pilotage) + Support (technique)</td><td>08/10 – 16/10</td><td>211 postes basculés, 0 en échec</td></tr><tr><td>5.6</td><td>JALON – 100 % du parc sous Defender</td><td>Support (pilotage)</td><td>16/10</td><td>Plus aucun poste actif sous Acronis</td></tr><tr><td>6.1</td><td>Rédiger la documentation d'exploitation</td><td>Support (pilotage)</td><td>09/10 – 15/10</td><td>Procédures remises au support</td></tr><tr><td>6.2</td><td>Clôturer la console et le contrat Acronis</td><td>DSI (validation)</td><td>16/10</td><td>Contrat résilié ou réduit</td></tr><tr><td>6.3</td><td>Traiter les recommandations de sécurité du portail Defender</td><td>Support (technique)</td><td>16/10</td><td>Plan de durcissement</td></tr><tr><td>6.4</td><td>JALON – Clôture du projet</td><td>DSI (validation)</td><td>16/10</td><td>Documentation remise, bilan validé</td></tr><tr><td>7.0</td><td>Constituer et remettre le dossier final du projet</td><td>Support (pilotage)</td><td>16/10</td><td>Dossier complet remis</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="dossier-s15"><span class="doc-num">C</span><span>Annexe – Preuves d'exécution</span></h4>
+<p>Les captures ci-dessous sont les relevés réels du parc, pris dans les consoles utilisées pendant le projet. Chacune est datée par l'outil lui-même et répond à une question précise : le poste est-il protégé, la console Acronis est-elle vide, les stratégies sont-elles bien en place.</p>
+<h5 class="doc-h2">Les sept stratégies de sécurité dans Intune</h5>
+<figure class="doc-figure"><img src="assets/img/e5/docs/dossier-4.png" alt="Schéma du document" loading="lazy"></figure>
+<p><b>Ce que cette capture établit :</b> les sept stratégies existent réellement dans le centre d'administration, toutes ciblant « Windows 10</p>
+<p class="doc-note">and later ». Elles ont été créées entre le 23 et le 29 septembre 2026, avant le pilote.</p>
+<h5 class="doc-h2">Le groupe de sécurité qui porte les sept stratégies</h5>
+<figure class="doc-figure"><img src="assets/img/e5/docs/dossier-5.png" alt="Schéma du document" loading="lazy"></figure>
+<p><b>Ce que cette capture établit :</b> le groupe INTU-Cfg-Win-MSDefender compte <b>seize membres</b> : les <b>douze postes pilotes</b>, ajoutés</p>
+<p class="doc-note">nommément, <b>et les quatre groupes de lots</b> INTU-WIN-PC-Grp01 à 04, de type « Groupe ». C'est cette imbrication qui permet à une seule affectation de stratégie de couvrir tout le parc : ajouter un poste à son lot suffit à le protéger, sans retoucher aux stratégies.</p>
+<h5 class="doc-h2">Le détail d'un poste dans le portail Defender</h5>
+<figure class="doc-figure"><img src="assets/img/e5/docs/dossier-6.png" alt="Schéma du document" loading="lazy"></figure>
+<p><b>Ce que cette capture établit :</b> pour le poste CRP-7640-343 : <b>mode antivirus Defender « Actif »</b>, <b>état de l'intégration « Intégré »</b> et</p>
+<p class="doc-note">aucune alerte active. C'est la preuve console de ce que <code>Get-MpComputerStatus</code> montre sur la machine. Les adresses IP et MAC ont été masquées.</p>
+<h5 class="doc-h2">Les recommandations de sécurité remontées par le portail</h5>
+<figure class="doc-figure"><img src="assets/img/e5/docs/dossier-7.png" alt="Schéma du document" loading="lazy"></figure>
+<p><b>Ce que cette capture établit :</b> soixante-six recommandations actives sur ce seul poste : navigateurs en retard de version, profil de</p>
+<p class="doc-note">domaine du pare-feu non sécurisé, protection PUA non bloquante, accès contrôlé aux dossiers désactivé. Cette visibilité n'existait pas avec Acronis ; elle alimente le plan de durcissement.</p>
+<h5 class="doc-h2">Ce que l'utilisateur voit sur son poste</h5>
+<figure class="doc-figure"><img src="assets/img/e5/docs/dossier-8.png" alt="Schéma du document" loading="lazy"></figure>
+<p><b>Ce que cette capture établit :</b> la protection est celle de Windows, sans agent ajouté : l'utilisateur retrouve l'écran « Sécurité</p>
+<p class="doc-note">Windows » habituel. On y lit aussi, côté poste, l'un des défauts relevés par le portail : « le pare-feu du domaine est désactivé ».</p>
+<h5 class="doc-h2">Les plans de protection Acronis après la migration</h5>
+<p><b>Ce que cette capture établit :</b> les deux plans du cabinet — « Parc info AGILEVA » et « Parc info - Cegestion » — ne contiennent plus</p>
+<p class="doc-note"><b>aucun poste</b>. La console peut être vidée et le contrat clos.</p>
+              <p class="doc-end"><a href="#documents"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Revenir aux onglets</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="reader-panel" role="tabpanel" id="doc-cadrage" aria-labelledby="tab-cadrage" hidden>
+          <header class="doc-cover">
+            <p class="doc-kicker">AGILEVA  ·  SERVICE INFORMATIQUE</p>
+            <h3 class="doc-title">Note de cadrage</h3>
+            <p class="doc-subtitle">Migration de la protection des postes de travail<br>D'Acronis Cyber Protect vers Microsoft Defender for Endpoint</p>
+            
+            <dl class="doc-meta-list"><div><dt>Projet</dt><dd><b>Migration de la protection des postes : Acronis Cyber Protect vers Microsoft Defender for</b> <b>Endpoint</b></dd></div><div><dt>Entreprise</dt><dd>Agileva — cabinet d'expertise-comptable, environ 200 salariés</dd></div><div><dt>Rédigé par</dt><dd>Swann Couppé — Support informatique</dd></div><div><dt>Validé par</dt><dd>Direction informatique (jalon 0.4 — Go projet)</dd></div><div><dt>Périmètre</dt><dd>240 postes utilisateurs sous Windows</dd></div><div><dt>Période</dt><dd>Du 11 septembre au 16 octobre 2026</dd></div><div><dt>Suivi</dt><dd>monday.com — tableau Projets, groupe « Acronis To Defender »</dd></div></dl>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e5/E5-Note-de-cadrage-Migration-Defender.pdf" download="E5-Note-de-cadrage-Migration-Defender.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">6 pages · 152 Ko</span>
+            </div>
+          </header>
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="Sommaire du document">
+              <details open>
+                <summary>Sommaire</summary>
+                <ol><li><a href="#cadrage-s1"><span>1</span>Pourquoi ce projet</a></li><li><a href="#cadrage-s2"><span>2</span>Ce que le projet doit obtenir</a></li><li><a href="#cadrage-s3"><span>3</span>Périmètre</a></li><li><a href="#cadrage-s4"><span>4</span>Contraintes</a></li><li><a href="#cadrage-s5"><span>5</span>Solution envisagée</a></li><li><a href="#cadrage-s6"><span>6</span>Organisation</a></li><li><a href="#cadrage-s7"><span>7</span>Planning</a></li><li><a href="#cadrage-s8"><span>8</span>Principaux risques</a></li><li><a href="#cadrage-s9"><span>9</span>Livrables</a></li></ol>
+              </details>
+            </nav>
+            <div class="doc-body">
+<h4 class="doc-h1" id="cadrage-s1"><span class="doc-num">1</span><span>Pourquoi ce projet</span></h4>
+<p>Les 240 postes du cabinet sont protégés par <b>Acronis Cyber Protect</b>, qui assure l'antivirus, le filtrage d'URL et la sauvegarde. Depuis plusieurs mois, le service informatique constate des dysfonctionnements qui touchent au cœur de la fonction : la supervision.</p>
+<h5 class="doc-h2">Ce qui ne fonctionne pas</h5>
+<ul><li><b>Perte de communication.</b> Après environ 15 jours sans utilisation, le service Acronis s'arrête sur le poste. La console d'administration ne le voit plus.</li><li><b>Sauvegardes en échec.</b> Dans les mêmes conditions, les sauvegardes de ces postes échouent.</li><li><b>Consommation de ressources.</b> L'agent utilise beaucoup de mémoire vive et ralentit les postes.</li></ul>
+<p>Le relevé de la console donne la mesure du problème :</p>
+<div class="doc-table"><table><thead><tr><th>Ce que montre la console Acronis</th><th>Nombre</th></tr></thead><tbody><tr><td><b>Alertes actives, toutes catégories</b></td><td>114</td></tr><tr><td><b>Sauvegardes en échec</b></td><td>22</td></tr><tr><td><b>Sauvegardes dont l'état est inconnu</b></td><td>50</td></tr><tr><td><b>Postes que la console ne voit plus depuis plus de 30 jours</b></td><td>9</td></tr><tr><td><b>Sauvegardes qui n'ont pas démarré</b></td><td>9</td></tr></tbody></table></div>
+<aside class="doc-callout is-warn"><p><b>Le point décisif :</b> les 9 postes « hors connexion » ne sont pas des machines éteintes ou remisées. Ce sont des postes <b>utilisés tous les jours</b> par des salariés présents, dont le service Acronis s'est arrêté et que la console a cessé de voir. Le service informatique ne peut donc garantir ni leur protection ni leur sauvegarde, et ne sait lesquels sont concernés que lorsque l'utilisateur appelle. C'est la raison principale de ne pas reconduire le contrat.</p></aside>
+<p>Une remise à niveau de la sécurité Acronis a déjà été menée sur le parc. Elle a rétabli la protection, mais la panne se reproduit : le problème est structurel. Ce projet traite la cause plutôt que les symptômes.</p>
+<h4 class="doc-h1" id="cadrage-s2"><span class="doc-num">2</span><span>Ce que le projet doit obtenir</span></h4>
+<div class="doc-table"><table><thead><tr><th>N°</th><th>Objectif</th><th>Comment on le mesure</th></tr></thead><tbody><tr><td>1</td><td>Remplacer Acronis par Microsoft Defender sur les 240 postes</td><td>240 postes sur 240 avec Defender actif, 0 poste dans la console Acronis</td></tr><tr><td>2</td><td>Ne jamais laisser un poste sans protection pendant la bascule</td><td>Aucune fenêtre sans antivirus actif, contrôle poste par poste</td></tr><tr><td>3</td><td>Conserver toutes les fonctions réellement utilisées</td><td>Antivirus, filtrage d'URL et sauvegardes remplacés et vérifiés</td></tr><tr><td>4</td><td>Centraliser la supervision dans les outils déjà en place</td><td>Parc visible depuis Intune et le portail Defender, sans console tierce</td></tr><tr><td>5</td><td>Supprimer une ligne de licence du budget</td><td>Contrat Acronis clôturé (0,89 € HT par poste et par mois, soit ~2 563 € HT par an), aucune licence supplémentaire achetée</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="cadrage-s3"><span class="doc-num">3</span><span>Périmètre</span></h4>
+<div class="doc-table"><table><thead><tr><th>Dans le périmètre</th><th>Hors périmètre</th></tr></thead><tbody><tr><td>Les 240 postes utilisateurs sous Windows 10 et 11, y compris ceux qui portent les données de Cegestion</td><td>Les serveurs, les appareils mobiles, et la messagerie — qui relèvent d'autres briques de sécurité</td></tr></tbody></table></div>
+<p>Les trois modules du plan de protection Acronis doivent tous trouver un remplaçant avant qu'un poste ne soit basculé. Le module « sauvegarde » couvre en réalité deux usages distincts, qui appellent deux réponses différentes :</p>
+<div class="doc-table"><table><thead><tr><th>Ce qu'Acronis assure</th><th>Remplacement retenu</th></tr></thead><tbody><tr><td><b>Antivirus et anti-malware</b></td><td>Microsoft Defender Antivirus, complété par l'EDR</td></tr><tr><td><b>Filtrage d'URL</b></td><td>Protection réseau et filtrage web de Defender</td></tr><tr><td><b>Sauvegarde des dossiers de l'utilisateur</b></td><td>OneDrive — sauvegarde des dossiers connus</td></tr><tr><td><b>Sauvegarde des données de Cegestion</b></td><td>Application développée en interne, déployée par Intune (voir § 5)</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="cadrage-s4"><span class="doc-num">4</span><span>Contraintes</span></h4>
+<ul><li><b>Aucun surcoût.</b> Le projet doit réduire la dépense, pas la déplacer. Toute solution payante est écartée par principe.</li><li><b>Aucun passage sur les postes.</b> Le déploiement se fait entièrement depuis Intune. Une tournée de 240 machines serait impossible dans le délai.</li><li><b>Utilisateurs non administrateurs.</b> Rien ne peut reposer sur une action de l'utilisateur ni sur des droits qu'il n'a pas.</li><li><b>Continuité.</b> Aucun poste ne doit rester sans protection, même quelques minutes, et aucune donnée sauvegardée aujourd'hui ne doit cesser de l'être.</li><li><b>Délai.</b> Cinq semaines, du 11 septembre au 16 octobre 2026, sans marge.</li></ul>
+<h4 class="doc-h1" id="cadrage-s5"><span class="doc-num">5</span><span>Solution envisagée</span></h4>
+<p><b>Microsoft Defender for Endpoint</b>, dans son édition Defender for Business, déjà incluse dans l'abonnement Microsoft 365 Business Premium du cabinet. Il n'y a donc aucune licence à acheter, et rien à installer : Defender est intégré à Windows.</p>
+<p>Le choix a été instruit sur quatre axes — fonctionnalités, fiabilité, coût et gestion — et comparé à deux alternatives : conserver Acronis, ou changer pour un autre éditeur. Le détail figure dans le document <b>« Comparaison des solutions »</b>.</p>
+<h5 class="doc-h2">Les deux principes de mise en œuvre</h5>
+<ul><li><b>La sécurité est portée par un groupe.</b> Les stratégies sont créées une fois et affectées à un groupe d'appareils. Déployer revient ensuite à ajouter des postes à ce groupe.</li><li><b>La bascule est automatique.</b> Le poste ajouté au groupe reçoit ses stratégies à sa connexion suivante ; Intune déclenche la désinstallation d'Acronis et Defender devient actif de lui-même. Aucune intervention sur la machine.</li></ul>
+<h5 class="doc-h2">Le point ouvert traité à part : la sauvegarde de Cegestion</h5>
+<p>Defender ne sauvegarde pas. Les postes qui confiaient les données du logiciel de facturation à Acronis devaient donc trouver un remplacement. Aucune solution du marché ne répondait aux contraintes sans surcoût : une application de sauvegarde a été <b>développée en interne</b>, en PowerShell, et déployée comme application Win32 par Intune. Elle copie les données dans le OneDrive de l'utilisateur, une archive par poste.</p>
+<h4 class="doc-h1" id="cadrage-s6"><span class="doc-num">6</span><span>Organisation</span></h4>
+<div class="doc-table"><table><thead><tr><th>Rôle</th><th>Qui</th><th>Ce qu'il prend en charge</th></tr></thead><tbody><tr><td><b>Support (pilotage)</b></td><td>Swann Couppé</td><td>Pilotage, planning, relevé de l'existant, communication, tests, recette, bascule des postes, documentation</td></tr><tr><td><b>Support (technique)</b></td><td>Lucas Poidvin</td><td>Création du groupe et des stratégies, contrôles de sécurité du parc et de l'infrastructure, accès d'administration</td></tr><tr><td><b>Direction informatique</b></td><td>Emmanuel Guilloux</td><td>Validation des jalons et clôture du contrat Acronis</td></tr></tbody></table></div>
+<p>Le projet est découpé en <b>sept phases, numérotées de 0 à 6</b>, chacune fermée par un jalon. Le suivi se fait dans monday.com, sur le tableau Projets du service informatique.</p>
+<div class="doc-table"><table><thead><tr><th>Jalon</th><th>Date</th><th>Critère de validation</th></tr></thead><tbody><tr><td><b>0.4 Go projet</b></td><td>mer. 16/09</td><td>Solution validée, remplacements décidés</td></tr><tr><td><b>1.4 Prérequis validés</b></td><td>ven. 18/09</td><td>Postes dans Intune, groupes créés</td></tr><tr><td><b>2.5 Sécurités prêtes</b></td><td>mar. 29/09</td><td>Stratégies affectées au groupe</td></tr><tr><td><b>3.4 Tests concluants</b></td><td>ven. 02/10</td><td>Les 3 cas validés</td></tr><tr><td><b>4.4 Go / No Go déploiement</b></td><td>jeu. 08/10</td><td>Pilote concluant, déploiement décidé</td></tr><tr><td><b>5.6 100 % du parc sous Defender</b></td><td>ven. 16/10</td><td>Plus aucun poste actif sous Acronis</td></tr><tr><td><b>6.4 Clôture du projet</b></td><td>ven. 16/10</td><td>Documentation remise, bilan validé</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="cadrage-s7"><span class="doc-num">7</span><span>Planning</span></h4>
+<p>Démarrage le vendredi 11 septembre, clôture le vendredi 16 octobre 2026 : 26 jours ouvrés, 29 tâches dont 7 jalons.</p>
+<figure class="doc-figure"><img src="assets/img/e5/docs/cadrage-1.png" alt="Diagramme de Gantt du projet. Losanges : jalons. Zones grises : week-ends." loading="lazy"><figcaption>Diagramme de Gantt du projet. Losanges : jalons. Zones grises : week-ends.</figcaption></figure>
+<h4 class="doc-h1" id="cadrage-s8"><span class="doc-num">8</span><span>Principaux risques</span></h4>
+<div class="doc-table"><table><thead><tr><th>Risque</th><th>Criticité</th><th>Mesure prévue</th></tr></thead><tbody><tr><td><b>Aucune marge avant le 16/10</b></td><td>Élevée</td><td>Décisions clés en 2 jours, point quotidien, binôme sur le déploiement</td></tr><tr><td><b>Perte des sauvegardes Cegestion</b></td><td>Élevée</td><td>Application interne déployée et vérifiée sur ces postes avant toute bascule ; archive contrôlée dans OneDrive poste par poste</td></tr><tr><td><b>Échec de la désinstallation d'Acronis</b></td><td>Élevée</td><td>Désinstallation automatique validée au test n° 1 ; en cas d'échec le poste reste sous Acronis, donc protégé, et part en rattrapage</td></tr><tr><td><b>Blocage d'un logiciel métier</b></td><td>Moyenne</td><td>Pilote couvrant les 7 services, règles ASR en audit, exclusions validées avant généralisation</td></tr><tr><td><b>Poste sans protection pendant la bascule</b></td><td>Moyenne</td><td>La bascule est atomique : Defender prend le relais dans le même passage</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="cadrage-s9"><span class="doc-num">9</span><span>Livrables</span></h4>
+<ul><li>la présente <b>note de cadrage</b> et la <b>comparaison des solutions</b> ;</li><li>le <b>dossier de projet</b> complet : contexte, étude, planning, procédure, tests et bilan ;</li><li>la <b>procédure de migration</b> pas à pas, utilisable par le service support ;</li><li>le <b>rapport de déploiement</b>, suivi en temps réel depuis la console Microsoft Defender.</li></ul>
+              <p class="doc-end"><a href="#documents"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Revenir aux onglets</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="reader-panel" role="tabpanel" id="doc-comparaison" aria-labelledby="tab-comparaison" hidden>
+          <header class="doc-cover">
+            <p class="doc-kicker">AGILEVA  ·  SERVICE INFORMATIQUE</p>
+            <h3 class="doc-title">Comparaison des solutions</h3>
+            <p class="doc-subtitle">Protection des 240 postes de travail<br>Étude préalable au remplacement d'Acronis Cyber Protect</p>
+            
+            <dl class="doc-meta-list"><div><dt>Objet</dt><dd><b>Choisir la solution qui remplacera Acronis Cyber Protect sur les 240 postes</b></dd></div><div><dt>Rédigé par</dt><dd>Swann Couppé — Support informatique</dd></div><div><dt>Contribution</dt><dd>Lucas Poidvin — Support technique</dd></div><div><dt>Décision</dt><dd>Validée par la direction informatique au jalon 0.4 (Go projet, 16/09/2026)</dd></div><div><dt>Suivi</dt><dd>monday.com — tâche 0.2 du groupe « Acronis To Defender »</dd></div></dl>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e5/E5-Comparaison-des-solutions.pdf" download="E5-Comparaison-des-solutions.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">5 pages · 65 Ko</span>
+            </div>
+          </header>
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="Sommaire du document">
+              <details open>
+                <summary>Sommaire</summary>
+                <ol><li><a href="#comparaison-s1"><span>1</span>Ce que la solution doit couvrir</a></li><li><a href="#comparaison-s2"><span>2</span>Les options étudiées</a></li><li><a href="#comparaison-s3"><span>3</span>Les quatre axes de comparaison</a></li><li><a href="#comparaison-s4"><span>4</span>Axe par axe</a></li><li><a href="#comparaison-s5"><span>5</span>Synthèse et décision</a></li><li><a href="#comparaison-s6"><span>6</span>Le point faible traité : la sauvegarde</a></li></ol>
+              </details>
+            </nav>
+            <div class="doc-body">
+<h4 class="doc-h1" id="comparaison-s1"><span class="doc-num">1</span><span>Ce que la solution doit couvrir</span></h4>
+<p>Le plan de protection Acronis en place comporte trois modules. Toute solution candidate doit les remplacer intégralement, sans quoi la bascule ferait perdre une fonction au cabinet.</p>
+<div class="doc-table"><table><thead><tr><th>Module du plan Acronis</th><th>Ce qu'il fait aujourd'hui</th></tr></thead><tbody><tr><td><b>Protection contre les virus et les malwares</b></td><td>Antivirus en temps réel sur le poste</td></tr><tr><td><b>Filtrage d'URL</b></td><td>Blocage des sites dangereux</td></tr><tr><td><b>Sauvegarde</b></td><td>Dossiers de l'utilisateur, et données de Cegestion sur une partie du parc</td></tr></tbody></table></div>
+<p>S'y ajoutent trois exigences issues du constat : une console qui ne perde pas les postes de vue, un agent léger, et une administration faisable par un service de 13 personnes.</p>
+<h4 class="doc-h1" id="comparaison-s2"><span class="doc-num">2</span><span>Les options étudiées</span></h4>
+<div class="doc-table"><table><thead><tr><th>Option</th><th>Description</th></tr></thead><tbody><tr><td><b>A — Conserver Acronis</b></td><td>Garder la solution en place, en tentant de corriger les dysfonctionnements par une remise à niveau et un suivi renforcé</td></tr><tr><td><b>B — Microsoft Defender for Endpoint</b></td><td>Passer à la protection intégrée à Windows, administrée depuis Intune et le portail Defender, déjà en place dans le cabinet</td></tr><tr><td><b>C — Un autre éditeur</b></td><td>Remplacer Acronis par une solution tierce du marché (type ESET, Bitdefender, Sophos), avec sa propre console</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="comparaison-s3"><span class="doc-num">3</span><span>Les quatre axes de comparaison</span></h4>
+<p>Les axes sont fixés avant l'étude, pour éviter de justifier après coup un choix déjà fait.</p>
+<div class="doc-table"><table><thead><tr><th>Axe</th><th>La question posée</th></tr></thead><tbody><tr><td><b>1 — Fonctionnalités</b></td><td>La solution couvre-t-elle au minimum les trois modules d'Acronis ?</td></tr><tr><td><b>2 — Fiabilité</b></td><td>Évite-t-elle les pannes constatées : perte de communication, sauvegardes en échec ?</td></tr><tr><td><b>3 — Coût</b></td><td>Est-elle moins chère, sauf plus-value justifiée ?</td></tr><tr><td><b>4 — Gestion</b></td><td>Est-elle administrable avec les outils et les compétences déjà en place ?</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="comparaison-s4"><span class="doc-num">4</span><span>Axe par axe</span></h4>
+<h5 class="doc-h2">Axe 1 — Fonctionnalités</h5>
+<p>Les trois options couvrent l'antivirus. Le filtrage d'URL est présent partout, sous des formes différentes : Defender le traite par sa protection réseau et son filtrage web.</p>
+<p><b>La sauvegarde est le point qui sépare les options.</b> Acronis la fait, les solutions tierces aussi pour certaines, mais <b>Defender ne sauvegarde pas</b> : ce n'est pas son métier. Ce manque a été traité à part (section 6), et non ignoré.</p>
+<p>Defender apporte en revanche une fonction qu'aucune des deux autres options n'offre à ce prix : l'<b>EDR</b>, c'est-à-dire la détection des comportements suspects et la possibilité de réagir à distance — isoler un poste du réseau, lancer une analyse, consulter l'historique de ce qui s'est passé sur la machine.</p>
+<h5 class="doc-h2">Axe 2 — Fiabilité</h5>
+<p>C'est l'axe qui a emporté la décision, puisque c'est le défaut constaté qui déclenche le projet.</p>
+<div class="doc-table"><table><thead><tr><th>Option</th><th>Comportement attendu</th></tr></thead><tbody><tr><td><b>A — Acronis</b></td><td>La remise à niveau déjà menée a rétabli la protection, mais la panne s'est reproduite. Le défaut est structurel, lié à l'agent et à sa communication avec la console.</td></tr><tr><td><b>B — Defender</b></td><td>Pas d'agent tiers : la protection fait partie de Windows et se met à jour avec lui. Le poste communique directement avec le service Microsoft dès qu'il a du réseau, et réapparaît seul après une inactivité prolongée.</td></tr><tr><td><b>C — Autre éditeur</b></td><td>Un nouvel agent tiers, donc le même type de risque qu'aujourd'hui : un service qui peut s'arrêter, une console qui peut perdre le poste de vue.</td></tr></tbody></table></div>
+<h5 class="doc-h2">Axe 3 — Coût</h5>
+<p>Agileva est sous <b>Microsoft 365 Business Premium</b>. Defender for Business, qui comprend l'EDR, y est <b>déjà inclus</b> : la migration ne coûte aucune licence supplémentaire, et l'arrêt du contrat Acronis est une économie directe : le contrat revenait à <b>0,89 € HT par poste et par mois</b>, soit environ <b>2 563 € HT par an</b> pour les 240 postes du parc.</p>
+<div class="doc-table"><table><thead><tr><th>Option</th><th>Coût de licence annuel</th></tr></thead><tbody><tr><td><b>A — Acronis</b></td><td>Le contrat en cours, reconduit : 0,89 € HT par poste et par mois, soit ~2 563 € HT par an</td></tr><tr><td><b>B — Defender</b></td><td>0 € — inclus dans l'abonnement Microsoft 365 déjà payé</td></tr><tr><td><b>C — Autre éditeur</b></td><td>Un nouveau contrat, à la place d'Acronis : la dépense est déplacée, pas supprimée</td></tr></tbody></table></div>
+<p class="doc-note">À titre de repère, s'il avait fallu acheter Defender for Business seul, le tarif public démarre à 2,60 € HT par utilisateur et par mois, soit environ 6 240 € HT par an pour 200 salariés. La licence se compte par utilisateur, pas par poste.</p>
+<h5 class="doc-h2">Axe 4 — Gestion</h5>
+<ul><li><b>Une console en moins.</b> Defender s'administre depuis Intune et le portail Microsoft Defender, que le service utilise déjà quotidiennement. Acronis imposait une console séparée ; un éditeur tiers en imposerait une autre.</li><li><b>Rien à installer.</b> Defender est dans Windows : aucun agent à déployer, aucun paquet à maintenir, aucune version à suivre poste par poste.</li><li><b>Des compétences déjà acquises.</b> L'équipe connaît Intune et Entra ID. Une solution tierce demanderait une montée en compétence et une documentation à produire.</li></ul>
+<h4 class="doc-h1" id="comparaison-s5"><span class="doc-num">5</span><span>Synthèse et décision</span></h4>
+<p>Chaque option reçoit une note de 1 à 5 par axe. Les axes ne pèsent pas tous pareil : les <b>fonctionnalités</b> et la <b>fiabilité</b> comptent pour 30 % chacune, puisque ce sont les raisons même du projet ; le <b>coût</b> et la <b>gestion</b> comptent pour 20 % chacun. La note finale est la moyenne pondérée.</p>
+<div class="doc-table"><table><thead><tr><th>Axe (poids)</th><th>A — Acronis conservé</th><th>B — Microsoft Defender</th><th>C — Autre éditeur</th></tr></thead><tbody><tr><td><b>Fonctionnalités 30 %</b></td><td><b>5</b> Toutes les fonctions, sauvegarde comprise</td><td><b>4</b> Protection complète et EDR, mais pas de sauvegarde</td><td><b>4</b> Fonctions de protection comparables</td></tr><tr><td><b>Fiabilité 30 %</b></td><td><b>1</b> Pertes de communication et sauvegardes en échec constatées</td><td><b>4</b> Intégré à Windows, liaison directe au cloud ; vérifié en recette</td><td><b>3</b> Nouvel agent tiers, fiabilité inconnue</td></tr><tr><td><b>Coût 20 %</b></td><td><b>2</b> 0,89 € HT par poste et par mois, en plus de Microsoft 365</td><td><b>5</b> Inclus dans l'abonnement déjà payé (sinon noté 3)</td><td><b>2</b> Licence en plus de Microsoft 365</td></tr><tr><td><b>Gestion 20 %</b></td><td><b>2</b> Console séparée des outils du quotidien</td><td><b>5</b> Intune et Entra ID, déjà utilisés</td><td><b>2</b> Nouvelle console à apprendre</td></tr><tr><td><b>Note pondérée / 5</b></td><td><b>2,6</b></td><td><b>4,4</b></td><td><b>2,9</b></td></tr></tbody></table></div>
+<p><b>Comment lire ce résultat.</b> Acronis reste la solution la plus complète sur le papier — c'est la seule qui sauvegarde — mais elle est notée 1 sur l'axe qui a déclenché le projet. Un autre éditeur corrigerait peut-être la fiabilité, sans rien résoudre du reste : un nouvel agent, une nouvelle console, un nouveau contrat. Defender obtient <b>la meilleure note sur trois des quatre axes</b> et ne descend jamais en dessous de 4. Son seul point faible, l'absence de sauvegarde, est précisément celui auquel une réponse a dû être construite.</p>
+<aside class="doc-callout is-info"><p><b>Test de robustesse :</b> même si Defender n'avait pas été inclus dans l'abonnement, sa note de coût serait tombée de 5 à 3 et il resterait en tête avec <b>4,0 sur 5</b>. La décision ne tient donc pas au seul argument financier.</p></aside>
+<aside class="doc-callout is-ok"><p><b>Décision : Microsoft Defender for Endpoint est retenu</b>, avec la meilleure note pondérée (4,4 sur 5). C'est la seule option qui traite la cause du problème — plus d'agent tiers entre le poste et la console — sans ajouter de dépense, et qui s'administre avec les outils déjà en place. Décision validée par la direction informatique au jalon 0.4, le 16 septembre 2026.</p></aside>
+<h4 class="doc-h1" id="comparaison-s6"><span class="doc-num">6</span><span>Le point faible traité : la sauvegarde</span></h4>
+<p>Retenir Defender imposait de répondre à son seul manque. Deux usages étaient couverts par le module de sauvegarde d'Acronis, et ils appellent deux réponses différentes.</p>
+<h5 class="doc-h2">Les dossiers de l'utilisateur</h5>
+<p>Repris par <b>OneDrive</b>, avec la sauvegarde des dossiers connus. La fonction est déjà incluse dans l'abonnement et déjà déployée sur une partie du parc : il suffit de l'activer partout.</p>
+<h5 class="doc-h2">Les données de Cegestion</h5>
+<p>Une vingtaine de postes confiaient à Acronis les données du logiciel de facturation. Quatre solutions ont été étudiées avant de décider de développer en interne :</p>
+<div class="doc-table"><table><thead><tr><th>Solution étudiée</th><th>Pourquoi elle a été écartée</th></tr></thead><tbody><tr><td><b>Azure Backup</b></td><td>Payante : contraire à la logique du projet, qui supprime une ligne de licence</td></tr><tr><td><b>Microsoft 365 Backup</b></td><td>Payante également</td></tr><tr><td><b>Bibliothèque SharePoint dédiée</b></td><td>Sans avantage sur OneDrive, déjà déployé et déjà utilisé</td></tr><tr><td><b>Remédiations Intune</b></td><td>Nécessite une licence Windows Enterprise, non incluse dans Business Premium</td></tr></tbody></table></div>
+<p>La sauvegarde a donc été <b>écrite en interne</b>, en PowerShell, et déployée comme application Win32 par Intune. Elle copie les deux dossiers de données dans le OneDrive Entreprise de l'utilisateur, une archive par poste, remplacée quand les données changent — les versions antérieures restant dans l'historique OneDrive. Son fonctionnement détaillé figure en annexe du dossier de projet.</p>
+<aside class="doc-callout is-warn"><p><b>Point de vigilance :</b> une limite est assumée : l'archive n'est pas chiffrée par le script, alors que la tâche Acronis l'était. Seule la protection de OneDrive s'applique, mais les données ne quittent pas le tenant de l'entreprise.</p></aside>
+              <p class="doc-end"><a href="#documents"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Revenir aux onglets</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="reader-panel" role="tabpanel" id="doc-cahier" aria-labelledby="tab-cahier" hidden>
+          <header class="doc-cover">
+            <p class="doc-kicker">AGILEVA</p>
+            <h3 class="doc-title">Cahier des charges</h3>
+            <p class="doc-subtitle">Migration de la protection des postes d'Acronis Cyber Protect vers Microsoft Defender</p>
+            
+            <dl class="doc-meta-list"><div><dt>Projet</dt><dd><b>Migration de la protection des postes : Acronis Cyber Protect vers Microsoft Defender</b></dd></div><div><dt>Entreprise</dt><dd>Agileva – Cabinet d'expertise-comptable</dd></div><div><dt>Rédigé par</dt><dd>Swann Couppé – Technicien Support IT</dd></div><div><dt>Formation</dt><dd>BTS SIO – Option SISR</dd></div><div><dt>Année</dt><dd>2026 – 2027</dd></div><div><dt>Périmètre</dt><dd>240 postes utilisateurs actifs</dd></div></dl>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e5/E5-Cahier-des-charges-Migration-Defender.pdf" download="E5-Cahier-des-charges-Migration-Defender.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">5 pages · 109 Ko</span>
+            </div>
+          </header>
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="Sommaire du document">
+              <details open>
+                <summary>Sommaire</summary>
+                <ol><li><a href="#cahier-s1"><span>1</span>Contexte</a></li><li><a href="#cahier-s2"><span>2</span>Objectifs</a></li><li><a href="#cahier-s3"><span>3</span>Périmètre et outils</a></li><li><a href="#cahier-s4"><span>4</span>Méthode d'intervention</a></li><li><a href="#cahier-s5"><span>5</span>Planning prévisionnel</a></li><li><a href="#cahier-s6"><span>6</span>Livrables attendus</a></li><li><a href="#cahier-s7"><span>7</span>Compétences SISR mobilisées</a></li></ol>
+              </details>
+            </nav>
+            <div class="doc-body">
+<aside class="doc-callout is-info"><p><b>Origine du projet :</b> ce projet fait suite à la remise à niveau de la sécurité Acronis menée sur le parc. Celle-ci a rétabli la protection des postes, mais a surtout mis en évidence un problème de fond : les agents Acronis perdent le contact avec la console, et la panne se reproduit. La migration traite la cause plutôt que les symptômes.</p></aside>
+<h4 class="doc-h1" id="cahier-s1"><span class="doc-num">1</span><span>Contexte</span></h4>
+<p>Agileva est un cabinet d'expertise-comptable d'environ 200 salariés, organisé en plusieurs pôles (comptable, paie, juridique, commercial, informatique) et disposant d'un service informatique interne de 13 personnes. Le parc compte <b>240 postes utilisateurs actifs</b>, joints au domaine Active Directory et administrés avec Microsoft Intune.</p>
+<p>La protection des postes est aujourd'hui assurée par <b>Acronis Cyber Protect</b>, une solution tierce qui installe son propre agent sur chaque poste et dispose de sa propre console, en dehors des outils Microsoft utilisés au quotidien. Le plan de protection appliqué au parc comporte trois modules :</p>
+<div class="doc-table"><table><thead><tr><th>Module du plan Acronis</th><th>Rôle</th></tr></thead><tbody><tr><td><b>Sauvegarde</b></td><td>Images système planifiées du poste, et sauvegarde des données de Cegestion (logiciel de facturation) sur 20 à 30 postes</td></tr><tr><td><b>Protection contre les virus et les malware</b></td><td>Antivirus en temps réel</td></tr><tr><td><b>Filtrage d'URL</b></td><td>Blocage des sites dangereux</td></tr></tbody></table></div>
+<h5 class="doc-h2">Les dysfonctionnements constatés</h5>
+<p>La remise à niveau menée précédemment a permis de rétablir la protection du parc, mais les anomalies réapparaissent. Trois problèmes reviennent :</p>
+<ul><li>lorsqu'un poste n'est pas utilisé pendant environ 15 jours, le service Acronis s'arrête ou ne répond plus, et la console ne peut plus joindre le poste ;</li><li>dans les mêmes conditions, les sauvegardes de ces postes échouent ;</li><li>l'agent consomme beaucoup de mémoire vive, ce qui pèse sur les performances des postes.</li></ul>
+<p>Un poste qui ne communique plus avec la console n'est plus supervisé : le service informatique ne peut garantir ni sa protection, ni sa sauvegarde. En cas de panne matérielle ou de rançongiciel, le risque de perte de données reste entier, alors même que le parc est censé être protégé.</p>
+<h4 class="doc-h1" id="cahier-s2"><span class="doc-num">2</span><span>Objectifs</span></h4>
+<p>Le projet vise à remplacer Acronis Cyber Protect par <b>Microsoft Defender for Endpoint</b>, déjà inclus dans l'abonnement Microsoft 365 et piloté depuis Intune. Les objectifs sont les suivants :</p>
+<ul><li>remplacer l'antivirus et le filtrage d'URL d'Acronis par les protections de Microsoft Defender ;</li><li>assurer la continuité des sauvegardes avant tout retrait de l'agent Acronis ;</li><li>supprimer l'agent et la console tiers, et superviser le parc depuis Intune et le portail Defender ;</li><li>migrer sans aucune coupure de protection sur les postes ;</li><li>documenter une méthode reproductible pour les nouveaux postes.</li></ul>
+<aside class="doc-callout is-info"><p><b>Objectif chiffré :</b> 240 postes sur 240 protégés par Microsoft Defender (antivirus actif et EDR), Acronis retiré, <b>zéro poste sans protection</b> pendant la bascule et <b>zéro poste injoignable</b> après une période d'inactivité.</p></aside>
+<h4 class="doc-h1" id="cahier-s3"><span class="doc-num">3</span><span>Périmètre et outils</span></h4>
+<div class="doc-table"><table><thead><tr><th>Élément</th><th>Détail</th></tr></thead><tbody><tr><td><b>Machines concernées</b></td><td>Les 240 postes utilisateurs actifs sous Windows 10 et 11</td></tr><tr><td><b>Hors périmètre</b></td><td>Serveurs, appareils mobiles, et les 20 à 30 postes sauvegardant Cegestion tant que leur solution de remplacement n'est pas arrêtée</td></tr><tr><td><b>Solution cible</b></td><td>Microsoft Defender for Endpoint (antivirus, EDR, protection web)</td></tr><tr><td><b>Administration</b></td><td>Microsoft Intune — stratégies de sécurité et inventaire du parc</td></tr><tr><td><b>Annuaire</b></td><td>Microsoft Entra ID — groupe d'appareils portant les stratégies ; Active Directory pour les postes joints au domaine</td></tr><tr><td><b>Supervision</b></td><td>Portail Microsoft Defender (security.microsoft.com) — alertes, incidents, état des capteurs</td></tr><tr><td><b>Sauvegarde</b></td><td>OneDrive pour les dossiers utilisateurs ; solution à définir pour Cegestion</td></tr><tr><td><b>Gestion des tickets</b></td><td>Redmine — suivi et traçabilité des interventions</td></tr></tbody></table></div>
+<h4 class="doc-h1" id="cahier-s4"><span class="doc-num">4</span><span>Méthode d'intervention</span></h4>
+<h5 class="doc-h2">4.1 Phase de préparation</h5>
+<ul><li>vérification des licences Microsoft 365 et de l'édition de Defender disponible ;</li><li>inventaire des 240 postes dans Intune, contrôle de l'enrôlement et des versions de Windows ;</li><li>relevé du plan de protection Acronis (modules, exclusions des logiciels métier) et mesure de la mémoire vive utilisée, pour comparaison après la migration ;</li><li>création d'un groupe d'appareils dédié dans Entra ID : <b>INTU-Cfg-Win-MSDefender</b>.</li></ul>
+<h5 class="doc-h2">4.2 Phase de configuration</h5>
+<p>Les stratégies de sécurité sont créées une seule fois dans Intune, puis affectées à ce groupe. Déployer la protection sur un poste revient alors simplement à <b>ajouter le poste au groupe</b>.</p>
+<ul><li>connexion du portail Defender et d'Intune (connecteur Microsoft Defender for Endpoint) ;</li><li>création des stratégies antivirus, règles de réduction de la surface d'attaque (en mode audit), intégration EDR, pare-feu et règles de pare-feu, contrôle des périphériques ;</li><li>activation de la protection contre les falsifications ;</li><li>mise en place du remplacement des sauvegardes : OneDrive pour les dossiers utilisateurs.</li></ul>
+<h5 class="doc-h2">4.3 Phase de validation</h5>
+<p>La validation se fait en deux niveaux avant toute généralisation.</p>
+<div class="doc-table"><table><thead><tr><th>Niveau</th><th>Périmètre</th><th>Ce qui est vérifié</th></tr></thead><tbody><tr><td>1</td><td>3 postes : un avec Acronis, un sans Acronis, un poste neuf hors domaine</td><td>Passage de Defender en mode passif puis actif, intégration au portail, détection d'un fichier de test, désinstallation d'Acronis par l'utilitaire interne</td></tr><tr><td>2</td><td>12 postes répartis sur les 7 services de l'entreprise</td><td>Absence de blocage des logiciels métier, consommation mémoire, reprise d'un poste après plusieurs jours d'inactivité</td></tr></tbody></table></div>
+<p class="doc-note">Le passage au déploiement général n'est décidé qu'après recette du pilote et validation par la direction des services informatiques (Go / No Go).</p>
+<h5 class="doc-h2">4.4 Phase de déploiement</h5>
+<ul><li>information des utilisateurs avant chaque étape qui les concerne ;</li><li>ajout des 211 postes restants au groupe de sécurité, par lots : Defender passe en mode passif, Acronis reste actif, aucune coupure de protection ;</li><li>retrait d'Acronis lot par lot, avec contrôle poste par poste après chaque lot ;</li><li>traitement des postes hors ligne ou en échec : relance de l'utilisateur, puis intervention en local.</li></ul>
+<h5 class="doc-h2">4.5 Gestion des incidents</h5>
+<ul><li>analyse des erreurs via les rapports Intune, l'inventaire du portail Defender et les journaux du poste ;</li><li>contrôle sur le poste avec la commande <code>Get-MpComputerStatus</code> (mode de l'antivirus, protection en temps réel, anti-falsification) ;</li><li>correction ciblée, vérification, puis clôture du ticket dans Redmine.</li></ul>
+<h4 class="doc-h1" id="cahier-s5"><span class="doc-num">5</span><span>Planning prévisionnel</span></h4>
+<div class="doc-table"><table><thead><tr><th>Phase</th><th>Contenu</th><th>Durée estimée</th></tr></thead><tbody><tr><td><b>Cadrage</b></td><td>Étude comparative des solutions, décision sur les sauvegardes</td><td>1 semaine</td></tr><tr><td><b>Préparation</b></td><td>Inventaire du parc, relevé Acronis, création du groupe</td><td>1 semaine</td></tr><tr><td><b>Configuration</b></td><td>Stratégies de sécurité dans Intune, affectation au groupe</td><td>1 semaine</td></tr><tr><td><b>Tests</b></td><td>3 postes représentatifs des 3 situations du parc</td><td>3 jours</td></tr><tr><td><b>Pilote</b></td><td>12 postes répartis sur les 7 services, puis recette</td><td>4 jours</td></tr><tr><td><b>Déploiement</b></td><td>211 postes en 4 lots, puis rattrapages</td><td>1 semaine</td></tr><tr><td><b>Clôture</b></td><td>Documentation, clôture de la console et du contrat Acronis</td><td>2 jours</td></tr></tbody></table></div>
+<p class="doc-note">Durée totale : <b>5 semaines</b>, du 11 septembre au 16 octobre 2026, avec sept jalons de validation.</p>
+<h4 class="doc-h1" id="cahier-s6"><span class="doc-num">6</span><span>Livrables attendus</span></h4>
+<ul><li>le cahier des charges et le planning du projet, suivis dans un tableau de bord de gestion de projet ;</li><li>les stratégies de sécurité Intune et le groupe d'appareils associé, documentés ;</li><li>le procès-verbal de recette du pilote, contenant les critères de réussite et les retours des 7 services ;</li><li>la procédure de migration pas à pas, réutilisable pour les nouveaux postes ;</li><li>le tableau de bord du portail Defender confirmant 240 postes protégés et 0 poste sous Acronis ;</li><li>la documentation d'exploitation pour l'équipe support : traiter une alerte, isoler un poste, ajouter une exclusion, intégrer un nouveau poste.</li></ul>
+<h4 class="doc-h1" id="cahier-s7"><span class="doc-num">7</span><span>Compétences SISR mobilisées</span></h4>
+<div class="doc-table"><table><thead><tr><th>Compétence</th><th>Application dans ce projet</th></tr></thead><tbody><tr><td><b>Gérer le patrimoine informatique</b></td><td>Inventaire des 240 postes, suivi des licences, clôture du contrat Acronis</td></tr><tr><td><b>Mettre à disposition un service</b></td><td>Protection des postes assurée sans interruption, information et accompagnement des utilisateurs</td></tr><tr><td><b>Travailler en mode projet</b></td><td>Cahier des charges, planning et jalons, répartition des rôles, gestion des risques</td></tr><tr><td><b>Sécuriser les équipements et les usages</b></td><td>EDR, règles de réduction de la surface d'attaque, pare-feu, contrôle des périphériques, protection contre les falsifications</td></tr><tr><td><b>Répondre aux incidents et demandes</b></td><td>Traitement des postes en échec, suivi et clôture des tickets dans Redmine</td></tr></tbody></table></div>
+              <p class="doc-end"><a href="#documents"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Revenir aux onglets</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="reader-panel" role="tabpanel" id="doc-procedure" aria-labelledby="tab-procedure" hidden>
+          <header class="doc-cover">
+            <p class="doc-kicker">ANNEXE  ·  BTS SIO OPTION SISR</p>
+            <h3 class="doc-title">Procédure de migration pas à pas</h3>
+            <p class="doc-subtitle">Agileva · Acronis Cyber Protect vers Microsoft Defender · 240 postes · Intune</p>
+            
+            
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e5/E5-Procedure-de-migration-Defender.pdf" download="E5-Procedure-de-migration-Defender.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">3 pages · 94 Ko</span>
+            </div>
+          </header>
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="Sommaire du document">
+              <details open>
+                <summary>Sommaire</summary>
+                <ol><li><a href="#procedure-s1"><span>1</span>Préparer</a></li><li><a href="#procedure-s2"><span>2</span>Relier Intune et Defender</a></li><li><a href="#procedure-s3"><span>3</span>Créer les sécurités et les affecter au groupe</a></li><li><a href="#procedure-s4"><span>4</span>Préparer le remplacement des sauvegardes</a></li><li><a href="#procedure-s5"><span>5</span>Tester sur 3 postes</a></li><li><a href="#procedure-s6"><span>6</span>Pilote : 12 postes, 7 services</a></li><li><a href="#procedure-s7"><span>7</span>Déployer sur la flotte</a></li><li><a href="#procedure-s8"><span>8</span>Finaliser</a></li></ol>
+              </details>
+            </nav>
+            <div class="doc-body">
+<p>Les 8 étapes de la migration, dans l'ordre. Cochez chaque action une fois faite, et validez le <b>contrôle</b> avant de passer à l'étape suivante. Le principe : les sécurités sont créées une fois et affectées au groupe <b>INTU-Cfg-Win-MSDefender</b> ; déployer, c'est ajouter des postes à ce groupe.</p>
+<h4 class="doc-h1 is-step" id="procedure-s1"><span class="doc-num">1</span><span>Préparer</span><span class="doc-step-meta">11/09 → 18/09</span></h4>
+<ul class="doc-checks"><li>Vérifier les licences : l'EDR est inclus avec Business Premium ou E5.</li><li>Vérifier dans Intune que les 240 postes sont gérés et à jour.</li><li>Relever les modules du plan Acronis et mesurer la RAM utilisée sur quelques postes.</li><li>Créer dans Entra ID le groupe d'appareils <b>INTU-Cfg-Win-MSDefender</b> (type Sécurité, appartenance Affecté).</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> le groupe existe et les postes sont bien gérés par Intune.</p></aside>
+<h4 class="doc-h1 is-step" id="procedure-s2"><span class="doc-num">2</span><span>Relier Intune et Defender</span><span class="doc-step-meta">18/09 → 18/09</span></h4>
+<ul class="doc-checks"><li>Portail Defender &gt; Fonctionnalités avancées : activer <b>« Connexion Microsoft Intune »</b>.</li><li>Intune &gt; Microsoft Defender for Endpoint : activer la connexion des appareils Windows.</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> l'état de la connexion est « Activé ».</p></aside>
+<h4 class="doc-h1 is-step" id="procedure-s3"><span class="doc-num">3</span><span>Créer les sécurités et les affecter au groupe</span><span class="doc-step-meta">23/09 → 29/09</span></h4>
+<ul class="doc-checks"><li>Intune &gt; Sécurité du point de terminaison : créer <b>Cfg-Win-MSDefender-AV</b>, <b>-ASR</b> (mode audit), <b>-EDR</b> et <b>-CtrlPC</b>.</li><li>Créer les stratégies de pare-feu <b>Cfg-Win-MSDefender-FW</b> et <b>-FW-Rules</b>.</li><li>Affecter chaque stratégie au groupe <b>INTU-Cfg-Win-MSDefender</b>, et à lui seul.</li><li>Activer la protection contre les falsifications.</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> toutes les stratégies sont affectées au groupe (et à aucun autre).</p></aside>
+<h4 class="doc-h1 is-step" id="procedure-s4"><span class="doc-num">4</span><span>Préparer le remplacement des sauvegardes</span><span class="doc-step-meta">24/09 → 07/10</span></h4>
+<ul class="doc-checks"><li>Activer la sauvegarde des dossiers connus par OneDrive sur les postes concernés.</li><li>Tester l'utilitaire de désinstallation d'Acronis sur un poste.</li><li>Déployer l'application Intune <b>Sauvegarde Cegestion</b> sur les 20 à 30 postes concernés, puis vérifier que l'archive <b>Cegestion_&lt;NOMDUPC&gt;.zip</b> est bien arrivée dans le OneDrive de chaque utilisateur.</li></ul>
+<aside class="doc-callout is-warn"><p><b>Attention :</b> désinstaller l'agent Acronis arrête aussi ses sauvegardes : aucun poste ne part sans son remplacement en place et vérifié.</p></aside>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> OneDrive en place, utilitaire fonctionnel, et une archive Cegestion présente pour chaque poste concerné.</p></aside>
+<h4 class="doc-h1 is-step" id="procedure-s5"><span class="doc-num">5</span><span>Tester sur 3 postes</span><span class="doc-step-meta">30/09 → 02/10</span></h4>
+<ul class="doc-checks"><li><b>Test 1</b> – poste avec Acronis : l'ajouter au groupe, vérifier le mode passif, puis retirer Acronis.</li><li><b>Test 2</b> – poste sans Acronis : l'ajouter au groupe, vérifier que Defender est actif et intégré.</li><li><b>Test 3</b> – poste neuf hors domaine : créer le poste, l'enrôler, l'ajouter au groupe.</li><li>Sur chaque poste : <code>Get-MpComputerStatus</code> → AMRunningMode « Passive Mode » puis « Normal ».</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> les 3 postes sont intégrés dans le portail et Defender y est actif.</p></aside>
+<h4 class="doc-h1 is-step" id="procedure-s6"><span class="doc-num">6</span><span>Pilote : 12 postes, 7 services</span><span class="doc-step-meta">05/10 → 08/10</span></h4>
+<ul class="doc-checks"><li>Ajouter les 12 postes pilotes au groupe, puis retirer Acronis.</li><li>Contrôler chaque poste et recueillir les retours des utilisateurs des 7 services.</li><li>Pilote concluant (11 postes sur 12 au minimum, aucun logiciel bloqué) : passer à l'étape 7. Sinon : corriger, retester, puis redécider.</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> PV de recette rempli et décision écrite.</p></aside>
+<h4 class="doc-h1 is-step" id="procedure-s7"><span class="doc-num">7</span><span>Déployer sur la flotte</span><span class="doc-step-meta">08/10 → 15/10</span></h4>
+<ul class="doc-checks"><li>08/10 : informer les utilisateurs, puis ajouter les 4 groupes de lots au groupe de sécurité — 211 postes passent en mode passif (53 + 53 + 53 + 52).</li><li>09/10 → 12/10 : retirer Acronis lot par lot dans la console, avec contrôle après chaque lot.</li><li>Rattraper les postes absents ou en échec.</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> 240 postes sur 240 avec Defender actif, 0 poste dans la console Acronis.</p></aside>
+<h4 class="doc-h1 is-step" id="procedure-s8"><span class="doc-num">8</span><span>Finaliser</span><span class="doc-step-meta">09/10 → 16/10</span></h4>
+<ul class="doc-checks"><li>Activer dans Intune la règle de conformité « antivirus requis ».</li><li>Clôturer Acronis (console et contrat), puis rédiger la documentation.</li><li>Traiter les recommandations de sécurité du portail Defender (pare-feu, PUA, analyses planifiées).</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> projet clôturé le 16/10.</p></aside>
+              <p class="doc-end"><a href="#documents"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Revenir aux onglets</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="reader-panel" role="tabpanel" id="doc-exploitation" aria-labelledby="tab-exploitation" hidden>
+          <header class="doc-cover">
+            <p class="doc-kicker">AGILEVA  ·  SERVICE INFORMATIQUE  ·  SUPPORT</p>
+            <h3 class="doc-title">Documentation d'exploitation</h3>
+            <p class="doc-subtitle">Protection des postes avec Microsoft Defender, Intune et la sauvegarde Cegestion<br>Ce qui se fait après la migration : contrôles, gestes courants, dépannage</p>
+            
+            <dl class="doc-meta-list"><div><dt>Objet</dt><dd><b>Exploiter au quotidien la protection des postes après la migration vers Microsoft Defender</b></dd></div><div><dt>Destinataire</dt><dd>Service support — toute personne amenée à traiter un poste ou une sauvegarde</dd></div><div><dt>Rédigé par</dt><dd>Swann Couppé — Support informatique</dd></div><div><dt>Version</dt><dd>Version 1 — état au 11 octobre 2026 (tâche 6.1 du projet)</dd></div></dl>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e5/E5-Documentation-exploitation-Defender.pdf" download="E5-Documentation-exploitation-Defender.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">6 pages · 105 Ko</span>
+            </div>
+          </header>
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="Sommaire du document">
+              <details open>
+                <summary>Sommaire</summary>
+                <ol><li><a href="#exploitation-s1"><span>1</span>Ce qui est en place</a></li><li><a href="#exploitation-s2"><span>2</span>Contrôles réguliers</a></li><li><a href="#exploitation-s3"><span>3</span>Les gestes courants</a></li><li><a href="#exploitation-s4"><span>4</span>La sauvegarde Cegestion au quotidien</a></li><li><a href="#exploitation-s5"><span>5</span>Restaurer une sauvegarde Cegestion</a></li><li><a href="#exploitation-s6"><span>6</span>Faire évoluer l'application de sauvegarde</a></li><li><a href="#exploitation-s7"><span>7</span>Ce qui reste à surveiller</a></li></ol>
+              </details>
+            </nav>
+            <div class="doc-body">
+<aside class="doc-callout is-info"><p><b>À quoi sert ce document :</b> ce document ne raconte pas le projet : il dit <b>ce qu'il faut faire</b> une fois qu'il est terminé. Le déroulement, les choix et les résultats figurent dans le <em>rapport de projet</em> ; la migration elle-même dans la <em>procédure de migration pas à pas</em>.</p></aside>
+<h4 class="doc-h1" id="exploitation-s1"><span class="doc-num">1</span><span>Ce qui est en place</span></h4>
+<p>Trois choses à connaître avant tout le reste.</p>
+<h5 class="doc-h2">Les groupes Entra ID</h5>
+<div class="doc-table"><table><thead><tr><th>Groupe</th><th>Type</th><th>Rôle</th></tr></thead><tbody><tr><td><b>INTU-Cfg-Win-MSDefender</b></td><td>Appareils</td><td>Porte les sept stratégies de sécurité. Un poste qui y entre est protégé ; un poste qui n'y est pas ne l'est pas.</td></tr><tr><td><b>INTU-WIN-PC-Grp01 à Grp04</b></td><td>Appareils</td><td>Les quatre lots de déploiement, imbriqués dans le groupe ci-dessus. Ils ont servi à étaler la bascule et restent en place.</td></tr><tr><td><b>INTU-App-Win-BackupCegestion</b></td><td>Utilisateurs</td><td>Porte l'application de sauvegarde Cegestion. Contient le groupe USRS-AllSalaries, c'est-à-dire tous les salariés.</td></tr></tbody></table></div>
+<h5 class="doc-h2">Les sept stratégies Intune</h5>
+<p>Elles sont affectées au groupe d'appareils, et à lui seul. Les modifier modifie le parc entier : toute modification passe par une demande tracée dans Redmine.</p>
+<div class="doc-table"><table><thead><tr><th>Stratégie</th><th>Ce qu'elle règle</th><th>Stratégie</th><th>Ce qu'elle règle</th></tr></thead><tbody><tr><td><b>Cfg-Win-MSDefender-AV</b></td><td>Antivirus</td><td>Cfg-Win-MSDefender-FW-Rules</td><td>Règles de flux</td></tr><tr><td><b>Cfg-Win-MSDefender-ASR</b></td><td>Surface d'attaque (audit)</td><td>Cfg-Win-MSDefender-CtrlPC</td><td>Périphériques USB</td></tr><tr><td><b>Cfg-Win-MSDefender-EDR</b></td><td>Intégration au service</td><td>Cfg-Win-MSDefender-AI</td><td>Analyse des alertes</td></tr><tr><td><b>Cfg-Win-MSDefender-FW</b></td><td>Pare-feu Windows</td><td></td><td></td></tr></tbody></table></div>
+<h5 class="doc-h2">La sauvegarde Cegestion</h5>
+<p>Application Win32 déployée par Intune, écrite en interne (version 1.0.0). Elle copie</p>
+<p><code>C:\Cegestion\Comptabilité\BaseCOM</code> et <code>\Sauvegardes</code> dans le OneDrive Entreprise de l'utilisateur, dossier « Sauvegardes Cegestion », sous la forme d'une archive par poste nommée</p>
+<p><code>Cegestion_&lt;NOMDUPC&gt;.zip</code>. Elle s'exécute à l'ouverture de session (+ 2 min) et chaque jour à 12 h 30, avec rattrapage si le poste était éteint.</p>
+<aside class="doc-callout is-info"><p><b>À savoir :</b> l'application est installée chez <b>tous les salariés</b>, pas seulement chez ceux qui utilisent Cegestion. C'est voulu : une liste nominative s'oublie à chaque arrivée ou changement de service. Sur un poste où les dossiers de Cegestion n'existent pas, l'application s'installe et ne copie rien.</p></aside>
+<h4 class="doc-h1" id="exploitation-s2"><span class="doc-num">2</span><span>Contrôles réguliers</span></h4>
+<p>Ces contrôles remplacent la surveillance qui se faisait dans la console Acronis. Tout se fait depuis Intune et le portail Defender, sans se connecter aux postes.</p>
+<div class="doc-table"><table><thead><tr><th>Quand</th><th>Quoi contrôler</th><th>Où</th><th>Ce qui doit alerter</th></tr></thead><tbody><tr><td><b>Chaque jour</b></td><td>Alertes et incidents en attente</td><td>Portail Defender · Incidents et alertes</td><td>Toute alerte de gravité moyenne ou haute non traitée</td></tr><tr><td><b>Chaque semaine</b></td><td>Postes non intégrés ou capteur en défaut</td><td>Portail Defender · Inventaire des appareils</td><td>Un poste « Inactif » depuis plus de 7 jours alors que son utilisateur travaille</td></tr><tr><td><b>Chaque semaine</b></td><td>Postes dont l'antivirus n'est pas actif</td><td>Intune · État de l'agent antivirus</td><td>Un poste resté en « Passive Mode » sans antivirus tiers installé</td></tr><tr><td><b>Chaque semaine</b></td><td>Postes absents du groupe de sécurité</td><td>Entra ID · INTU-Cfg-Win-MSDefender</td><td>Un poste du parc qui n'y figure pas : il n'est pas protégé</td></tr><tr><td><b>Chaque mois</b></td><td>Niveau d'exposition et recommandations</td><td>Portail Defender · Gestion des vulnérabilités</td><td>Une hausse du score d'exposition d'un mois sur l'autre</td></tr><tr><td><b>Chaque mois</b></td><td>Objets appareils en double ou obsolètes</td><td>Entra ID · Appareils</td><td>Des doublons, qui faussent les comptages du parc</td></tr></tbody></table></div>
+<aside class="doc-callout is-warn"><p><b>Point de vigilance :</b> les postes sont comptés dans trois endroits différents — Entra ID, Intune et le portail Defender — et les chiffres ne coïncident pas toujours : un objet obsolète, un poste réinstallé ou un doublon suffisent à créer un écart. Avant de conclure à un problème de protection, vérifier que l'écart ne vient pas de l'inventaire.</p></aside>
+<h4 class="doc-h1" id="exploitation-s3"><span class="doc-num">3</span><span>Les gestes courants</span></h4>
+<h5 class="doc-h2">Mettre un nouveau poste en service</h5>
+<p>C'est le geste le plus fréquent, et il tient en deux actions :</p>
+<ul><li>enrôler le poste dans <b>Intune</b> ;</li><li>l'ajouter au groupe <b>INTU-Cfg-Win-MSDefender</b>.</li></ul>
+<p class="doc-note">À sa première connexion, il reçoit les sept stratégies et apparaît dans le portail Defender. <b>Rien à installer</b> : Defender fait partie de Windows. Le compte de l'utilisateur étant déjà dans USRS-AllSalaries, la sauvegarde Cegestion s'installe également d'elle-même.</p>
+<p class="doc-note"><b>Poste sans utilisateur attribué</b> (stock, poste partagé, machine préparée à l'avance) : ouvrir la première session avec le <b>compte générique du service informatique</b>. Le poste est joint au domaine et enrôlé dans Intune, puis protégé comme les autres dès son ajout au groupe. La protection ne dépend pas de l'utilisateur du poste, mais de son appartenance au groupe de sécurité.</p>
+<h5 class="doc-h2">Dépannage côté Defender</h5>
+<div class="doc-table"><table><thead><tr><th>Situation</th><th>Ce qu'il faut faire</th></tr></thead><tbody><tr><td><b>Le poste n'apparaît pas dans le portail</b></td><td>Vérifier qu'il est bien membre du groupe de sécurité (directement ou via un groupe de lot), puis forcer la synchronisation Intune. Contrôler ensuite sur le poste avec <code>Get-MpComputerStatus</code>.</td></tr><tr><td><b>L'antivirus reste en mode passif</b></td><td>C'est qu'un autre antivirus est encore détecté. Vérifier qu'Acronis est bien désinstallé, nettoyer les traces résiduelles, redémarrer, puis recontrôler <code>AMRunningMode</code> : il doit afficher « Normal ».</td></tr><tr><td><b>Un logiciel métier est bloqué (faux positif)</b></td><td>Documenter le cas, ajouter l'exclusion dans la stratégie concernée, et la tracer dans Redmine. Une exclusion non documentée devient un trou de sécurité que plus personne ne sait expliquer.</td></tr><tr><td><b>Un poste est injoignable depuis plusieurs jours</b></td><td>Vérifier d'abord que l'utilisateur est présent. Un poste réellement éteint n'est pas un incident ; un poste utilisé mais muet en est un.</td></tr><tr><td><b>Un poste doit sortir du parc</b></td><td>Le retirer du groupe de sécurité et supprimer son objet dans Entra ID, sans quoi il continue d'être compté comme non protégé.</td></tr></tbody></table></div>
+<h5 class="doc-h2">La commande de contrôle sur un poste</h5>
+<pre><code>Get-MpComputerStatus |
+  Select-Object AMRunningMode, RealTimeProtectionEnabled,
+                IsTamperProtected, AntivirusSignatureLastUpdated</code></pre>
+<p class="doc-note">Attendu sur un poste sain : <b>AMRunningMode</b> = Normal, <b>RealTimeProtectionEnabled</b> = True, <b>IsTamperProtected</b> = True, et une signature datée du jour ou de la veille.</p>
+<h4 class="doc-h1" id="exploitation-s4"><span class="doc-num">4</span><span>La sauvegarde Cegestion au quotidien</span></h4>
+<h5 class="doc-h2">Ce que l'application installe sur le poste</h5>
+<ul><li><code> C:\ProgramData\SauvegardeCegestion</code> : les scripts de sauvegarde et de restauration. Le dossier est verrouillé — SYSTEM et Administrateurs en contrôle total, Utilisateurs en lecture seule.</li><li>La tâche planifiée <b>« Sauvegarde Cegestion »</b>, exécutée dans la session de l'utilisateur connecté, sans élévation.</li><li>La source d'événements <b>SauvegardeCegestion</b>, dans le journal Application.</li><li>La clé <code>HKLM\SOFTWARE\SauvegardeCegestion</code>, qui porte la version et sert de règle de détection à Intune.</li></ul>
+<h5 class="doc-h2">Lire le journal d'un poste</h5>
+<p>Observateur d'événements &gt; Journaux Windows &gt; Application, source <b>SauvegardeCegestion</b> :</p>
+<div class="doc-table"><table><thead><tr><th>ID</th><th>Signification</th><th>ID</th><th>Signification</th></tr></thead><tbody><tr><td>1000</td><td>Copie mise à jour — tout va bien</td><td>1004</td><td>Utilisateur ignoré (filtre)</td></tr><tr><td>1001</td><td>Rien à faire, aucun changement</td><td>1005</td><td><b>Alerte</b> : pas de sauvegarde depuis 7 jours</td></tr><tr><td>1002</td><td>Copie reportée, Cegestion est utilisé</td><td>1006</td><td>OneDrive non démarré, envoi en attente</td></tr><tr><td>1003</td><td>Ancienne copie mise de côté</td><td>1007</td><td><b>Alerte</b> : copie non envoyée depuis 24 h</td></tr><tr><td>1100</td><td><b>Erreur</b> — à traiter</td><td></td><td></td></tr></tbody></table></div>
+<p class="doc-note">Un poste qui n'enchaîne que des 1001 est normal : les données n'ont pas changé. Un poste qui n'écrit plus rien du tout est le vrai signal d'alerte.</p>
+<h5 class="doc-h2">Un poste Cegestion n'a plus de sauvegarde récente</h5>
+<div class="doc-table"><table><thead><tr><th>Ce que montre le journal</th><th>Cause probable</th><th>Ce qu'il faut faire</th></tr></thead><tbody><tr><td><b>1006 répété</b></td><td>OneDrive n'est pas démarré ou pas connecté</td><td>Ouvrir OneDrive sur le poste, vérifier la connexion du compte, attendre la synchronisation</td></tr><tr><td><b>1002 répété</b></td><td>Cegestion reste ouvert en permanence</td><td>Demander à l'utilisateur de fermer Cegestion en fin de journée ; la copie se fera au rattrapage</td></tr><tr><td><b>1004</b></td><td>Le compte est exclu (administrateur ou technicien)</td><td>Normal sur un compte de passage. Sur le poste d'un utilisateur, vérifier ses droits</td></tr><tr><td><b>1100</b></td><td>Erreur d'exécution</td><td>Relever le message de l'événement, puis redéployer l'application depuis Intune</td></tr><tr><td><b>Aucun événement</b></td><td>L'application n'est pas installée</td><td>Vérifier dans Intune que l'utilisateur est bien couvert par USRS-AllSalaries, et l'état d'installation de l'application</td></tr></tbody></table></div>
+<aside class="doc-callout is-warn"><p><b>Limite connue :</b> les alertes 1005 à 1007 <b>ne sont visibles que sur le poste</b> : il n'existe pas encore de vue centralisée. La stratégie de conformité personnalisée Intune qui la fournirait est écrite mais pas déployée. En attendant, un poste muet ne se signale pas tout seul — c'est le contrôle hebdomadaire qui doit le repérer.</p></aside>
+<h4 class="doc-h1" id="exploitation-s5"><span class="doc-num">5</span><span>Restaurer une sauvegarde Cegestion</span></h4>
+<p>La restauration se fait sur le poste, avec le script installé en même temps que la sauvegarde. Elle est conçue pour ne jamais détruire l'état existant.</p>
+<div class="doc-table"><table><thead><tr><th>Étape</th><th>Détail</th></tr></thead><tbody><tr><td>1 Fermer Cegestion</td><td>Le script refuse de travailler tant que le logiciel est ouvert, pour ne pas restaurer par-dessus des fichiers en cours d'écriture.</td></tr><tr><td>2 Lancer <code>Restaurer-Cegestion.ps1</code></td><td>Depuis <code>C:\ProgramData\SauvegardeCegestion</code>, avec les droits d'administration.</td></tr><tr><td>3 Choisir l'archive</td><td>Le script liste les archives présentes dans le OneDrive de l'utilisateur. Pour revenir à une version plus ancienne, passer d'abord par l'historique des versions de OneDrive.</td></tr><tr><td>4 Laisser la vérification se faire</td><td>L'archive est entièrement contrôlée <b>avant</b> toute modification. Si elle est incomplète, rien n'est touché.</td></tr><tr><td>5 Vérifier le résultat</td><td>Les dossiers remplacés sont conservés dans <code>&lt;dossier</code> <code>Cegestion&gt;\_avant_restauration_&lt;date&gt;</code>, jamais supprimés. En cas d'erreur en cours de route, l'état précédent est remis en place automatiquement.</td></tr></tbody></table></div>
+<h5 class="doc-h2">Départ d'un collaborateur</h5>
+<p>L'archive reste dans le OneDrive de la personne qui part. Dans un cabinet comptable, ses dossiers sont repris par un autre collaborateur : <b>l'archive Cegestion lui est remise avec le reste des documents de travail</b>, et suit donc la même règle de conservation. Elle peut aussi être récupérée plus tard si un dossier ancien doit être consulté.</p>
+<h4 class="doc-h1" id="exploitation-s6"><span class="doc-num">6</span><span>Faire évoluer l'application de sauvegarde</span></h4>
+<p>Toute modification passe par une <b>montée de version et un redéploiement Intune</b> — jamais par une retouche directe sur un poste, qui serait écrasée au déploiement suivant et invisible de la console.</p>
+<ul><li>modifier <code>install.ps1</code> ;</li><li>incrémenter le numéro de version ;</li><li>reporter <b>la même version</b> dans la règle de détection Intune (<code>HKLM\SOFTWARE\SauvegardeCegestion</code>, valeur Version) — c'est l'oubli le plus fréquent : sans cela, Intune considère l'ancienne version comme déjà installée et ne déploie rien ;</li><li>recréer le paquet <code>.intunewin</code> et le republier.</li></ul>
+<h5 class="doc-h2">Désinstaller l'application</h5>
+<p>Le script de désinstallation retire la tâche planifiée, les scripts, la source d'événements et la clé de registre. Il ne touche <b>jamais</b> aux données de Cegestion ni aux copies déjà présentes dans OneDrive. Le marqueur de détection n'est retiré qu'en dernier : si une étape échoue, Intune voit toujours l'application comme installée et relance la désinstallation.</p>
+<aside class="doc-callout is-warn"><p><b>Attention :</b> retirer une personne du groupe <b>ne désinstalle pas</b> l'application de son poste. Pour la retirer réellement, il faut une affectation « <b>Désinstaller</b> » dans Intune. À retenir avant toute réorganisation des groupes.</p></aside>
+<h4 class="doc-h1" id="exploitation-s7"><span class="doc-num">7</span><span>Ce qui reste à surveiller</span></h4>
+<ul><li>les <b>règles ASR</b> sont en mode audit. Leur passage en blocage se décide après analyse des journaux, pas avant, et poste par poste si nécessaire ;</li><li>les <b>exclusions</b> accordées pendant le pilote sont à réexaminer une fois le parc stabilisé ;</li><li>le <b>contrat Acronis</b> ne doit pas être reconduit tacitement : son échéance est à suivre ;</li><li>le <b>blocage des applications indésirables</b> et l'<b>accès contrôlé aux dossiers</b> ne sont pas encore en mode blocage ;</li><li>aucune <b>analyse antivirus complète</b> n'est encore planifiée sur le parc ;</li><li>les <b>logiciels tiers</b> en retard de version sont la première source d'exposition relevée par le portail : c'est le chantier le plus rentable du plan de durcissement.</li></ul>
+<div class="doc-table"><table><thead><tr><th>Besoin</th><th>Où aller</th></tr></thead><tbody><tr><td><b>Voir l'état de protection d'un poste</b></td><td>Portail Defender · Inventaire des appareils</td></tr><tr><td><b>Voir l'état de l'antivirus sur le parc</b></td><td>Intune · Rapports · État de l'agent antivirus</td></tr><tr><td><b>Modifier une stratégie de sécurité</b></td><td>Intune · Sécurité du point de terminaison</td></tr><tr><td><b>Ajouter ou retirer un poste de la protection</b></td><td>Entra ID · groupe INTU-Cfg-Win-MSDefender</td></tr><tr><td><b>Suivre l'installation de la sauvegarde</b></td><td>Intune · Applications · Sauvegarde Cegestion</td></tr><tr><td><b>Tracer une intervention</b></td><td>Redmine</td></tr></tbody></table></div>
+              <p class="doc-end"><a href="#documents"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Revenir aux onglets</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="reader-panel" role="tabpanel" id="doc-retrait" aria-labelledby="tab-retrait" hidden>
+          <header class="doc-cover">
+            <p class="doc-kicker">PROCÉDURE  ·  SERVICE INFORMATIQUE</p>
+            <h3 class="doc-title">Retrait de l'agent Acronis</h3>
+            <p class="doc-subtitle">Vider la console et clore le contrat · 240 postes · déploiement Intune</p>
+            
+            
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e5/E5-Procedure-retrait-Acronis.pdf" download="E5-Procedure-retrait-Acronis.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">4 pages · 80 Ko</span>
+            </div>
+          </header>
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="Sommaire du document">
+              <details open>
+                <summary>Sommaire</summary>
+                <ol><li><a href="#retrait-s1"><span>1</span>Vérifier les prérequis</a></li><li><a href="#retrait-s2"><span>2</span>Préparer le paquet Intune</a></li><li><a href="#retrait-s3"><span>3</span>Valider sur deux postes témoins</a></li><li><a href="#retrait-s4"><span>4</span>Déployer lot par lot</a></li><li><a href="#retrait-s5"><span>5</span>Suivre et rattraper</a></li><li><a href="#retrait-s6"><span>6</span>Vider la console Acronis</a></li><li><a href="#retrait-s7"><span>7</span>Tracer et clore</a></li><li><a href="#retrait-s8"><span>A</span>Ce que la procédure ne fait pas</a></li></ol>
+              </details>
+            </nav>
+            <div class="doc-body">
+<p>La migration vers Microsoft Defender est terminée : les 240 postes sont protégés, Defender est actif et les postes ont été retirés de leurs plans de protection Acronis. Il reste à <b>retirer l'agent de chaque machine</b>, ce qui permettra de vider la console et de clore le contrat.</p>
+<p>Cette procédure reprend volontairement la <b>même mécanique que la migration</b> : un paquet Intune affecté aux quatre groupes de lots existants, un contrôle entre chaque lot, et rien à faire sur les postes.</p>
+<aside class="doc-callout is-info"><p><b>Pourquoi deux passes :</b> l'agent Acronis ne se désinstalle pas d'un simple retrait du plan de protection : ses composants noyau ne partent qu'au redémarrage. Le paquet travaille donc en <b>deux passes</b> — une immédiate, une au prochain démarrage du poste — sans jamais forcer de redémarrage.</p></aside>
+<h4 class="doc-h1 is-step" id="retrait-s1"><span class="doc-num">1</span><span>Vérifier les prérequis</span></h4>
+<p>avant toute affectation</p>
+<ul class="doc-checks"><li>Dans la console Acronis, vérifier qu'<b>aucun poste n'est rattaché à un plan de protection</b> (Plans de protection : compteur à 0).</li><li>Vérifier que la <b>protection contre la désinstallation est levée</b> : sans cela l'agent refuse de partir, y compris quand le retrait est commandé localement.</li><li>Sur deux ou trois postes, contrôler que Defender est bien actif : <code>Get-MpComputerStatus | Select</code></li></ul>
+<p><code>AMRunningMode</code> doit renvoyer <b>Normal</b>.</p>
+<ul class="doc-checks"><li>Récupérer le <b>cleanup_tool.exe</b> correspondant à la version de l'agent déployée (ici 15.0.1.36170).</li></ul>
+<aside class="doc-callout is-warn"><p><b>Attention :</b> ne lancez rien tant que Defender n'est pas actif sur le parc : retirer Acronis d'un poste non protégé le laisserait sans antivirus.</p></aside>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> plans de protection à 0, protection anti-désinstallation levée, Defender en mode Normal.</p></aside>
+<h4 class="doc-h1 is-step" id="retrait-s2"><span class="doc-num">2</span><span>Préparer le paquet Intune</span></h4>
+<p>30 minutes</p>
+<ul class="doc-checks"><li>Réunir dans un dossier source : <b>Install-RetraitAcronis.ps1</b>, <b>Finaliser-RetraitAcronis.ps1</b>, <b>Uninstall-RetraitAcronis.ps1</b> et <b>cleanup_tool.exe</b>.</li><li>Générer le paquet avec <code>IntuneWinAppUtil.exe</code> en désignant Install-RetraitAcronis.ps1 comme fichier principal.</li><li>Créer l'application Win32 dans Intune avec les réglages du tableau ci-dessous.</li><li><b>Ne pas affecter l'application tout de suite.</b></li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> l'application apparaît dans Intune, sans affectation.</p></aside>
+<div class="doc-table"><table><thead><tr><th>Réglage</th><th>Valeur</th></tr></thead><tbody><tr><td><b>Installation</b></td><td>powershell -NoProfile -ExecutionPolicy Bypass -File Install-RetraitAcronis.ps1</td></tr><tr><td><b>Désinstallation</b></td><td>powershell -NoProfile -ExecutionPolicy Bypass -File Uninstall-RetraitAcronis.ps1</td></tr><tr><td><b>Comportement d'installation</b></td><td>Système</td></tr><tr><td><b>Comportement de redémarrage</b></td><td>Aucune action spécifique</td></tr><tr><td><b>Règle de détection</b></td><td>Registre · HKLM\SOFTWARE\Agileva\RetraitAcronis · valeur Version · chaîne égale à 1.0.0 · application 32 bits : Non</td></tr><tr><td><b>Codes de retour</b></td><td>0 = Réussite</td></tr></tbody></table></div>
+<h4 class="doc-h1 is-step" id="retrait-s3"><span class="doc-num">3</span><span>Valider sur deux postes témoins</span></h4>
+<p>J, puis J+1 après redémarrage</p>
+<ul class="doc-checks"><li>Affecter l'application en <b>Obligatoire</b> à deux postes nommés, pris parmi les douze postes pilotes du projet.</li><li>Forcer la synchronisation Intune, puis vérifier le journal <code>C:\ProgramData\RetraitAcronis\retrait.log</code>.</li><li>Vérifier auprès de l'utilisateur qu'<b>il n'a rien vu</b> : ni fenêtre, ni notification, ni demande de redémarrage.</li><li>Laisser le poste redémarrer normalement en fin de journée, puis contrôler le lendemain.</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> état <b>Termine</b> dans le registre, aucun service Acronis, Defender toujours en mode Normal.</p></aside>
+<h4 class="doc-h1 is-step" id="retrait-s4"><span class="doc-num">4</span><span>Déployer lot par lot</span></h4>
+<p>quatre jours ouvrés</p>
+<ul class="doc-checks"><li>Affecter l'application au groupe <b>INTU-WIN-PC-Grp01</b> (53 postes), puis contrôler le lendemain.</li><li>Puis <b>INTU-WIN-PC-Grp02</b> (53 postes).</li><li>Puis <b>INTU-WIN-PC-Grp03</b> (53 postes).</li><li>Puis <b>INTU-WIN-PC-Grp04</b> (52 postes).</li><li>Les douze postes pilotes, membres directs du groupe de sécurité, sont à traiter à part : ils ne font partie d'aucun groupe de lot.</li></ul>
+<aside class="doc-callout is-warn"><p><b>Attention :</b> ne pas enchaîner deux lots le même jour : le contrôle d'un lot suppose que les postes ont eu la nuit pour redémarrer.</p></aside>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> pour chaque lot, le script de contrôle annonce les postes propres et la liste de ceux en attente.</p></aside>
+<h4 class="doc-h1 is-step" id="retrait-s5"><span class="doc-num">5</span><span>Suivre et rattraper</span></h4>
+<p>en continu</p>
+<ul class="doc-checks"><li>Lancer le contrôle : <code>.\Controle-RetraitAcronis.ps1 -Postes (Get-Content.\postes.txt) -Csv</code></li></ul>
+<pre><code>.\retrait.csv</code></pre>
+<ul class="doc-checks"><li>Postes en <b>AttenteRedemarrage</b> : ne rien faire, la tâche planifiée finit le travail au prochain démarrage.</li><li>Postes en <b>EchecIntervention</b> : quatre passes n'ont pas suffi. Intervenir à la main sur le poste.</li><li>Postes qui ne remontent pas : vérifier qu'ils sont bien enrôlés dans Intune et qu'ils se connectent.</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> aucun poste en EchecIntervention, et le compte de postes propres égale l'effectif du parc.</p></aside>
+<div class="doc-table"><table><thead><tr><th>État dans le registre</th><th>Signification</th><th>Action</th></tr></thead><tbody><tr><td><b>Termine</b></td><td>L'agent est parti, la tâche s'est supprimée</td><td>aucune</td></tr><tr><td><b>AttenteRedemarrage</b></td><td>Nettoyage partiel, reprise au prochain démarrage</td><td>attendre</td></tr><tr><td><b>EchecIntervention</b></td><td>Quatre passes sans succès</td><td>traiter le poste à la main</td></tr><tr><td><b>(absent)</b></td><td>Le paquet n'est pas encore passé</td><td>vérifier l'affectation Intune</td></tr></tbody></table></div>
+<h4 class="doc-h1 is-step" id="retrait-s6"><span class="doc-num">6</span><span>Vider la console Acronis</span></h4>
+<p>une fois le contrôle au vert</p>
+<ul class="doc-checks"><li>Vérifier une dernière fois que <b>tous les postes sont propres</b> avec le script de contrôle.</li><li>Dans la console Acronis, <b>Paramètres &gt; Agents</b> : sélectionner les machines et les supprimer.</li><li>Prendre une <b>capture de la console vide</b> : elle sert de preuve de clôture.</li><li>Transmettre à la direction informatique pour la <b>clôture du contrat</b>.</li></ul>
+<aside class="doc-callout is-warn"><p><b>Attention :</b> ne supprimez jamais un poste de la console avant d'avoir vérifié que son agent est parti : la console perd alors tout moyen de le nettoyer à distance, et il faut passer physiquement sur la machine.</p></aside>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> inventaire Acronis vide, capture archivée.</p></aside>
+<h4 class="doc-h1 is-step" id="retrait-s7"><span class="doc-num">7</span><span>Tracer et clore</span></h4>
+<p>après la clôture</p>
+<ul class="doc-checks"><li>Archiver le <b>CSV de contrôle</b> et la capture de la console vide avec les livrables du projet.</li><li>Mettre à jour la tâche <b>6.2 – Clôturer la console et le contrat Acronis</b> sur monday.</li><li>Ajouter la procédure à la <b>documentation d'exploitation</b> remise au support.</li><li>Retirer l'affectation de l'application Intune une fois le parc traité, pour ne pas la rejouer sur les postes neufs.</li></ul>
+<aside class="doc-callout is-ok"><p><b>Contrôle :</b> projet clos, documentation à jour.</p></aside>
+<h4 class="doc-h1" id="retrait-s8"><span class="doc-num">A</span><span>Ce que la procédure ne fait pas</span></h4>
+<ul><li>Elle <b>ne désinscrit pas</b> les machines de la console Acronis : c'est l'étape 6, manuelle et volontairement séparée.</li><li>Elle <b>ne force aucun redémarrage</b> : un poste jamais redémarré restera en AttenteRedemarrage. Le déclencheur quotidien de 12 h 45 sert de filet, mais ne remplace pas un redémarrage.</li><li>Elle <b>ne réinstalle pas Acronis</b> et n'est pas réversible. La protection du poste est assurée par Defender, qui est déjà actif avant que la procédure ne démarre — c'est le sens du prérequis de l'étape 1.</li><li>Elle <b>ne touche pas à l'Acronis Secure Zone</b> : l'option correspondante de l'outil de nettoyage n'est volontairement pas utilisée, car elle supprimerait les sauvegardes qui s'y trouvent.</li></ul>
+<aside class="doc-callout is-ok"><p><b>Côté utilisateur :</b> tout s'exécute en compte <b>Système</b>, en session 0, fenêtres masquées, et la tâche planifiée est déclarée masquée. L'utilisateur ne voit rien et n'a rien à valider, conformément à l'exigence du cahier des charges : aucun passage sur les postes, aucune action des utilisateurs.</p></aside>
+              <p class="doc-end"><a href="#documents"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Revenir aux onglets</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- DOCS:END -->
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/deck.js"></script>
+  <script src="assets/js/reader.js"></script>
+</body>
+</html>

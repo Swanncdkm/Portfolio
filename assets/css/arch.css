@@ -1,0 +1,188 @@
+/* ==========================================================================
+   SCHÉMA D'ARCHITECTURE (page E6)
+   Dessiné en HTML pour rester net et lisible à toutes les tailles.
+   Dimensionné en « em » : la taille de police fixe l'échelle du schéma.
+   ========================================================================== */
+.arch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11em minmax(0, 2.7fr);
+  gap: 1em;
+  align-items: stretch;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+.arch b { color: #fff; font-weight: 600; }
+
+.arch-label {
+  margin-bottom: 0.7em;
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+/* Extérieur */
+.arch-ext { display: flex; flex-direction: column; gap: 0.8em; min-width: 0; }
+.arch-node {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 0.25em;
+  padding: 0.9em 1em;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.6em;
+  background: rgba(255, 255, 255, 0.02);
+}
+.arch-node > b { font-size: 1.08em; }
+.arch-small { font-size: 0.82em; color: var(--muted); }
+.arch-tags { display: flex; flex-wrap: wrap; gap: 0.35em; margin-top: 0.3em; }
+.arch-tag {
+  padding: 0.1em 0.55em;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.35em;
+  font-size: 0.76em;
+  color: var(--muted);
+}
+.arch-tag.is-gold { border-color: var(--gold-line); color: var(--gold-light); }
+
+/* Liaison */
+.arch-link { display: flex; flex-direction: column; justify-content: center; gap: 0.9em; min-width: 0; }
+.arch-box { display: grid; gap: 0.2em; font-size: 0.86em; text-align: center; }
+.arch-box.is-tunnel { padding: 0.7em 0.6em; border: 1px solid var(--gold-line); border-radius: 0.6em; background: var(--gold-tint); }
+.arch-box.is-tunnel b { color: var(--gold-light); }
+.arch-box.is-fw { padding: 0.6em; border: 1px dashed var(--border-strong); border-radius: 0.6em; color: var(--muted); }
+.arch-arrow {
+  position: relative;
+  height: 0;
+  margin: 0.2em 0.3em;
+  border-top: 2px dashed var(--gold);
+}
+.arch-arrow::after {
+  content: "";
+  position: absolute;
+  right: -0.15em;
+  top: -0.42em;
+  border-left: 0.6em solid var(--gold);
+  border-top: 0.38em solid transparent;
+  border-bottom: 0.38em solid transparent;
+}
+
+/* Baie */
+.arch-baie {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  min-width: 0;
+  padding: 0.9em 1em 1em;
+  border: 1px dashed var(--gold-line);
+  border-radius: 0.8em;
+}
+.arch-baie-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3em 1em; }
+.arch-baie-head .arch-label { margin: 0; }
+
+.arch-vm {
+  display: grid;
+  gap: 0.55em;
+  min-width: 0;
+  padding: 0.8em 1em;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.6em;
+  background: rgba(255, 255, 255, 0.02);
+}
+.arch-vm.is-main { border-color: var(--gold-line); background: rgba(201, 162, 76, 0.05); }
+.arch-vm-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2em 1em; }
+.arch-vm-head > span:first-child b { font-size: 1.08em; }
+.arch-mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.86em; color: var(--muted); }
+
+.arch-omv { display: grid; grid-template-columns: 1fr 1.05fr; gap: 1.2em; }
+.arch-list { display: grid; gap: 0.25em; align-content: start; font-size: 0.92em; }
+.arch-list span { position: relative; padding-left: 1em; }
+.arch-list span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.5em;
+  height: 1px;
+  background: var(--gold);
+}
+.arch-disks { display: grid; grid-template-columns: 1fr auto; gap: 0.3em 0.8em; align-items: stretch; font-size: 0.86em; }
+.arch-disk {
+  grid-column: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.22em 0.65em;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.35em;
+}
+.arch-disk > span { white-space: nowrap; }
+.arch-disk.is-raid { border-color: var(--gold-line); }
+.arch-raid {
+  grid-column: 2;
+  grid-row: 2 / span 3;
+  display: grid;
+  align-content: center;
+  padding-left: 0.7em;
+  border-left: 2px solid var(--gold);
+  font-size: 0.92em;
+}
+.arch-raid b { color: var(--gold-light); }
+
+.arch-ports { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35em; font-size: 0.86em; }
+.arch-ports > span:first-child { margin-right: 0.3em; color: var(--muted); }
+
+.arch-sup { text-align: center; font-size: 0.8em; color: var(--muted); }
+.arch-sup b { color: var(--gold-light); }
+
+.arch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em; }
+.arch-row .arch-vm > div { font-size: 0.92em; }
+
+/* Légende */
+.arch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 2.2em;
+  margin-top: 1.1em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--border);
+  font-size: 0.86em;
+  color: var(--muted);
+}
+.arch-legend b { color: var(--text); font-weight: 600; }
+
+/* Variantes d'échelle */
+.slide .arch { font-size: 0.72em; }
+.doc-body .arch { font-size: 11.5px; margin: 22px 0 8px; }
+.doc-body .arch-omv { grid-template-columns: 1fr 1.3fr; gap: 0.8em; }
+.doc-schema .arch { font-size: 15px; }
+.doc-schema { padding-top: 36px; }
+.doc-body .arch-legend { margin-bottom: 10px; }
+
+/* Masqué dans la version de la diapositive */
+.arch.is-compact .arch-detail { display: none; }
+
+/* Petits écrans : le schéma se lit de haut en bas */
+@media (max-width: 860px) {
+  .arch,
+  .doc-body .arch,
+  .doc-schema .arch,
+  .slide .arch { grid-template-columns: minmax(0, 1fr); font-size: 13px; }
+  .arch-ext { flex-direction: row; flex-wrap: wrap; }
+  .arch-ext .arch-label { flex: 1 0 100%; margin: 0; }
+  .arch-node { flex: 1 1 14em; }
+  .arch-arrow { width: 0; height: 1.6em; margin: 0 auto; border-top: 0; border-left: 2px dashed var(--gold); }
+  .arch-arrow::after {
+    right: auto;
+    top: auto;
+    bottom: -0.15em;
+    left: -0.5em;
+    border-top: 0.6em solid var(--gold);
+    border-bottom: 0;
+    border-left: 0.38em solid transparent;
+    border-right: 0.38em solid transparent;
+  }
+  .arch-omv,
+  .arch-row { grid-template-columns: minmax(0, 1fr); }
+}

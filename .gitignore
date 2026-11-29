@@ -1,0 +1,11 @@
+# Dossiers de travail : sources, scripts, documents non floutés
+_docs/
+_lab/
+_expo/
+_img/
+.claude/
+__pycache__/
+*.pyc
+prof-cdp/
+Thumbs.db
+desktop.ini

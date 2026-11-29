@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exposés · Swann Couppé</title>
+  <meta name="description" content="Exposés de Swann Couppé en BTS SIO SISR : Acronis Cyber Protect Cloud, Microsoft Intune et la baie de brassage.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/deck.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body data-page="exposes">
+  <header class="site-header" id="site-header"></header>
+
+  <main id="contenu" class="container">
+    <section class="page-hero">
+      <div class="intro">
+        <p class="kicker">Présentations</p>
+        <h1>Exposés</h1>
+        <p class="lead">
+          Trois exposés réalisés pendant ma formation : deux outils que j'utilise au quotidien en alternance
+          chez Agiléva, et le matériel qui fait vivre un réseau d'entreprise.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="exposes">
+      <h2 class="section-title">Les présentations</h2>
+      <p class="section-lead">
+        Choisissez un exposé, puis naviguez avec les flèches du clavier, les boutons ou la barre de progression.
+        Le commentaire de chaque diapositive est affiché en dessous.
+      </p>
+
+      <div class="reader" data-reader>
+        <div class="reader-tabs" role="tablist" aria-label="Exposés">
+          <button type="button" role="tab" id="tab-acronis" aria-controls="expo-acronis" aria-selected="true"><span class="reader-tab-num">01</span><span class="reader-tab-label">Acronis Cyber Protect</span><span class="reader-tab-meta">10 diapositives</span></button>
+          <button type="button" role="tab" id="tab-intune" aria-controls="expo-intune" aria-selected="false" tabindex="-1"><span class="reader-tab-num">02</span><span class="reader-tab-label">Microsoft Intune</span><span class="reader-tab-meta">10 diapositives</span></button>
+          <button type="button" role="tab" id="tab-baie" aria-controls="expo-baie" aria-selected="false" tabindex="-1"><span class="reader-tab-num">03</span><span class="reader-tab-label">La baie de brassage</span><span class="reader-tab-meta">11 diapositives</span></button>
+        </div>
+
+        <!-- ================================================================== -->
+        <!-- EXPOSÉ 1 · ACRONIS                                                 -->
+        <!-- ================================================================== -->
+        <div class="reader-panel expo-panel" role="tabpanel" id="expo-acronis" aria-labelledby="tab-acronis">
+          <div class="deck" data-deck="acronis">
+            <div class="deck-stage">
+
+              <section class="slide slide-cover" data-titre="Acronis Cyber Protect Cloud">
+                <div class="sl-cover">
+                  <div>
+                    <p class="sl-kicker">Exposé · BTS SIO option SISR</p>
+                    <h3 class="sl-title">Acronis Cyber Protect Cloud</h3>
+                    <p class="sl-sub">Sauvegarde et cybersécurité, administrées depuis une seule console</p>
+                    <p class="sl-cover-name">Swann Couppé</p>
+                    <p class="sl-cover-role">Technicien support informatique en alternance</p>
+                    <span class="sl-pill"><i data-ico="shield"></i>Un outil que j'ai administré au quotidien chez Agileva</span>
+                  </div>
+                  <div class="sl-logo">
+                    <dl class="sl-defs is-stacked">
+                      <div><dt>Mode SaaS</dt><dd>console hébergée dans le cloud, accessible depuis un navigateur</dd></div>
+                      <div><dt>Multi-clients</dt><dd>un prestataire gère plusieurs organisations depuis la même console</dd></div>
+                      <div><dt>Un agent par terminal</dt><dd>postes, serveurs et machines virtuelles</dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>Je vais vous présenter Acronis Cyber Protect Cloud, la solution qui assurait la sauvegarde et la protection des postes chez Agileva. Je l'ai administrée au quotidien pendant ma première année d'alternance.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Sommaire" hidden>
+                <div>
+                  <p class="sl-kicker">Sommaire</p>
+                  <h3 class="sl-title">Le déroulé de l'exposé</h3>
+                </div>
+                <ol class="sl-toc">
+                  <li><button type="button" data-goto="3"><b>01</b><span>Qu'est-ce qu'Acronis Cyber Protect ?</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="4"><b>02</b><span>La console d'administration</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="6"><b>03</b><span>Le plan de protection</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="7"><b>04</b><span>Alertes et remédiation</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="8"><b>05</b><span>Retour d'expérience</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="9"><b>06</b><span>Conclusion et compétences</span><i data-ico="arrow"></i></button></li>
+                </ol>
+                <div class="slide-notes">
+                  <p>Je commence par présenter la solution, puis sa console, le plan de protection appliqué aux postes et la gestion des alertes. Je termine par ce que son usage réel m'a appris, et les compétences mobilisées.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Qu'est-ce qu'Acronis Cyber Protect ?" hidden>
+                <div>
+                  <p class="sl-kicker">01 · Présentation</p>
+                  <h3 class="sl-title">Une solution SaaS hybride</h3>
+                  <p class="sl-sub">Sauvegarde et cybersécurité réunies dans un seul agent</p>
+                </div>
+                <div class="sl-body">
+                  <div class="sl-row" style="grid-template-columns: 1fr 1fr">
+                    <div class="sl-card sl-card-gold">
+                      <p class="sl-h"><i data-ico="shield"></i>L'objectif</p>
+                      <ul class="sl-list">
+                        <li>Garantir la <b>disponibilité</b> et l'<b>intégrité</b> des données</li>
+                        <li>Une <b>gestion centralisée</b> depuis une console cloud</li>
+                        <li>Un seul agent pour <b>sauvegarder et protéger</b> chaque terminal</li>
+                      </ul>
+                    </div>
+                    <div class="sl-card">
+                      <p class="sl-h"><i data-ico="layers"></i>Trois modèles de facturation</p>
+                      <dl class="sl-defs is-stacked">
+                        <div><dt>Par charge de travail</dt><dd>une licence par terminal ou par service protégé</dd></div>
+                        <div><dt>Au gigaoctet</dt><dd>selon le volume de données stockées, tous services confondus</dd></div>
+                        <div><dt>Par pack de fonctionnalités</dt><dd>Backup, Advanced Security… selon les besoins du client</dd></div>
+                      </dl>
+                    </div>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>Acronis Cyber Protect Cloud réunit sauvegarde et cybersécurité dans un seul agent installé sur chaque terminal, piloté depuis une console hébergée dans le cloud. L'objectif est d'assurer la disponibilité et l'intégrité des données.</p>
+                  <p>Point important pour gérer un parc : la facturation est flexible. On peut payer par charge de travail, au volume de données stockées, ou par pack de fonctionnalités adapté aux besoins du client.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="La console : monitoring global" hidden>
+                <div>
+                  <p class="sl-kicker">02 · La console</p>
+                  <h3 class="sl-title">Le monitoring global du parc</h3>
+                  <p class="sl-sub">Une vue unifiée des postes, serveurs et machines virtuelles</p>
+                </div>
+                <div class="sl-body">
+                  <figure class="sl-shot is-wide">
+                    <figcaption>Vue d'ensemble : alertes actives, activités des 7 derniers jours, santé des disques</figcaption>
+                    <img src="assets/img/exposes/acronis-tableau-de-bord.png" alt="Console Acronis : tableau de bord avec le résumé des alertes actives, les activités et l'état de santé des disques">
+                  </figure>
+                  <div class="sl-chips is-row">
+                    <span class="sl-chip"><i data-ico="alert"></i>Alertes classées par gravité</span>
+                    <span class="sl-chip"><i data-ico="trend"></i>Activités jour par jour</span>
+                    <span class="sl-chip"><i data-ico="database"></i>Santé des disques</span>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>La console donne une vue d'ensemble du parc : le résumé des alertes actives, l'historique des activités sur les sept derniers jours et l'état de santé des disques. C'est le premier écran que j'ouvrais chaque matin.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Les terminaux et le Score #CyberFit" hidden>
+                <div>
+                  <p class="sl-kicker">02 · La console</p>
+                  <h3 class="sl-title">Les terminaux et le Score #CyberFit</h3>
+                  <p class="sl-sub">Chaque machine reçoit une note de sécurité sur 850</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1.35fr 0.8fr 0.85fr; flex: 1">
+                  <figure class="sl-shot" style="--h: 24em">
+                    <figcaption>Liste des terminaux (données des clients masquées)</figcaption>
+                    <img src="assets/img/exposes/acronis-terminaux.png" alt="Console Acronis : liste des terminaux avec leur Score #CyberFit et leur état">
+                  </figure>
+                  <figure class="sl-shot" style="--h: 24em">
+                    <figcaption>Détail du score d'un poste</figcaption>
+                    <img src="assets/img/exposes/acronis-cyberfit.png" alt="Score #CyberFit d'un poste : 825 sur 850, détaillé par critère">
+                  </figure>
+                  <div class="sl-stack">
+                    <dl class="sl-defs">
+                      <div><dt>Anti-malware</dt><dd>/ 275</dd></div>
+                      <div><dt>Sauvegarde</dt><dd>/ 175</dd></div>
+                      <div><dt>Pare-feu</dt><dd>/ 175</dd></div>
+                      <div><dt>Chiffrement du disque</dt><dd>/ 125</dd></div>
+                      <div><dt>VPN</dt><dd>/ 75</dd></div>
+                      <div><dt>Trafic NTLM sortant</dt><dd>/ 25</dd></div>
+                    </dl>
+                    <p class="sl-small">État : <span class="sl-gold">vert</span> OK, orange attention, rouge critique.</p>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>La liste des terminaux affiche pour chaque machine son état et son Score #CyberFit, une note sur 850 qui évalue sa sécurité : anti-malware, sauvegarde, pare-feu, chiffrement du disque, VPN et trafic NTLM sortant. Le code couleur permet de repérer d'un coup d'œil les machines à traiter.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Le plan de protection" hidden>
+                <div>
+                  <p class="sl-kicker">03 · Le plan de protection</p>
+                  <h3 class="sl-title">Un plan de protection « tout-en-un »</h3>
+                  <p class="sl-sub">Trois modules appliqués à chaque poste</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 0.7fr 1fr 1fr; flex: 1">
+                  <figure class="sl-shot" style="--h: 24em">
+                    <figcaption>L'agent sur un poste</figcaption>
+                    <img src="assets/img/exposes/acronis-agent.png" alt="Agent Acronis Cyber Protect : sauvegarde, protection contre les virus et filtrage d'URL actifs">
+                  </figure>
+                  <div class="sl-card sl-card-gold">
+                    <p class="sl-h">Les trois modules</p>
+                    <dl class="sl-defs is-stacked">
+                      <div><dt>Sauvegarde</dt><dd>planifiée et automatique, vers le cloud</dd></div>
+                      <div><dt>Anti-malware</dt><dd>protection active contre les ransomwares</dd></div>
+                      <div><dt>Filtrage d'URL</dt><dd>blocage des sites dangereux</dd></div>
+                    </dl>
+                  </div>
+                  <div class="sl-card">
+                    <p class="sl-h"><i data-ico="sparkles"></i>Ce qui a évolué</p>
+                    <ul class="sl-list">
+                      <li>Un <b>Copilote</b> intégré à la console : un assistant IA</li>
+                      <li>La <b>gestion de Microsoft 365</b> depuis la même console</li>
+                      <li>Des modules <b>EDR / XDR</b> en option pour la détection et la réponse</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>Le plan de protection appliqué à chaque poste combine trois modules : la sauvegarde planifiée, l'anti-malware qui protège notamment contre les ransomwares, et le filtrage d'URL qui sécurise la navigation.</p>
+                  <p>La console a beaucoup évolué : elle intègre maintenant un assistant IA, la gestion de Microsoft 365, et des modules de détection et de réponse en option.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Alertes et remédiation" hidden>
+                <div>
+                  <p class="sl-kicker">04 · Alertes</p>
+                  <h3 class="sl-title">Analyse des alertes et remédiation</h3>
+                  <p class="sl-sub">Intervenir avant la perte de données</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 1.1fr; flex: 1">
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <figcaption>Alertes classées par gravité et par type</figcaption>
+                    <img src="assets/img/exposes/acronis-alertes.png" alt="Console Acronis : alertes classées par gravité (critique, erreur, avertissement) et par type">
+                  </figure>
+                  <ol class="sl-steps-v" style="align-self: center; gap: 1.4em">
+                    <li><span class="sl-num">1</span><span><b>Détecter</b><br><small>alertes critiques : échecs de sauvegarde, machines hors ligne</small></span></li>
+                    <li><span class="sl-num">2</span><span><b>Diagnostiquer</b><br><small>analyse des journaux : réseau, espace disque, agent arrêté</small></span></li>
+                    <li><span class="sl-num">3</span><span><b>Corriger</b><br><small>rétablir la communication, relancer la sauvegarde</small></span></li>
+                    <li><span class="sl-num">4</span><span><b>Vérifier</b><br><small>contrôler que l'alerte ne revient pas</small></span></li>
+                  </ol>
+                </div>
+                <div class="slide-notes">
+                  <p>Les alertes sont classées par gravité. Mon travail consistait à les traiter dans l'ordre : détecter les alertes critiques, comme les échecs de sauvegarde ou les machines hors ligne, diagnostiquer la cause dans les journaux — réseau, espace disque, agent arrêté —, corriger, puis vérifier que l'alerte ne revenait pas.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Retour d'expérience" hidden>
+                <div>
+                  <p class="sl-kicker">05 · Retour d'expérience</p>
+                  <h3 class="sl-title">Ce que l'usage m'a appris</h3>
+                  <p class="sl-sub">Une bonne solution sur le papier, une limite sur le terrain</p>
+                </div>
+                <div class="sl-body">
+                  <div class="sl-stats" style="grid-template-columns: repeat(3, auto); justify-content: start">
+                    <div class="sl-stat"><b>114</b><span>alertes actives</span></div>
+                    <div class="sl-stat"><b>22</b><span>sauvegardes en échec</span></div>
+                    <div class="sl-stat"><b>9</b><span>postes invisibles &gt; 30 jours</span></div>
+                  </div>
+                  <div class="sl-row" style="grid-template-columns: 1.2fr 1fr">
+                    <ul class="sl-list">
+                      <li>Après ~15 jours sans utilisation, <b>l'agent perdait le contact</b> avec la console</li>
+                      <li>Les mêmes postes retombaient : je traitais <b>le symptôme, pas la cause</b></li>
+                    </ul>
+                    <p class="sl-callout"><span>J'ai proposé de remplacer la solution : c'est devenu <b>mon projet d'E5</b>, la migration des 240 postes vers Microsoft Defender.</span></p>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>À l'usage, une limite est apparue : après une quinzaine de jours sans utilisation, l'agent perdait le contact avec la console. La console affichait 114 alertes, 22 sauvegardes en échec et 9 postes invisibles depuis plus d'un mois.</p>
+                  <p>Je rétablissais les mêmes postes encore et encore. J'ai donc proposé de remplacer la solution : c'est devenu mon projet d'E5, la migration des 240 postes vers Microsoft Defender.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Conclusion et compétences" hidden>
+                <div>
+                  <p class="sl-kicker">06 · Conclusion</p>
+                  <h3 class="sl-title">Conclusion et compétences</h3>
+                </div>
+                <div class="sl-body">
+                  <div class="sl-row" style="grid-template-columns: repeat(3, 1fr)">
+                    <div class="sl-card"><p class="sl-h"><i data-ico="server"></i>Maintien en condition</p><p class="sl-p">Garder les postes <b>opérationnels</b> et les sauvegardes à jour (MCO).</p></div>
+                    <div class="sl-card"><p class="sl-h"><i data-ico="shield"></i>Cybersécurité</p><p class="sl-p">Se protéger des <b>menaces modernes</b>, ransomwares en tête.</p></div>
+                    <div class="sl-card"><p class="sl-h"><i data-ico="cycle"></i>Continuité d'activité</p><p class="sl-p">Réduire les risques et <b>restaurer vite</b> en cas de sinistre (PCA).</p></div>
+                  </div>
+                  <p class="sl-banner"><span>Compétences mobilisées :</span><span><b>B1.1</b> gérer le patrimoine informatique</span><span><b>B1.2</b> répondre aux incidents</span><span><b>B1.6</b> assurer une veille</span></p>
+                </div>
+                <div class="slide-notes">
+                  <p>Pour conclure, une solution comme Acronis répond à trois enjeux : maintenir les postes en condition opérationnelle, les protéger contre les menaces actuelles, et assurer la continuité d'activité. Cet exposé mobilise la gestion du patrimoine informatique, la réponse aux incidents et la veille.</p>
+                </div>
+              </section>
+
+              <section class="slide slide-cover" data-titre="Merci" hidden>
+                <div>
+                  <p class="sl-kicker">Fin de l'exposé</p>
+                  <h3 class="sl-title">Merci de votre écoute</h3>
+                  <p class="sl-sub">Avez-vous des questions ?</p>
+                  <span class="sl-pill"><i data-ico="link"></i>La suite : la migration vers Microsoft Defender, présentée en épreuve E5</span>
+                </div>
+                <div class="slide-notes">
+                  <p>Merci de votre attention. Je suis à votre disposition pour vos questions.</p>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================== -->
+        <!-- EXPOSÉ 2 · INTUNE                                                  -->
+        <!-- ================================================================== -->
+        <div class="reader-panel expo-panel" role="tabpanel" id="expo-intune" aria-labelledby="tab-intune" hidden>
+          <div class="deck" data-deck="intune">
+            <div class="deck-stage">
+
+              <section class="slide slide-cover" data-titre="Microsoft Intune">
+                <div class="sl-cover">
+                  <div>
+                    <p class="sl-kicker">Exposé · BTS SIO option SISR</p>
+                    <h3 class="sl-title">Microsoft Intune</h3>
+                    <p class="sl-sub">Administrer et sécuriser un parc hybride depuis le cloud</p>
+                    <p class="sl-cover-name">Swann Couppé</p>
+                    <p class="sl-cover-role">Technicien support informatique en alternance</p>
+                    <span class="sl-pill"><i data-ico="cloud"></i>La console que j'utilise chaque jour chez Agileva</span>
+                  </div>
+                  <div class="sl-stats sl-stats-2">
+                    <div class="sl-stat"><b>225</b><span>postes Windows gérés</span></div>
+                    <div class="sl-stat"><b>355</b><span>comptes utilisateurs</span></div>
+                    <div class="sl-stat"><b>5</b><span>plateformes prises en charge</span></div>
+                    <div class="sl-stat"><b>1</b><span>console, dans le navigateur</span></div>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>Je vais vous présenter Microsoft Intune, la console qui permet d'administrer et de sécuriser un parc informatique depuis le cloud. Chez Agileva, elle gère 225 postes Windows et je l'utilise tous les jours.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Sommaire" hidden>
+                <div>
+                  <p class="sl-kicker">Sommaire</p>
+                  <h3 class="sl-title">Le déroulé de l'exposé</h3>
+                </div>
+                <ol class="sl-toc">
+                  <li><button type="button" data-goto="3"><b>01</b><span>Le centre d'administration</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="4"><b>02</b><span>Gérer les appareils</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="5"><b>03</b><span>Identités et groupes</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="6"><b>04</b><span>Distribuer les applications</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="7"><b>05</b><span>Sécurité : le modèle Zero Trust</span><i data-ico="arrow"></i></button></li>
+                  <li><button type="button" data-goto="8"><b>06</b><span>Pourquoi Intune ? Conclusion</span><i data-ico="arrow"></i></button></li>
+                </ol>
+                <div class="slide-notes">
+                  <p>Je présente d'abord la console, puis les trois objets qu'elle gère — les appareils, les identités et les applications —, la sécurité, et enfin les raisons de choisir Intune.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Le centre d'administration" hidden>
+                <div>
+                  <p class="sl-kicker">01 · La console</p>
+                  <h3 class="sl-title">Le centre d'administration Intune</h3>
+                  <p class="sl-sub">Toute l'administration depuis un navigateur web</p>
+                </div>
+                <div class="sl-body">
+                  <figure class="sl-shot" style="--h: 20.5em">
+                    <figcaption>Accueil du centre d'administration (compte administrateur masqué)</figcaption>
+                    <img src="assets/img/exposes/intune-accueil.png" alt="Centre d'administration Microsoft Intune : état du parc et raccourcis">
+                  </figure>
+                  <div class="sl-chips is-row">
+                    <span class="sl-chip"><i data-ico="monitor"></i>intune.microsoft.com</span>
+                    <span class="sl-chip"><i data-ico="alert"></i>L'état du parc en un coup d'œil</span>
+                    <span class="sl-chip"><i data-ico="sparkles"></i>Copilot intégré</span>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>Intune s'administre entièrement depuis un navigateur. Dès l'accueil, on voit l'état du parc : les appareils non conformes, les stratégies en erreur, les échecs d'installation. La console intègre aussi Copilot, un assistant IA.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Gérer les appareils" hidden>
+                <div>
+                  <p class="sl-kicker">02 · Appareils</p>
+                  <h3 class="sl-title">Gérer tous les appareils</h3>
+                  <p class="sl-sub">Windows, mais aussi iOS, macOS, Android et Linux</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1.9fr 1fr; flex: 1">
+                  <figure class="sl-shot is-wide">
+                    <figcaption>Appareils par plateforme</figcaption>
+                    <img src="assets/img/exposes/intune-appareils.png" alt="Intune : vue des appareils par plateforme, 225 appareils Windows">
+                  </figure>
+                  <dl class="sl-defs is-stacked">
+                    <div><dt>Inscrire</dt><dd>enrôler les postes, automatiquement avec Windows Autopilot</dd></div>
+                    <div><dt>Configurer</dt><dd>appliquer des profils et des stratégies à distance</dd></div>
+                    <div><dt>Contrôler la conformité</dt><dd>chiffrement, système à jour, antivirus actif</dd></div>
+                    <div><dt>Mettre à jour</dt><dd>piloter les mises à jour Windows par vagues</dd></div>
+                  </dl>
+                </div>
+                <div class="slide-notes">
+                  <p>Intune gère tous types d'appareils. Chez Agileva ce sont 225 postes Windows. Le cycle est toujours le même : inscrire l'appareil, le configurer à distance, vérifier qu'il est conforme aux règles de sécurité, et piloter ses mises à jour.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Identités et groupes" hidden>
+                <div>
+                  <p class="sl-kicker">03 · Identités</p>
+                  <h3 class="sl-title">Identités et groupes</h3>
+                  <p class="sl-sub">L'Active Directory local, synchronisé avec Microsoft Entra ID</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 1.25fr; flex: 1">
+                  <figure class="sl-shot is-wide">
+                    <figcaption>L'annuaire Active Directory local</figcaption>
+                    <img src="assets/img/exposes/ad-arborescence.png" alt="Console Utilisateurs et ordinateurs Active Directory : unités d'organisation du domaine">
+                  </figure>
+                  <div class="sl-stack">
+                    <figure class="sl-shot is-wide">
+                      <figcaption>Les comptes dans Microsoft Entra ID (liste masquée)</figcaption>
+                      <img src="assets/img/exposes/intune-utilisateurs.png" alt="Microsoft Entra ID : 355 utilisateurs trouvés">
+                    </figure>
+                    <ul class="sl-list">
+                      <li>Les comptes de l'<b>AD</b> sont synchronisés dans <b>Entra ID</b> (ex-Azure AD)</li>
+                      <li>Les <b>groupes</b> ciblent les stratégies, les applications et les licences</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>Les comptes sont créés dans l'Active Directory local puis synchronisés dans Microsoft Entra ID, l'ancien Azure Active Directory. Tout repose ensuite sur les groupes : ce sont eux qui reçoivent les stratégies, les applications et les licences. C'est d'ailleurs ce principe que j'ai utilisé dans mon projet d'E5.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Distribuer les applications" hidden>
+                <div>
+                  <p class="sl-kicker">04 · Applications</p>
+                  <h3 class="sl-title">Distribuer les applications</h3>
+                  <p class="sl-sub">Sans passer sur les postes, sans droits d'administrateur pour l'utilisateur</p>
+                </div>
+                <div class="sl-body">
+                  <ol class="sl-flow">
+                    <li><span class="sl-num">1</span><span><b>Préparer</b><small>Microsoft 365, Store ou paquet Win32</small></span></li>
+                    <li><span class="sl-num">2</span><span><b>Affecter</b><small>à un groupe d'utilisateurs ou d'appareils</small></span></li>
+                    <li><span class="sl-num">3</span><span><b>Installer</b><small>obligatoire, ou disponible en libre-service</small></span></li>
+                    <li><span class="sl-num">4</span><span><b>Suivre</b><small>état d'installation poste par poste</small></span></li>
+                  </ol>
+                  <div class="sl-row" style="grid-template-columns: 1fr 1fr">
+                    <div class="sl-card sl-card-gold">
+                      <p class="sl-h"><i data-ico="grid"></i>Le Portail d'entreprise</p>
+                      <p class="sl-p">Un « App Store » interne : chaque salarié installe lui-même <b>les applications autorisées</b>.</p>
+                    </div>
+                    <div class="sl-card">
+                      <p class="sl-h"><i data-ico="code"></i>Exemple réel</p>
+                      <p class="sl-p">L'application de <b>sauvegarde Cegestion</b> de mon projet E5, déployée en Win32 sur tous les salariés.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="slide-notes">
+                  <p>Pour les applications, on prépare le paquet, on l'affecte à un groupe, puis on choisit si l'installation est obligatoire ou proposée en libre-service dans le Portail d'entreprise, une sorte d'App Store interne. Aucun déplacement sur les postes, et l'utilisateur n'a pas besoin d'être administrateur.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Sécurité : le modèle Zero Trust" hidden>
+                <div>
+                  <p class="sl-kicker">05 · Sécurité</p>
+                  <h3 class="sl-title">Le modèle Zero Trust</h3>
+                  <p class="sl-sub">Ne jamais faire confiance par défaut : toujours vérifier</p>
+                </div>
+                <div class="sl-body">
+                  <div class="sl-states">
+                    <div class="sl-state">
+                      <p>1 · L'appareil</p>
+                      <ul><li>Chiffré, à jour, antivirus actif ?</li><li>Statut <span class="sl-badge b-on">conforme</span></li></ul>
+                    </div>
+                    <div class="sl-arrow"><i data-ico="arrow"></i>conformité</div>
+                    <div class="sl-state">
+                      <p>2 · L'accès conditionnel</p>
+                      <ul><li>Entra ID vérifie l'identité</li><li>et l'état de l'appareil</li></ul>
+                    </div>
+                    <div class="sl-arrow"><i data-ico="arrow"></i>autorisé</div>
+                    <div class="sl-state is-target">
+                      <p>3 · Les ressources</p>
+                      <ul><li>Messagerie, fichiers,</li><li>applications métier</li></ul>
+                    </div>
+                  </div>
+                  <p class="sl-callout"><span><b>Sécurité du point de terminaison :</b> antivirus, pare-feu et EDR se configurent aussi dans Intune, avec Microsoft Defender — la base de mon projet E5.</span></p>
+                </div>
+                <div class="slide-notes">
+                  <p>Intune applique le modèle Zero Trust : on ne fait jamais confiance par défaut. Un appareil doit d'abord être conforme — chiffré, à jour, protégé. L'accès conditionnel d'Entra ID vérifie ensuite l'identité et l'état de l'appareil avant d'ouvrir l'accès à la messagerie, aux fichiers ou aux applications.</p>
+                  <p>Les protections des postes, antivirus, pare-feu et EDR, se configurent aussi depuis Intune avec Microsoft Defender.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Pourquoi choisir Intune ?" hidden>
+                <div>
+                  <p class="sl-kicker">06 · Bilan</p>
+                  <h3 class="sl-title">Pourquoi choisir Microsoft Intune ?</h3>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1.1fr 1fr; flex: 1">
+                  <ul class="sl-checks" style="align-self: center">
+                    <li><i data-ico="check"></i>Plus d'infrastructure locale lourde : gain de place et d'argent</li>
+                    <li><i data-ico="check"></i>Chaque appareil vérifié avant d'accéder aux ressources</li>
+                    <li><i data-ico="check"></i>Une console unique pour tous les types d'appareils</li>
+                    <li><i data-ico="check"></i>Des tâches automatisées, sans déplacement</li>
+                    <li><i data-ico="check"></i>Du temps gagné pour le support, des utilisateurs mieux protégés</li>
+                  </ul>
+                  <figure class="sl-shot" style="--h: 15em; align-self: center">
+                    <figcaption>Intune gère les utilisateurs, les appareils, les applications et les données</figcaption>
+                    <img src="assets/img/exposes/intune-schema.png" alt="Schéma : Microsoft Intune relié aux utilisateurs, appareils, applications et données">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>Intune supprime le besoin d'une infrastructure locale lourde, vérifie chaque appareil avant de lui donner accès, et regroupe tout dans une seule console. L'automatisation fait gagner du temps au support tout en protégeant mieux les utilisateurs.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Conclusion" hidden>
+                <div>
+                  <p class="sl-kicker">Conclusion</p>
+                  <h3 class="sl-title">Un pilier de l'IT moderne</h3>
+                </div>
+                <div class="sl-body">
+                  <div class="sl-row" style="grid-template-columns: repeat(3, 1fr)">
+                    <div class="sl-card"><p class="sl-h"><i data-ico="cloud"></i>Hybride</p><p class="sl-p">Le même parc géré au bureau, en télétravail et en mobilité.</p></div>
+                    <div class="sl-card"><p class="sl-h"><i data-ico="sparkles"></i>L'IA arrive</p><p class="sl-p">Copilot et l'Intune Suite assistent l'analyse et le dépannage.</p></div>
+                    <div class="sl-card"><p class="sl-h"><i data-ico="lock"></i>Contrôle et liberté</p><p class="sl-p">Plus de contrôle pour l'IT, plus de liberté pour travailler de partout.</p></div>
+                  </div>
+                  <p class="sl-banner"><span>Compétences mobilisées :</span><span><b>B1.1</b> gérer le patrimoine informatique</span><span><b>B1.5</b> mettre à disposition un service</span><span><b>B1.6</b> assurer une veille</span></p>
+                </div>
+                <div class="slide-notes">
+                  <p>Intune est devenu un pilier de l'informatique moderne et hybride. L'intelligence artificielle s'y intègre de plus en plus. Il permet de gagner en contrôle tout en laissant aux utilisateurs la liberté de travailler de n'importe où.</p>
+                </div>
+              </section>
+
+              <section class="slide slide-cover" data-titre="Merci" hidden>
+                <div>
+                  <p class="sl-kicker">Fin de l'exposé</p>
+                  <h3 class="sl-title">Merci de votre écoute</h3>
+                  <p class="sl-sub">Avez-vous des questions ?</p>
+                </div>
+                <div class="slide-notes">
+                  <p>Merci de votre attention. Je suis à votre disposition pour vos questions.</p>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================== -->
+        <!-- EXPOSÉ 3 · BAIE DE BRASSAGE                                        -->
+        <!-- ================================================================== -->
+        <div class="reader-panel expo-panel" role="tabpanel" id="expo-baie" aria-labelledby="tab-baie" hidden>
+          <div class="deck" data-deck="baie">
+            <div class="deck-stage">
+
+              <section class="slide slide-cover" data-titre="La baie de brassage">
+                <div class="sl-cover" style="grid-template-columns: 1.6fr 0.7fr">
+                  <div>
+                    <p class="sl-kicker">Exposé · BTS SIO option SISR</p>
+                    <h3 class="sl-title">La baie de brassage</h3>
+                    <p class="sl-sub">Le cœur physique du réseau d'une entreprise</p>
+                    <p class="sl-cover-name">Swann Couppé</p>
+                    <p class="sl-cover-role">Technicien support informatique en alternance</p>
+                    <span class="sl-pill"><i data-ico="server"></i>Visite d'une baie réelle, équipement par équipement</span>
+                  </div>
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <img src="assets/img/exposes/baie-vue-ensemble.jpg" alt="Photo d'une baie de brassage réelle, portes ouvertes">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>Je vais vous présenter la baie de brassage, l'armoire qui regroupe tout le matériel réseau d'une entreprise. Je m'appuie sur les photos d'une baie réelle, en la parcourant équipement par équipement.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Ce que contient la baie" hidden>
+                <div>
+                  <p class="sl-kicker">Sommaire</p>
+                  <h3 class="sl-title">Ce que contient la baie</h3>
+                  <p class="sl-sub">Une armoire normalisée 19 pouces, où chaque équipement a sa place</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 1fr 0.55fr; flex: 1">
+                  <ol class="sl-toc" style="font-size: 0.86em">
+                    <li><button type="button" data-goto="3"><b>01</b><span>Le bandeau de brassage</span><i data-ico="arrow"></i></button></li>
+                    <li><button type="button" data-goto="4"><b>02</b><span>Le serveur</span><i data-ico="arrow"></i></button></li>
+                    <li><button type="button" data-goto="5"><b>03</b><span>Le pare-feu</span><i data-ico="arrow"></i></button></li>
+                    <li><button type="button" data-goto="6"><b>04</b><span>Le switch informatique</span><i data-ico="arrow"></i></button></li>
+                  </ol>
+                  <ol class="sl-toc" style="font-size: 0.86em">
+                    <li><button type="button" data-goto="7"><b>05</b><span>Le switch téléphonie</span><i data-ico="arrow"></i></button></li>
+                    <li><button type="button" data-goto="8"><b>06</b><span>L'onduleur</span><i data-ico="arrow"></i></button></li>
+                    <li><button type="button" data-goto="9"><b>07</b><span>Le serveur NAS</span><i data-ico="arrow"></i></button></li>
+                    <li><button type="button" data-goto="10"><b>08</b><span>L'accès Starlink</span><i data-ico="arrow"></i></button></li>
+                  </ol>
+                  <figure class="sl-shot" style="--h: 20em">
+                    <figcaption>Exemple de baie 19 pouces</figcaption>
+                    <img src="assets/img/exposes/baie-baie-type.jpg" alt="Baie informatique 19 pouces vide, porte vitrée">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>Une baie de brassage est une armoire au format normalisé 19 pouces. On y range tous les équipements du réseau. Je vais les présenter un par un, dans l'ordre où on les rencontre.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Le bandeau de brassage" hidden>
+                <div>
+                  <p class="sl-kicker">01 · Bandeau de brassage</p>
+                  <h3 class="sl-title">Le bandeau de brassage</h3>
+                  <p class="sl-sub">Le point d'arrivée de toutes les prises du bâtiment</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 1fr 0.6fr; flex: 1">
+                  <dl class="sl-defs is-stacked">
+                    <div><dt>Connecter</dt><dd>chaque prise murale arrive sur un port du bandeau</dd></div>
+                    <div><dt>Relier</dt><dd>un cordon de brassage relie ce port au switch</dd></div>
+                    <div><dt>Organiser</dt><dd>étiquettes et couleurs pour s'y retrouver</dd></div>
+                    <div><dt>Sécuriser</dt><dd>on ne touche jamais au câblage fixe du bâtiment</dd></div>
+                  </dl>
+                  <figure class="sl-shot is-wide" style="align-self: center">
+                    <figcaption>Un bandeau de brassage bien organisé</figcaption>
+                    <img src="assets/img/exposes/baie-produit-bandeau.jpg" alt="Bandeaux de brassage avec cordons de couleur rangés">
+                  </figure>
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <figcaption>Dans la baie</figcaption>
+                    <img src="assets/img/exposes/baie-bandeau.jpg" alt="Photo de la baie, zoom sur les bandeaux de brassage en haut">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>Le bandeau de brassage est le point d'arrivée de toutes les prises réseau du bâtiment. Pour connecter un poste, on relie le port du bandeau au switch avec un cordon de brassage. On peut ainsi changer une connexion sans toucher au câblage fixe, et un étiquetage clair permet de s'y retrouver.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Le serveur" hidden>
+                <div>
+                  <p class="sl-kicker">02 · Serveur</p>
+                  <h3 class="sl-title">Le serveur</h3>
+                  <p class="sl-sub">Il héberge les services de l'entreprise</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 1fr 0.6fr; flex: 1">
+                  <div class="sl-stack">
+                    <ul class="sl-checks">
+                      <li><i data-ico="check"></i>Haute disponibilité</li>
+                      <li><i data-ico="check"></i>Traitement simultané des demandes</li>
+                      <li><i data-ico="check"></i>Sécurité renforcée</li>
+                      <li><i data-ico="check"></i>Fiabilité, composants redondants</li>
+                      <li><i data-ico="check"></i>Évolutivité</li>
+                    </ul>
+                    <p class="sl-small">Aujourd'hui, un serveur physique héberge souvent <b>plusieurs serveurs virtuels</b> grâce à un hyperviseur.</p>
+                  </div>
+                  <figure class="sl-shot is-wide" style="align-self: center">
+                    <figcaption>Serveurs au format rack</figcaption>
+                    <img src="assets/img/exposes/baie-produit-serveurs.jpg" alt="Serveurs au format rack dans une baie">
+                  </figure>
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <figcaption>Dans la baie</figcaption>
+                    <img src="assets/img/exposes/baie-serveur.jpg" alt="Photo de la baie, zoom sur le serveur">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>Le serveur héberge les services de l'entreprise : annuaire, fichiers, applications. Il est conçu pour fonctionner en continu, traiter beaucoup de demandes en même temps et résister aux pannes grâce à des composants redondants. Aujourd'hui, un seul serveur physique héberge souvent plusieurs serveurs virtuels.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Le pare-feu" hidden>
+                <div>
+                  <p class="sl-kicker">03 · Pare-feu</p>
+                  <h3 class="sl-title">Le pare-feu</h3>
+                  <p class="sl-sub">Le gardien entre Internet et le réseau interne</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 1.1fr 0.5fr; flex: 1">
+                  <dl class="sl-defs is-stacked">
+                    <div><dt>Protéger</dt><dd>le réseau interne des attaques venues d'Internet</dd></div>
+                    <div><dt>Bloquer</dt><dd>le trafic non autorisé, selon des règles</dd></div>
+                    <div><dt>Contrôler</dt><dd>les applications et les sites utilisés</dd></div>
+                    <div><dt>Gérer</dt><dd>les accès VPN des collaborateurs à distance</dd></div>
+                    <div><dt>Surveiller</dt><dd>journaliser et alerter en cas d'anomalie</dd></div>
+                  </dl>
+                  <figure class="sl-shot is-wide" style="align-self: center">
+                    <figcaption>Pare-feu nouvelle génération au format rack</figcaption>
+                    <img src="assets/img/exposes/baie-produit-pare-feu.jpg" alt="Pare-feu matériel au format rack, face avant avec ports réseau">
+                  </figure>
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <figcaption>Dans la baie</figcaption>
+                    <img src="assets/img/exposes/baie-pare-feu.jpg" alt="Photo de la baie, zoom sur le pare-feu">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>Le pare-feu est le gardien entre Internet et le réseau de l'entreprise. Il bloque le trafic non autorisé selon des règles, contrôle les applications et les sites, gère les accès VPN des salariés à distance et journalise ce qui se passe pour alerter en cas d'anomalie.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Le switch informatique" hidden>
+                <div>
+                  <p class="sl-kicker">04 · Switch informatique</p>
+                  <h3 class="sl-title">Le switch informatique</h3>
+                  <p class="sl-sub">Il relie entre eux tous les équipements du réseau</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 1fr 0.75fr; flex: 1">
+                  <dl class="sl-defs is-stacked">
+                    <div><dt>Non manageable</dt><dd>branché et prêt, sans configuration</dd></div>
+                    <div><dt>Manageable</dt><dd>VLAN, supervision, sécurité des ports</dd></div>
+                    <div><dt>PoE</dt><dd>alimente les téléphones, bornes Wi-Fi et caméras par le câble réseau</dd></div>
+                    <div><dt>Industriel</dt><dd>résiste aux environnements difficiles</dd></div>
+                  </dl>
+                  <figure class="sl-shot is-wide" style="align-self: center">
+                    <figcaption>Switch et cordons de brassage</figcaption>
+                    <img src="assets/img/exposes/baie-produit-switch.jpg" alt="Switch réseau avec de nombreux câbles de couleur connectés">
+                  </figure>
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <figcaption>Dans la baie</figcaption>
+                    <img src="assets/img/exposes/baie-switch-info.jpg" alt="Photo de la baie, zoom sur le switch informatique">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>Le switch relie entre eux tous les équipements du réseau. Il en existe plusieurs types : non manageable, simplement branché ; manageable, qui permet de créer des VLAN et de superviser ; PoE, qui alimente des appareils par le câble réseau ; et industriel, pour les environnements difficiles.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Le switch téléphonie" hidden>
+                <div>
+                  <p class="sl-kicker">05 · Switch téléphonie</p>
+                  <h3 class="sl-title">Le switch téléphonie</h3>
+                  <p class="sl-sub">Du standard classique à la téléphonie sur IP</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 1.1fr 0.6fr; flex: 1">
+                  <dl class="sl-defs is-stacked">
+                    <div><dt>PABX</dt><dd>Private Automatic Branch Exchange : le standard téléphonique classique</dd></div>
+                    <div><dt>IPBX</dt><dd>le standard sur IP : la voix circule sur le réseau informatique</dd></div>
+                    <div><dt>PoE</dt><dd>les téléphones IP sont alimentés par le switch</dd></div>
+                  </dl>
+                  <figure class="sl-shot is-wide" style="align-self: center">
+                    <figcaption>Brassage dédié à la téléphonie</figcaption>
+                    <img src="assets/img/exposes/baie-produit-telephonie.jpg" alt="Bandeau et switch avec de nombreux cordons bleus">
+                  </figure>
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <figcaption>Dans la baie</figcaption>
+                    <img src="assets/img/exposes/baie-switch-telephonie.jpg" alt="Photo de la baie, zoom sur le switch téléphonie">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>La téléphonie a son propre switch. On est passé du PABX, le standard téléphonique classique, à l'IPBX, où la voix circule sur le réseau informatique. Les téléphones IP sont alimentés directement par le switch grâce au PoE.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="L'onduleur" hidden>
+                <div>
+                  <p class="sl-kicker">06 · Onduleur</p>
+                  <h3 class="sl-title">L'onduleur</h3>
+                  <p class="sl-sub">Il garde la baie sous tension quand le courant tombe</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1.1fr 0.75fr 0.6fr; flex: 1">
+                  <dl class="sl-defs is-stacked">
+                    <div><dt>Protéger contre les coupures</dt><dd>une batterie prend le relais instantanément</dd></div>
+                    <div><dt>Éviter les pertes de données</dt><dd>et l'arrêt brutal des services</dd></div>
+                    <div><dt>Filtrer les surtensions</dt><dd>et les variations de tension</dd></div>
+                    <div><dt>Surveiller l'énergie</dt><dd>et déclencher l'arrêt propre des serveurs</dd></div>
+                  </dl>
+                  <figure class="sl-shot is-wide" style="align-self: center">
+                    <figcaption>Onduleur au format rack</figcaption>
+                    <img src="assets/img/exposes/baie-produit-onduleur.jpg" alt="Onduleur au format rack, face avant et face arrière">
+                  </figure>
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <figcaption>Dans la baie</figcaption>
+                    <img src="assets/img/exposes/baie-onduleur.jpg" alt="Photo de la baie, zoom sur l'onduleur en bas">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>L'onduleur garde la baie sous tension en cas de coupure : sa batterie prend le relais instantanément. Il évite les pertes de données, filtre les surtensions, et peut déclencher l'arrêt propre des serveurs si la coupure dure.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Le serveur NAS" hidden>
+                <div>
+                  <p class="sl-kicker">07 · Serveur NAS</p>
+                  <h3 class="sl-title">Le serveur NAS</h3>
+                  <p class="sl-sub">Un stockage partagé, directement sur le réseau</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 0.95fr 0.6fr; flex: 1">
+                  <div class="sl-stack">
+                    <dl class="sl-defs is-stacked">
+                      <div><dt>Sauvegarder</dt><dd>les données des postes et des serveurs</dd></div>
+                      <div><dt>Partager</dt><dd>des dossiers entre les services</dd></div>
+                      <div><dt>Accéder à plusieurs</dt><dd>en même temps, avec des droits par utilisateur</dd></div>
+                    </dl>
+                    <p class="sl-small">Bonne pratique : la règle <b>3-2-1</b> — 3 copies, sur 2 supports, dont 1 hors site.</p>
+                  </div>
+                  <figure class="sl-shot is-wide" style="align-self: center">
+                    <figcaption>NAS à quatre disques</figcaption>
+                    <img src="assets/img/exposes/baie-produit-nas.jpg" alt="Serveur NAS à quatre baies de disques">
+                  </figure>
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <figcaption>Dans la baie</figcaption>
+                    <img src="assets/img/exposes/baie-nas.jpg" alt="Photo de la baie, zoom sur le NAS">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>Le NAS est un serveur de stockage branché directement sur le réseau. Il sert à sauvegarder les données et à partager des dossiers, avec des droits par utilisateur. Pour les sauvegardes, on applique la règle 3-2-1 : trois copies, sur deux supports différents, dont une hors site.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="L'accès Starlink" hidden>
+                <div>
+                  <p class="sl-kicker">08 · Antenne Starlink</p>
+                  <h3 class="sl-title">L'accès Internet par satellite</h3>
+                  <p class="sl-sub">Une connexion Starlink, raccordée à la baie</p>
+                </div>
+                <div class="sl-row" style="grid-template-columns: 1fr 1.15fr 0.55fr; flex: 1">
+                  <div class="sl-stack">
+                    <dl class="sl-defs is-stacked">
+                      <div><dt>Antenne</dt><dd>reçoit la connexion des satellites en orbite basse</dd></div>
+                      <div><dt>Routeur Starlink</dt><dd>distribue la connexion satellite au réseau</dd></div>
+                      <div><dt>Injecteur PoE</dt><dd>alimente l'équipement par le câble réseau</dd></div>
+                    </dl>
+                    <p class="sl-small">Utile là où la fibre manque, ou comme <b>lien de secours</b>.</p>
+                  </div>
+                  <figure class="sl-shot is-wide" style="align-self: center">
+                    <figcaption>Antenne, routeur et alimentation</figcaption>
+                    <img src="assets/img/exposes/baie-produit-starlink.jpg" alt="Kit Starlink : antenne, câble, alimentation et routeur">
+                  </figure>
+                  <figure class="sl-shot" style="--h: 23.5em">
+                    <figcaption>Dans la baie</figcaption>
+                    <img src="assets/img/exposes/baie-starlink.jpg" alt="Photo de la baie, zoom sur le routeur Starlink et l'injecteur PoE">
+                  </figure>
+                </div>
+                <div class="slide-notes">
+                  <p>Enfin, l'accès Internet par satellite. L'antenne Starlink reçoit la connexion, le routeur la distribue au réseau, et un injecteur PoE alimente l'équipement par le câble réseau. C'est une solution utile là où la fibre n'arrive pas, ou comme lien de secours.</p>
+                </div>
+              </section>
+
+              <section class="slide" data-titre="Conclusion" hidden>
+                <div>
+                  <p class="sl-kicker">Conclusion</p>
+                  <h3 class="sl-title">Une baie bien tenue, un réseau fiable</h3>
+                  <p class="sl-sub">Les bonnes pratiques qui font gagner du temps au support</p>
+                </div>
+                <div class="sl-body">
+                  <div class="sl-row" style="grid-template-columns: repeat(4, 1fr)">
+                    <div class="sl-card"><p class="sl-h"><i data-ico="project"></i>Étiqueter</p><p class="sl-p">Chaque port et chaque cordon.</p></div>
+                    <div class="sl-card"><p class="sl-h"><i data-ico="link"></i>Ranger</p><p class="sl-p">Des longueurs adaptées, des couleurs par usage.</p></div>
+                    <div class="sl-card"><p class="sl-h"><i data-ico="book"></i>Documenter</p><p class="sl-p">Un schéma de baie tenu à jour.</p></div>
+                    <div class="sl-card"><p class="sl-h"><i data-ico="zap"></i>Protéger</p><p class="sl-p">Onduleur, baie fermée, accès limité.</p></div>
+                  </div>
+                  <p class="sl-banner"><span><b>Merci de votre écoute</b></span><span>Avez-vous des questions ?</span></p>
+                </div>
+                <div class="slide-notes">
+                  <p>Pour conclure, une baie bien tenue, c'est un réseau fiable et un support plus rapide : on étiquette chaque port, on range les câbles, on documente la baie et on la protège. Merci de votre attention, je suis à votre disposition pour vos questions.</p>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/deck.js"></script>
+  <script src="assets/js/reader.js"></script>
+</body>
+</html>

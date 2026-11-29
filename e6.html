@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Épreuve E6 · Swann Couppé</title>
+  <meta name="description" content="Épreuve E6 du BTS SIO SISR — Administration des systèmes et des réseaux : présentation et documents de S-FLIX Lab, la maquette virtualisée du NAS de Swann Couppé.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/deck.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  <link rel="stylesheet" href="assets/css/arch.css">
+</head>
+<body data-page="e6">
+  <header class="site-header" id="site-header"></header>
+
+  <main id="contenu" class="container">
+    <section class="page-hero">
+      <div class="intro">
+        <p class="kicker">Bloc 2 · Option SISR</p>
+        <h1>Épreuve E6</h1>
+        <p class="subtitle">Administration des systèmes et des réseaux</p>
+        <p class="lead">
+          L'épreuve E6 évalue les compétences du bloc 2 de l'option SISR. Ma réalisation : S-FLIX Lab, la maquette
+          virtualisée de mon NAS personnel, reconstruite sur la baie du BTS pour la confier au jury en administrateur,
+          sans exposer mes données.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#presentation">Voir la présentation</a>
+          <a class="btn btn-ghost" href="#documents">Documents du projet</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="presentation">
+      <h2 class="section-title">Présentation</h2>
+      <p class="section-lead">
+        Le support de mon oral, avec le commentaire de chaque diapositive. Naviguez avec les flèches
+        du clavier, les boutons ou la barre de progression ; cliquez sur une capture pour l'agrandir.
+      </p>
+
+      <div class="deck" data-deck>
+        <div class="deck-stage">
+
+          <!-- 1 · Couverture -->
+          <section class="slide slide-cover" data-titre="Introduction">
+            <div class="sl-cover">
+              <div>
+                <p class="sl-kicker">BTS SIO · Option SISR · Session 2027</p>
+                <h3 class="sl-title">Épreuve E6</h3>
+                <p class="sl-sub">S-FLIX Lab : maquette de démonstration virtualisée</p>
+                <p class="sl-cover-name">Swann Couppé</p>
+                <p class="sl-cover-role">Technicien support / SISR</p>
+                <span class="sl-pill"><i data-ico="server"></i>Administrable par le jury, sans risque pour la production</span>
+              </div>
+              <div class="sl-stack">
+                <figure class="sl-shot is-wide"><figcaption>La maquette : Jellyfin et trois films libres de droits</figcaption><img src="assets/img/e6/jellyfin-films.png" alt="Jellyfin dans la maquette : trois films libres de droits"></figure>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Bonjour. Je m'appelle Swann Couppé, je suis en BTS SIO option SISR, et je vais vous présenter S-FLIX Lab. Chez moi, j'ai monté un serveur qui stocke et diffuse mes films, un peu comme un Netflix personnel. Pour pouvoir vous le présenter sans risque, j'en ai construit une copie de démonstration, ici, sur les serveurs du BTS. Je vais vous montrer pourquoi j'en ai eu besoin, comment je l'ai construite et protégée, puis la panne que je provoque pour la démonstration.</p>
+            </div>
+          </section>
+
+          <!-- 2 · Le point de départ -->
+          <section class="slide" data-titre="Le point de départ : mon NAS S-FLIX" hidden>
+            <div>
+              <p class="sl-kicker">01 · Contexte</p>
+              <h3 class="sl-title">Le point de départ&nbsp;: mon NAS S-FLIX</h3>
+              <p class="sl-sub">Un vrai serveur, en production chez moi</p>
+            </div>
+            <div class="sl-row" style="grid-template-columns: 1fr 1.15fr; align-items: center; flex: 1">
+              <div class="sl-stack">
+                <div class="sl-stats" style="grid-template-columns: repeat(3, auto); justify-content: start">
+                  <div class="sl-stat"><b>6 To</b><span>de films et de fichiers</span></div>
+                  <div class="sl-stat"><b>3</b><span>disques recyclés</span></div>
+                  <div class="sl-stat"><b>19</b><span>incidents documentés</span></div>
+                </div>
+                <p class="sl-p">Pour l'épreuve, le jury doit pouvoir <b>l'administrer</b>, créer des comptes et provoquer une panne.</p>
+                <p class="sl-callout"><span>Mais il contient mes données personnelles : <b>pas question d'ouvrir la production</b>.</span></p>
+              </div>
+              <div class="sl-stack">
+                <div class="sl-photos">
+                  <figure class="sl-shot is-wide"><figcaption>Intel Core i7-7700K</figcaption><img src="assets/img/e6/nas-processeur.jpg" alt="Le processeur Intel Core i7-7700K du NAS"></figure>
+                  <figure class="sl-shot is-wide"><figcaption>WD Red 2 To</figcaption><img src="assets/img/e6/nas-disque-2to.jpg" alt="Disque WD Red de 2 To du NAS, numéros de série floutés"></figure>
+                  <figure class="sl-shot is-wide"><figcaption>WD 6 To</figcaption><img src="assets/img/e6/nas-disque-6to.jpg" alt="Disque WD de 6 To du NAS, numéros de série floutés"></figure>
+                </div>
+                <p class="sl-small">Les composants de mon NAS : une tour de PC recyclée (numéros de série floutés)</p>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Le projet de départ, c'est S-FLIX : un NAS que j'ai monté sur une ancienne tour de PC, avec un i7-7700K et des disques de récupération de 2, 4 et 6 téraoctets. Il stocke mes films et mes fichiers, que je regarde sur la télé ou sur le téléphone grâce à Jellyfin, et j'y ai documenté dix-neuf incidents. Le problème, c'est qu'il contient mes données personnelles et qu'il est branché sur le réseau de la maison. Or, pour l'épreuve, vous devez pouvoir l'administrer, créer des comptes, et même provoquer une panne. Vous donner mes accès, c'était vous ouvrir ma vie privée : ce n'était pas envisageable.</p>
+            </div>
+          </section>
+
+          <!-- 3 · La solution -->
+          <section class="slide" data-titre="La solution : une maquette de démonstration" hidden>
+            <div>
+              <p class="sl-kicker">01 · Contexte</p>
+              <h3 class="sl-title">La solution&nbsp;: une maquette de démonstration</h3>
+              <p class="sl-sub">Les mêmes services, sur la baie du BTS, sans aucune donnée réelle</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-stats" style="grid-template-columns: repeat(4, auto); justify-content: start">
+                <div class="sl-stat"><b>3 VM</b><span>une par nœud Proxmox</span></div>
+                <div class="sl-stat"><b>0</b><span>donnée personnelle</span></div>
+                <div class="sl-stat"><b>3</b><span>films libres de droits</span></div>
+                <div class="sl-stat"><b>2</b><span>comptes jury dédiés</span></div>
+              </div>
+              <div class="sl-row sl-cols-3">
+                <div class="sl-card">
+                  <p class="sl-h"><i data-ico="check"></i>Gardé</p>
+                  <ul class="sl-list">
+                    <li>OpenMediaVault 8</li>
+                    <li>Jellyfin en Docker</li>
+                    <li>Partages SMB3</li>
+                  </ul>
+                </div>
+                <div class="sl-card">
+                  <p class="sl-h"><i data-ico="cycle"></i>Remplacé</p>
+                  <ul class="sl-list">
+                    <li>SnapRAID <span class="sl-gold">→</span> RAID 5</li>
+                    <li>WireGuard <span class="sl-gold">→</span> Tailscale</li>
+                    <li>PC recyclé <span class="sl-gold">→</span> 3 VM</li>
+                  </ul>
+                </div>
+                <div class="sl-card sl-card-gold">
+                  <p class="sl-h"><i data-ico="sparkles"></i>Ajouté</p>
+                  <ul class="sl-list">
+                    <li>Supervision Zabbix</li>
+                    <li>Instantanés Proxmox</li>
+                    <li>Comptes du jury</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>J'ai donc fait comme en entreprise : on ne fait jamais d'essais sur la production, on travaille sur une copie. J'ai recréé les mêmes services sur trois machines virtuelles, une par serveur du cluster Proxmox du BTS, avec trois films libres de droits et deux comptes rien que pour vous. Je garde l'essentiel : OpenMediaVault, Jellyfin et le partage de fichiers. Je remplace ce qui dépendait de mon matériel ou de ma box : le stockage et l'accès à distance. Et j'ajoute deux choses impossibles à montrer chez moi : la supervision, et les instantanés, qui me permettent de revenir en arrière en quelques minutes.</p>
+            </div>
+          </section>
+
+          <!-- 4 · L'architecture -->
+          <section class="slide" data-titre="L'architecture réalisée" hidden>
+            <div>
+              <p class="sl-kicker">02 · Architecture</p>
+              <h3 class="sl-title">L'architecture réalisée</h3>
+              <p class="sl-sub">Trois VM, une par nœud Proxmox, sur le VLAN 17</p>
+            </div>
+            <div class="sl-body">
+              <!-- ARCH:START compact --><div class="arch is-compact">
+  <div class="arch-ext">
+    <div class="arch-label">Extérieur · Internet</div>
+    <div class="arch-node">
+      <b>Mon PC portable</b>
+      <span class="arch-small">hors réseau du BTS</span>
+      <span>Pilotage de la maquette et client « utilisateur distant ». Accès complet.</span>
+      <span class="arch-tags"><span class="arch-tag is-gold">Tailscale</span><span class="arch-tag arch-detail">pas de snapshot</span></span>
+    </div>
+    <div class="arch-node">
+      <b>Jury (×2)</b>
+      <span class="arch-small">PC ou smartphone</span>
+      <span>Mêmes droits que moi, avec des comptes propres (jury1, jury2).</span>
+      <span class="arch-tags"><span class="arch-tag is-gold">accès par Tailscale</span></span>
+    </div>
+  </div>
+  <div class="arch-link">
+    <div class="arch-box is-tunnel"><b>Tunnel Tailscale</b><span>chiffré, ouvert depuis l'intérieur</span></div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-box is-fw"><b>Pare-feu du BTS</b><span>aucune redirection demandée, aucun port ouvert pour la maquette</span></div>
+  </div>
+  <div class="arch-baie">
+    <div class="arch-baie-head">
+      <span class="arch-label">Baie du BTS · Proxmox VE</span>
+      <span class="arch-mono">VLAN 17 · 172.31.17.0/24</span>
+    </div>
+    <div class="arch-vm is-main">
+      <div class="arch-vm-head"><span><b>VM OMV : le NAS</b></span><span class="arch-mono">172.31.17.10 · pve-3 · OMV 8 · 2 vCPU · 2 Go</span></div>
+      <div class="arch-omv">
+        <div class="arch-list">
+          <span>RAID 5 logiciel (mdadm)</span>
+          <span>Partages SMB3 + comptes</span>
+          <span>Jellyfin (Docker) · films libres</span>
+          <span>Passerelle Tailscale</span>
+          <span>Agent Zabbix</span>
+        </div>
+        <div class="arch-disks">
+          <span class="arch-disk"><span>Disque système</span><span class="arch-mono">20 Go</span></span>
+          <span class="arch-disk is-raid"><span>RAID-D1</span><span class="arch-mono">10 Go</span></span>
+          <span class="arch-disk is-raid"><span>RAID-D2</span><span class="arch-mono">10 Go</span></span>
+          <span class="arch-disk is-raid"><span>RAID-D3</span><span class="arch-mono">10 Go</span></span>
+          <span class="arch-raid"><b>RAID 5</b><span>20 Go utiles</span><span>tolère 1 panne</span></span>
+        </div>
+      </div>
+      <div class="arch-ports arch-detail">
+        <span>Joignable par le tunnel :</span>
+        <span class="arch-tag is-gold">OMV web :8443</span><span class="arch-tag is-gold">Jellyfin :8096</span><span class="arch-tag is-gold">SMB :445</span><span class="arch-tag is-gold">SSH :22</span>
+      </div>
+    </div>
+    <div class="arch-sup"><b>↑</b> Zabbix supervise les VM : agents sur TCP 10050</div>
+    <div class="arch-row">
+      <div class="arch-vm">
+        <div class="arch-vm-head"><span><b>VM Zabbix</b></span><span class="arch-mono">172.31.17.11 · pve-2 · 2 vCPU · 2 Go</span></div>
+        <div>CPU, RAM, disques, état du RAID, services (SMB, Jellyfin, Tailscale) : alertes et tableau de bord. Disque de 20 Go.</div>
+      </div>
+      <div class="arch-vm">
+        <div class="arch-vm-head"><span><b>VM Windows</b></span><span class="arch-mono">172.31.17.12 · pve-1 · 4 vCPU · 8 Go</span></div>
+        <div>Poste utilisateur et admin graphique : navigateur, explorateur SMB, agent Zabbix. Disque de 64 Go.</div>
+      </div>
+    </div>
+  </div>
+</div><!-- ARCH:END -->
+            </div>
+            <div class="slide-notes">
+              <p>Voici la maquette telle qu'elle tourne. Les trois machines sont sur un réseau isolé de la baie, le VLAN 17. La première, c'est le NAS, avec ses trois disques en RAID 5. La deuxième, Zabbix, surveille les autres : je l'ai mise sur un autre serveur physique, pour qu'elle puisse donner l'alerte même si celui du NAS tombe. La troisième, c'est un poste Windows, comme celui d'un utilisateur. Et mon ordinateur portable s'y connecte depuis l'extérieur, par Tailscale.</p>
+            </div>
+          </section>
+
+          <!-- 5 · Le stockage -->
+          <section class="slide" data-titre="Le stockage : SnapRAID ou RAID 5" hidden>
+            <div>
+              <p class="sl-kicker">02 · Stockage</p>
+              <h3 class="sl-title">Le stockage&nbsp;: SnapRAID ou RAID 5</h3>
+              <p class="sl-sub">La bonne technologie dépend du contexte, pas d'une préférence</p>
+            </div>
+            <div class="sl-row" style="grid-template-columns: 1fr 1.15fr; align-items: center; flex: 1">
+              <div class="sl-stack">
+                <div class="sl-card">
+                  <p class="sl-h"><i data-ico="server"></i>Chez moi · MergerFS + SnapRAID</p>
+                  <ul class="sl-list">
+                    <li>Disques de 2, 4 et 6 To</li>
+                    <li>Aucune perte de capacité</li>
+                    <li>Parité calculée chaque nuit</li>
+                  </ul>
+                </div>
+                <div class="sl-card sl-card-gold">
+                  <p class="sl-h"><i data-ico="database"></i>Maquette · RAID 5 mdadm</p>
+                  <ul class="sl-list">
+                    <li>3 disques identiques de 10 Go</li>
+                    <li>Parité tenue à jour en permanence</li>
+                    <li>Tout reste lisible pendant une panne</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="sl-stack">
+                <figure class="sl-shot is-wide"><figcaption>Le RAID 5 de la maquette dans OpenMediaVault</figcaption><img src="assets/img/e6/raid-volumes.png" alt="Le RAID 5 de la maquette dans OpenMediaVault"></figure>
+                <p class="sl-callout"><span>Ni l'un ni l'autre <b>n'est une sauvegarde</b>.</span></p>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Une question centrale : comment ne rien perdre si un disque tombe en panne ? Chez moi, les disques n'ont pas tous la même taille : j'utilise SnapRAID, qui recalcule la parité chaque nuit, sans perdre de capacité. Dans la maquette, les trois disques sont identiques, donc j'ai choisi un RAID 5, où la parité est tenue à jour en permanence : si un disque lâche, tout reste lisible. Attention quand même : ni l'un ni l'autre n'est une sauvegarde. Un fichier supprimé disparaît partout.</p>
+            </div>
+          </section>
+
+          <!-- 6 · L'accès à distance -->
+          <section class="slide" data-titre="L'accès à distance : un tunnel, aucun port ouvert" hidden>
+            <div>
+              <p class="sl-kicker">02 · Réseau</p>
+              <h3 class="sl-title">L'accès à distance&nbsp;: un tunnel, aucun port ouvert</h3>
+              <p class="sl-sub">Tailscale part de l'intérieur ; une étiquette protège la production</p>
+            </div>
+            <div class="sl-body">
+              <ol class="sl-flow">
+                <li><span class="sl-num">1</span><span><b>Mon PC</b><small>à l'extérieur</small></span></li>
+                <li><span class="sl-num">2</span><span><b>Tailscale</b><small>tunnel chiffré</small></span></li>
+                <li><span class="sl-num">3</span><span><b>Le NAS</b><small>étiquette tag:lab</small></span></li>
+                <li><span class="sl-num">4</span><span><b>VLAN 17</b><small>Zabbix, Windows</small></span></li>
+              </ol>
+              <div class="sl-row" style="grid-template-columns: auto 1fr; align-items: center">
+                <div class="sl-stat"><b>0 port</b><span>ouvert au BTS pour la maquette</span></div>
+                <div class="sl-card">
+                  <p class="sl-h"><i data-ico="shield"></i>L'isolation, testée dans les deux sens</p>
+                  <dl class="sl-defs">
+                    <div><dt>Maquette → NAS de production</dt><dd class="sl-gold">Bloqué (ping et TCP)</dd></div>
+                    <div><dt>Mon PC → les deux</dt><dd class="sl-gold">Joignables (témoin)</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Pour me connecter, j'utilise Tailscale, un VPN qui crée un tunnel chiffré entre mon ordinateur et le NAS. C'est le NAS qui ouvre la connexion vers l'extérieur : je n'ai donc rien eu à ouvrir dans le pare-feu du BTS. Mon serveur personnel est sur le même réseau Tailscale, alors j'ai mis une étiquette sur la maquette, tag:lab, qui lui interdit de contacter quoi que ce soit chez moi. Et je l'ai vérifié dans les deux sens : la maquette ne voit pas mon serveur, alors que mon ordinateur voit les deux.</p>
+            </div>
+          </section>
+
+          <!-- 7 · La sécurité -->
+          <section class="slide" data-titre="La sécurité : chaque mesure vérifiée" hidden>
+            <div>
+              <p class="sl-kicker">03 · Sécurité</p>
+              <h3 class="sl-title">La sécurité&nbsp;: chaque mesure vérifiée</h3>
+              <p class="sl-sub">Moins de portes ouvertes, et une preuve pour chacune</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-row" style="grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2em">
+                <div class="sl-card"><p class="sl-h"><i data-ico="lock"></i>Partages SMB3</p><p class="sl-p">Chiffrement forcé, vérifié sur le serveur</p></div>
+                <div class="sl-card"><p class="sl-h"><i data-ico="monitor"></i>Jellyfin</p><p class="sl-p">En Docker, films en lecture seule</p></div>
+                <div class="sl-card"><p class="sl-h"><i data-ico="id"></i>Administration</p><p class="sl-p">HTTPS forcé, SSH par clé, root refusé</p></div>
+                <div class="sl-card sl-card-gold"><p class="sl-h"><i data-ico="shield"></i>Pare-feu</p><p class="sl-p">Seuls Tailscale et les VM de la maquette</p></div>
+              </div>
+              <figure class="sl-shot is-wide"><figcaption>Le test du pare-feu : une adresse interdite n'obtient rien (000), une adresse autorisée répond (200, 302). Même résultat sur les trois VM.</figcaption><img src="assets/img/e6/test-pare-feu.png" alt="Test du pare-feu : adresse interdite 000, adresse autorisée 200 et 302"></figure>
+            </div>
+            <div class="slide-notes">
+              <p>Côté sécurité, j'ai fermé tout ce qui ne sert pas, et j'ai vérifié chaque mesure. Le partage de fichiers est en SMB3 avec le chiffrement forcé, et je l'ai contrôlé sur le serveur, pas seulement dans les réglages. Jellyfin tourne dans un conteneur Docker, avec les films en lecture seule. Les pages d'administration passent en HTTPS, et en SSH il faut une clé : le mot de passe et le compte root sont refusés. Enfin, le pare-feu ne laisse entrer que Tailscale et les machines de la maquette. Pour le prouver, j'ai comparé une adresse interdite et une adresse autorisée : la première n'obtient rien, la seconde passe. Même résultat sur les trois machines.</p>
+            </div>
+          </section>
+
+          <!-- 8 · La supervision -->
+          <section class="slide" data-titre="La supervision avec Zabbix" hidden>
+            <div>
+              <p class="sl-kicker">04 · Supervision</p>
+              <h3 class="sl-title">La supervision avec Zabbix</h3>
+              <p class="sl-sub">Trois machines surveillées, et une mesure du RAID écrite pour le projet</p>
+            </div>
+            <div class="sl-body">
+              <div class="sl-row" style="grid-template-columns: auto 1fr; align-items: center; gap: 3.5em">
+                <div class="sl-stats" style="grid-template-columns: repeat(2, auto)">
+                  <div class="sl-stat"><b>3</b><span>machines surveillées</span></div>
+                  <div class="sl-stat"><b>5</b><span>alertes High</span></div>
+                </div>
+                <div class="sl-chips is-row">
+                  <span class="sl-chip"><i data-ico="database"></i>RAID dégradé ou disparu</span>
+                  <span class="sl-chip"><i data-ico="cloud"></i>SMB arrêté</span>
+                  <span class="sl-chip"><i data-ico="monitor"></i>Jellyfin arrêté</span>
+                  <span class="sl-chip"><i data-ico="link"></i>Tailscale arrêté</span>
+                </div>
+              </div>
+              <figure class="sl-shot is-wide"><figcaption>Les trois machines dans Zabbix : tout est au vert</figcaption><img src="assets/img/e6/zabbix-hotes.png" alt="Les trois hôtes supervisés par Zabbix, en vert"></figure>
+              <p class="sl-small"><b>Mesure ajoutée :</b> l'état du RAID, lu directement dans le système de l'OMV. Testée en arrêtant Jellyfin : alerte en moins d'une minute.</p>
+            </div>
+            <div class="slide-notes">
+              <p>Zabbix, c'est le tableau de bord de la maquette. Il surveille en permanence les trois machines : processeur, mémoire, disques et services. Par défaut, il ne savait pas lire l'état de mon RAID, donc j'ai écrit cette mesure moi-même. Si un disque tombe, si le RAID disparaît ou si un service s'arrête, une alerte apparaît. Je l'ai testé en arrêtant Jellyfin : l'alerte est arrivée en moins d'une minute.</p>
+            </div>
+          </section>
+
+          <!-- 9 · La démonstration -->
+          <section class="slide" data-titre="La démonstration : une panne en direct" hidden>
+            <div>
+              <p class="sl-kicker">04 · Démonstration</p>
+              <h3 class="sl-title">La démonstration&nbsp;: une panne en direct</h3>
+              <p class="sl-sub">Un disque tombe, le film continue, tout revient à l'état propre</p>
+            </div>
+            <div class="sl-body" style="gap: 1.4em">
+              <ol class="sl-flow">
+                <li><span class="sl-num">1</span><span><b>Panne</b><small>un disque déclaré en panne</small></span></li>
+                <li><span class="sl-num">2</span><span><b>Alerte</b><small>Zabbix, en moins d'1 min</small></span></li>
+                <li><span class="sl-num">3</span><span><b>Reconstruction</b><small>sur un disque neuf</small></span></li>
+                <li><span class="sl-num">4</span><span><b>Retour</b><small>à l'instantané propre</small></span></li>
+              </ol>
+              <div class="sl-row" style="grid-template-columns: 1fr 1fr; gap: 2em">
+                <div class="sl-stack">
+                  <figure class="sl-shot is-wide"><figcaption>1 · La panne</figcaption><img src="assets/img/e6/panne-mdstat-court.png" alt="Le disque marqué en panne dans /proc/mdstat"></figure>
+                  <figure class="sl-shot is-wide is-strip"><figcaption>2 · L'alerte, dans Zabbix</figcaption><img src="assets/img/e6/alerte-raid.png" alt="Alerte High : RAID md0 dégradé"></figure>
+                </div>
+                <div class="sl-stack">
+                  <figure class="sl-shot is-wide"><figcaption>3 · La reconstruction</figcaption><img src="assets/img/e6/reconstruction-court.png" alt="La reconstruction du RAID sur le disque neuf"></figure>
+                  <p class="sl-small"><b>Le film continue</b> pendant toute la panne, à chaque répétition.</p>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Voici la démonstration principale, celle que je ne pourrais jamais faire chez moi. Pendant qu'un film tourne, je simule la panne d'un disque : Zabbix déclenche une alerte en moins d'une minute, mais le film continue. Je retire le disque en panne et je reconstruis le RAID sur un disque neuf, branché à chaud comme dans une vraie salle serveur, et l'alerte disparaît. Ici, ce sont les captures de ma répétition : la panne, l'alerte, puis la reconstruction, que j'ai volontairement ralentie pour qu'on la voie. Enfin, un retour à l'instantané remet tout à l'état de départ en quelques minutes. Je pourrai la refaire devant vous pendant l'échange.</p>
+            </div>
+          </section>
+
+          <!-- 10 · Veille -->
+          <section class="slide" data-titre="Veille technologique" hidden>
+            <div>
+              <p class="sl-kicker">05 · Veille</p>
+              <h3 class="sl-title">Veille technologique</h3>
+              <p class="sl-sub">Ce qu'elle m'a apporté, et ce que je suis</p>
+            </div>
+            <div class="sl-row" style="grid-template-columns: 1.2fr 1fr; flex: 1; align-content: center">
+              <div class="sl-card">
+                <p class="sl-h"><i data-ico="shield"></i>Ce que la veille a changé</p>
+                <dl class="sl-defs is-stacked">
+                  <div><dt>Docker</dt><dd>ses ports contournaient mon pare-feu : filtre ajouté (DOCKER-USER)</dd></div>
+                  <div><dt>Tailscale</dt><dd>une étiquette qui n'a aucun droit par défaut</dd></div>
+                  <div><dt>OpenMediaVault 8</dt><dd>le plugin Compose réécrit la configuration de Docker</dd></div>
+                </dl>
+              </div>
+              <div class="sl-card sl-card-gold">
+                <p class="sl-h"><i data-ico="trend"></i>Ce que je suis</p>
+                <dl class="sl-defs is-stacked">
+                  <div><dt class="sl-gold">11/2026</dt><dd>Zabbix 8.0 LTS publiée</dd></div>
+                  <div><dt class="sl-gold">06/2027</dt><dd>fin du support complet de Zabbix 7.0</dd></div>
+                  <div><dt>Mes sources</dt><dd>les documentations officielles d'OMV, Zabbix, Docker et Tailscale</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Ma veille porte sur les logiciels du projet, et elle m'a servi concrètement. En lisant la documentation de Docker, j'ai découvert que son réseau contournait mon pare-feu, et je l'ai corrigé. Je suis aussi la durée de support de mes logiciels : Zabbix 8.0 vient de sortir, et ma version reste maintenue jusqu'en juin 2027, ce qui me laisse le temps de préparer la migration. Mes sources, ce sont d'abord les documentations officielles.</p>
+            </div>
+          </section>
+
+          <!-- 11 · Bilan -->
+          <section class="slide" data-titre="Bilan" hidden>
+            <div>
+              <p class="sl-kicker">05 · Bilan</p>
+              <h3 class="sl-title">Bilan</h3>
+              <p class="sl-sub">Ce qui est tenu, et ce que j'en retiens</p>
+            </div>
+            <div class="sl-body" style="gap: 1.8em">
+              <div class="sl-row" style="grid-template-columns: 1fr 1fr">
+                <div class="sl-card">
+                  <p class="sl-h">Les six exigences</p>
+                  <ul class="sl-checks">
+                    <li><i data-ico="check"></i>Aucune donnée personnelle dans la maquette</li>
+                    <li><i data-ico="check"></i>Production isolée de la maquette</li>
+                    <li><i data-ico="check"></i>Aucun port ouvert pour la maquette</li>
+                    <li><i data-ico="check"></i>Panne démontrée en direct, sans risque</li>
+                    <li><i data-ico="check"></i>Retour à l'état propre en quelques minutes</li>
+                    <li><i data-ico="check"></i>Accès du jury validé avec l'administrateur</li>
+                  </ul>
+                </div>
+                <div class="sl-stack">
+                  <div class="sl-card">
+                    <p class="sl-h">Les compétences de l'E6</p>
+                    <ul class="sl-list">
+                      <li>Concevoir une solution d'infrastructure réseau</li>
+                      <li>Installer, tester et déployer</li>
+                      <li>Exploiter, dépanner et superviser</li>
+                    </ul>
+                  </div>
+                  <div class="sl-card sl-card-gold">
+                    <p class="sl-h"><i data-ico="alert"></i>Ce que j'en retiens</p>
+                    <p class="sl-p"><b class="sl-gold">Un échec ne prouve rien sans témoin.</b> Un test de pare-feu se fait avec une adresse interdite et une adresse autorisée.</p>
+                  </div>
+                </div>
+              </div>
+              <p class="sl-banner"><span><b>Limites assumées</b></span><span>le RAID et les instantanés ne sont pas des sauvegardes</span><span>panne simulée par une commande</span><span>certificats auto-signés</span></p>
+            </div>
+            <div class="slide-notes">
+              <p>Les six exigences sont tenues et testées, y compris l'accès du jury, validé avec l'administrateur du réseau. Ce projet m'a fait travailler les trois compétences de l'E6 : concevoir la maquette, l'installer et la tester, puis l'exploiter et la superviser. Je reste transparent sur les limites : le RAID et les instantanés ne sont pas des sauvegardes, et la panne est simulée par une commande. Et l'erreur qui m'a le plus appris : j'ai testé mon pare-feu depuis chez moi, la page ne s'ouvrait pas, et j'ai cru que c'était la preuve qu'il bloquait. En fait, elle n'aurait jamais répondu, même sans pare-feu. J'en retiens qu'un échec ne prouve rien sans point de comparaison.</p>
+            </div>
+          </section>
+
+          <!-- 12 · Conclusion -->
+          <section class="slide slide-cover" data-titre="Merci de votre écoute" hidden>
+            <div class="sl-cover">
+              <div>
+                <p class="sl-kicker">Conclusion</p>
+                <h3 class="sl-title">Merci de votre écoute</h3>
+                <p class="sl-sub">Avez-vous des questions ?</p>
+                <p class="sl-cover-name">Swann Couppé</p>
+                <p class="sl-cover-role">Technicien support / SISR</p>
+                <span class="sl-pill"><i data-ico="trend"></i>Objectif : licence professionnelle systèmes et réseaux</span>
+              </div>
+              <div class="sl-stack">
+                <p class="sl-h">Le projet en quatre chiffres</p>
+                <div class="sl-stats sl-stats-2">
+                  <div class="sl-stat"><b>3 VM</b><span>une par nœud Proxmox</span></div>
+                  <div class="sl-stat"><b>0 port</b><span>ouvert pour la maquette</span></div>
+                  <div class="sl-stat"><b>3 × 10 Go</b><span>en RAID 5, panne démontrée</span></div>
+                  <div class="sl-stat"><b>0</b><span>donnée personnelle</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Pour conclure : trois machines virtuelles, aucun port ouvert pour la maquette, un RAID dont je peux démontrer la panne, et aucune donnée personnelle. Vous pouvez manipuler ce système sans aucun risque pour ma vie privée. Je vous remercie de votre attention, et je suis à votre écoute pour vos questions.</p>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Compétences évaluées</h2>
+      <div class="comp-grid">
+        <article class="comp-card">
+          <span class="comp-code">B2.1</span>
+          <div>
+            <h3>Concevoir une solution d'infrastructure réseau</h3>
+            <p>Analyser un besoin et son contexte, étudier l'impact d'une évolution, élaborer et maquetter une solution.</p>
+          </div>
+        </article>
+        <article class="comp-card">
+          <span class="comp-code">B2.2</span>
+          <div>
+            <h3>Installer, tester et déployer une solution d'infrastructure réseau</h3>
+            <p>Installer et configurer les éléments, réaliser les tests d'intégration, rédiger la documentation technique.</p>
+          </div>
+        </article>
+        <article class="comp-card">
+          <span class="comp-code">B2.3</span>
+          <div>
+            <h3>Exploiter, dépanner et superviser une solution d'infrastructure réseau</h3>
+            <p>Administrer sur site et à distance, automatiser des tâches, diagnostiquer les incidents et superviser.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="documents">
+      <h2 class="section-title">Documents du projet</h2>
+      <p class="section-lead">Le dossier de maquette et le schéma d'architecture, à lire directement ici. Chacun reste téléchargeable au format PDF.</p>
+      <!-- DOCS:START (généré par _lab/build_lab.py) -->
+      <div class="reader" data-reader>
+        <div class="reader-tabs" role="tablist" aria-label="Documents du projet">
+          <button type="button" role="tab" id="tab-lab" aria-controls="doc-lab" aria-selected="true"><span class="reader-tab-num">01</span><span class="reader-tab-label">Dossier de maquette</span><span class="reader-tab-meta">22 p.</span></button>
+          <button type="button" role="tab" id="tab-schema" aria-controls="doc-schema" aria-selected="false" tabindex="-1"><span class="reader-tab-num">02</span><span class="reader-tab-label">Schéma d'architecture</span><span class="reader-tab-meta">1 p.</span></button>
+          <button type="button" role="tab" id="tab-adresses" aria-controls="doc-adresses" aria-selected="false" tabindex="-1"><span class="reader-tab-num">03</span><span class="reader-tab-label">Adresses</span><span class="reader-tab-meta">1 p.</span></button>
+        </div>
+
+        <article class="reader-panel" role="tabpanel" id="doc-lab" aria-labelledby="tab-lab">
+          <header class="doc-cover">
+            <p class="doc-kicker">Dossier de maquette · BTS SIO SISR</p>
+            <h3 class="doc-title">Une maquette virtualisée du NAS S-FLIX pour la démonstration</h3>
+            <p class="doc-subtitle">OpenMediaVault · RAID 5 (mdadm) · Docker / Jellyfin · Tailscale · Zabbix</p>
+            <p class="doc-cover-lead">Reconstruire le NAS de production sur la baie du BTS, avec des données factices et des comptes dédiés, pour donner au jury un accès administrateur complet, depuis l'extérieur, sans exposer la production.</p>
+            <dl class="doc-meta-list">
+              <div><dt>Auteur</dt><dd>Swann Couppé</dd></div>
+              <div><dt>Formation</dt><dd>BTS SIO, option SISR</dd></div>
+              <div><dt>Version</dt><dd>v3.5 du 24 novembre 2026, document évolutif</dd></div>
+              <div><dt>Contexte</dt><dd>Conception et réalisation, sur la baie du BTS</dd></div>
+            </dl>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e6/E6-S-FLIX-Lab-Dossier-Swann-Couppe.pdf" download="E6-S-FLIX-Lab-Dossier-Swann-Couppe.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">22 pages · 6,4 Mo</span>
+            </div>
+          </header>
+          <div class="doc-layout">
+            <nav class="doc-toc" aria-label="Sommaire du document">
+              <details open>
+                <summary>Sommaire</summary>
+                <ol><li><a href="#lab-s1">Résumé exécutif</a></li><li><a href="#lab-s2"><span>1</span>Contexte et objectifs</a></li><li><a href="#lab-s3"><span>2</span>Architecture réalisée</a></li><li><a href="#lab-s4"><span>3</span>Réseau et accès</a></li><li><a href="#lab-s5"><span>4</span>Création des machines virtuelles</a></li><li><a href="#lab-s6"><span>5</span>Services du NAS</a></li><li><a href="#lab-s7"><span>6</span>Supervision avec Zabbix</a></li><li><a href="#lab-s8"><span>7</span>Durcissement</a></li><li><a href="#lab-s9"><span>8</span>La démonstration maîtresse</a></li><li><a href="#lab-s10"><span>9</span>Retour d'expérience</a></li><li><a href="#lab-s11"><span>10</span>Feuille de route</a></li><li><a href="#lab-s12"><span>11</span>Audit technique</a></li></ol>
+              </details>
+            </nav>
+            <div class="doc-body">
+<h4 class="doc-h1" id="lab-s1"><span>Résumé exécutif</span>
+</h4>
+<p>Le NAS <b>« S-FLIX »</b> tourne <b>en production</b> à mon domicile : il héberge mes <b>données personnelles</b> et son accès distant ouvre une porte sur mon réseau domestique. Or le jury doit pouvoir <b>manipuler le système en administrateur</b> (OMV, Jellyfin, comptes, partages). Lui confier les accès de production serait <b>inacceptable</b>.
+</p>
+<p>La réponse est celle d'un environnement professionnel : séparer la <b>production</b> de l'<b>environnement de démonstration</b>. Je reconstruis donc une <b>maquette représentative</b> sur le cluster Proxmox du BTS : <b>3 machines virtuelles</b> (NAS OpenMediaVault, supervision Zabbix, poste Windows), des <b>vidéos libres de droits</b> et des <b>comptes jetables</b>. Mon PC portable sert de poste de pilotage et de client « utilisateur distant ».
+</p>
+<p>La maquette est <b>joignable depuis Internet</b>, pour travailler à distance et pour l'accès du jury le jour de l'examen, mais <b>sans demander l'ouverture d'un port</b> : mon accès passe par le tunnel chiffré <b>Tailscale</b>. Ni l'interface OMV, ni Jellyfin, ni SSH ne sont exposés. Deux apports par rapport à la production : un <b>vrai RAID 5</b> (3 disques virtuels identiques) et une <b>supervision Zabbix</b>, qui rendent possible une démonstration impossible sur la production : <b>panne d'un disque en direct → alerte → reconstruction</b>.
+</p>
+<div class="doc-stats">
+<div><b>3 VM</b><span>OMV · Zabbix · Windows + mon PC portable</span>
+</div>
+<div><b>0 port</b><span>ouvert pour la maquette : accès par Tailscale</span>
+</div>
+<div><b>RAID 5</b><span>3 × 10 Go virtuels tolère 1 panne</span>
+</div>
+<div><b>0</b><span>donnée personnelle dans la maquette</span>
+</div>
+</div>
+<aside class="doc-callout is-info">
+<p><b>À retenir —</b> « Le projet tourne en production chez moi. Pour la démonstration, j'ai reconstruit une maquette représentative sur plateforme virtualisée, avec des données libres de droits et des comptes dédiés, par respect de la confidentialité des données et de la sécurité du service en production. »
+</p>
+</aside>
+<aside class="doc-callout is-warn">
+<p><b>Confidentialité —</b> ce dossier ne contient <b>aucun secret</b> (mot de passe, clé, jeton). Les comptes du jury font l'objet d'une <b>fiche d'accès jury</b> séparée ; les accès d'administration restent dans ma fiche personnelle.
+</p>
+</aside>
+<aside class="doc-callout is-info">
+<p><b>État du document (v3.5, 24/11/2026) —</b> la maquette est <b>fonctionnelle et testée</b> : 3 VM, RAID 5, SMB, Jellyfin, Zabbix, durcissement vérifié avec témoin et démonstration répétée. L'accès du jury passe par Tailscale, validé avec l'administrateur du réseau (§3.4). Le chapitre 11 présente l'audit de cette version.
+</p>
+</aside>
+<h4 class="doc-h1" id="lab-s2"><span class="doc-num">1</span><span>Contexte et objectifs</span>
+</h4>
+<h5 class="doc-h2">1.1 Le problème : un service en production
+</h5>
+<p>Le NAS S-FLIX est une ancienne tour PC (Intel Core i7-7700K) reconvertie sous <b>OpenMediaVault</b>. Il stocke la médiathèque du foyer (MergerFS + SnapRAID), la diffuse avec <b>Jellyfin</b> et reste joignable à distance par <b>WireGuard</b>. Ce serveur contient des <b>données personnelles</b>, il est relié au <b>réseau domestique</b>, et tout accès administrateur donné à un tiers vaudrait aussi pour ces données et ce réseau.
+</p>
+<aside class="doc-callout is-warn">
+<p><b>Constat —</b> l'épreuve exige que le jury puisse <b>agir en administrateur</b>. Sur la production, c'est impossible sans compromettre la confidentialité des données et la sécurité du réseau domestique.
+</p>
+</aside>
+<h5 class="doc-h2">1.2 La solution : un environnement de démonstration
+</h5>
+<p>Je reconstruis une <b>maquette représentative</b>, mêmes services et mêmes principes de sécurité, sur un <b>hyperviseur de la baie du BTS</b>, avec des contenus libres (films ouverts de la fondation Blender) et des comptes créés pour l'occasion. Les accès de la maquette sont <b>communicables librement</b> : c'est l'inverse de la fiche d'accès confidentielle de la production.
+</p>
+<ul>
+<li><b>Accès jury complet</b> : mêmes droits que moi sur la maquette, sans accès à la production.
+</li>
+<li><b>Accessible depuis l'extérieur</b> : travail à distance et examen, par tunnel chiffré, sans redirection de port.
+</li>
+<li><b>Démontrer la tolérance de panne</b> : RAID 5 sur disques virtuels, panne et reconstruction en direct.
+</li>
+<li><b>Superviser</b> : Zabbix détecte la panne et alerte en temps réel.
+</li>
+<li><b>Revenir à un état propre</b> en quelques minutes grâce aux snapshots de VM.
+</li>
+</ul>
+<aside class="doc-callout is-info">
+<p><b>Pratique professionnelle —</b> séparer <b>production</b> et <b>démonstration / recette</b> est la règle en entreprise : on ne montre pas, on ne teste pas et on ne forme pas sur la production. Présenter la maquette ainsi montre une démarche d'architecte, pas un contournement.
+</p>
+</aside>
+<h5 class="doc-h2">1.3 De la production à la maquette
+</h5>
+<p>La maquette garde tout ce qui fait le projet et retire ce qui n'a de sens que sur du matériel physique.
+</p>
+<div class="doc-table">
+<table><thead><tr><th>Composant</th><th>Maquette</th><th>Justification</th></tr></thead><tbody><tr><td><b>OpenMediaVault</b></td><td class="s-ok">Gardé</td><td>Cœur du projet</td></tr><tr><td><b>Jellyfin (Docker)</b></td><td class="s-ok">Gardé</td><td>Avec quelques films libres de droits</td></tr><tr><td><b>Partages SMB + comptes / ACL</b></td><td class="s-ok">Gardé</td><td>Fonction NAS essentielle</td></tr><tr><td><b>WireGuard</b></td><td class="s-mid">Tailscale</td><td>Aucun port à ouvrir. WireGuard écarté, y compris pour le jury</td></tr><tr><td><b>Durcissement (SMB3, HTTPS, SSH)</b></td><td class="s-ok">Renforcé</td><td>Réseau de la baie partagé</td></tr><tr><td><b>PC de récupération</b></td><td class="s-mid">→ VM</td><td>Plus de contrainte matérielle</td></tr><tr><td><b>MergerFS + SnapRAID</b></td><td class="s-mid">→ RAID 5 mdadm</td><td>Disques identiques → RAID classique (§1.4)</td></tr><tr><td><b>DuckDNS</b></td><td class="s-ko">Retiré</td><td>Inutile avec Tailscale</td></tr><tr><td><b>QuickSync, SMART, veille, powertop</b></td><td class="s-ko">Retirés</td><td>Aucun matériel physique en VM</td></tr><tr class="is-hi"><td><b>Supervision Zabbix</b></td><td class="s-ok">Ajouté</td><td>Nouveau pilier, compétence SISR clé</td></tr><tr class="is-hi"><td><b>Snapshots de VM</b></td><td class="s-ok">Ajouté</td><td>Retour à l'état propre avant chaque démo</td></tr></tbody>
+</table>
+</div>
+<ul>
+<li>i7-7700K → 2 vCPU
+</li>
+<li>WD Red 2 To → disque virtuel
+</li>
+<li>WD Red 6 To → disque virtuel
+</li>
+</ul>
+<p class="doc-note">Le matériel de la production est remplacé par des ressources virtuelles : même logiciel, même configuration, aucune donnée personnelle.
+</p>
+<h5 class="doc-h2">1.4 Stockage : de SnapRAID au RAID 5
+</h5>
+<p>En production, les disques sont <b>hétérogènes</b> (2, 4 et 6 To) : MergerFS les réunit sans perte de capacité et SnapRAID calcule une parité chaque nuit. Dans la maquette, les disques sont <b>virtuels et identiques</b> : le critère qui écartait le RAID disparaît, et le RAID 5 apporte ce qui manque à SnapRAID, la <b>protection en temps réel</b>, indispensable pour une démonstration de panne en direct.
+</p>
+<div class="doc-table">
+<table><thead><tr><th>Critère</th><th>MergerFS + SnapRAID (production)</th><th>RAID 5 mdadm (maquette)</th></tr></thead><tbody><tr><td><b>Disques de tailles différentes</b></td><td class="s-ok">chaque disque utilisé à 100 %</td><td class="s-ko">bridé au plus petit</td></tr><tr><td><b>Disques identiques</b></td><td class="s-ok">possible</td><td class="s-ok">cas idéal</td></tr><tr><td><b>Protection en temps réel</b></td><td class="s-ko">parité planifiée (nuit)</td><td class="s-ok">immédiate</td></tr><tr><td><b>Service pendant une panne</b></td><td>fichiers du disque perdu indisponibles</td><td class="s-ok">tout reste lisible (mode dégradé)</td></tr><tr><td><b>Reconstruction</b></td><td><code>snapraid fix</code> manuel</td><td class="s-ok">automatique sur le disque neuf</td></tr><tr><td><b>Veille des disques</b></td><td class="s-ok">disque par disque</td><td>tous actifs ensemble (sans objet en VM)</td></tr><tr><td><b>Idéal pour</b></td><td>médiathèque, réemploi</td><td>disques identiques, disponibilité</td></tr></tbody>
+</table>
+</div>
+<figure class="doc-figure"><img src="assets/img/e6/snapraid-lecteurs.png" alt="SnapRAID en production" loading="lazy"><figcaption>En production : l'array SnapRAID (d1, d2 en données, parity en parité). Dans la maquette, cet écran est remplacé par la gestion RAID d'OMV (plugin <code>openmediavault-md</code>).</figcaption>
+</figure>
+<aside class="doc-callout is-info">
+<p><b>À retenir —</b> « En production, les disques sont hétérogènes et de récupération : MergerFS + SnapRAID, aucune perte de capacité. En maquette, ils sont identiques : RAID 5, redondance en temps réel. <b>On choisit la technologie selon le contexte.</b> »
+</p>
+</aside>
+<h4 class="doc-h1" id="lab-s3"><span class="doc-num">2</span><span>Architecture réalisée</span>
+</h4>
+<h5 class="doc-h2">2.1 Vue d'ensemble
+</h5>
+<p>Trois machines virtuelles, une par nœud du cluster Proxmox de la classe, sur le VLAN 17. Depuis l'extérieur, mon PC portable passe par <b>Tailscale</b> : aucune redirection de port n'a été demandée au BTS, et l'OMV relaie le trafic vers les autres VM. Zabbix supervise les trois VM grâce à leurs agents.
+</p>
+<div class="arch">
+<div class="arch-ext">
+<div class="arch-label">Extérieur · Internet
+</div>
+<div class="arch-node"> <b>Mon PC portable</b> <span class="arch-small">hors réseau du BTS</span> <span>Pilotage de la maquette et client « utilisateur distant ». Accès complet.</span> <span class="arch-tags"><span class="arch-tag is-gold">Tailscale</span><span class="arch-tag arch-detail">pas de snapshot</span></span>
+</div>
+<div class="arch-node"> <b>Jury (×2)</b> <span class="arch-small">PC ou smartphone</span> <span>Mêmes droits que moi, avec des comptes propres (jury1, jury2).</span> <span class="arch-tags"><span class="arch-tag is-gold">accès par Tailscale</span></span>
+</div>
+</div>
+<div class="arch-link">
+<div class="arch-box is-tunnel"><b>Tunnel Tailscale</b><span>chiffré, ouvert depuis l'intérieur</span>
+</div>
+<div class="arch-arrow" aria-hidden="true">
+</div>
+<div class="arch-box is-fw"><b>Pare-feu du BTS</b><span>aucune redirection demandée, aucun port ouvert pour la maquette</span>
+</div>
+</div>
+<div class="arch-baie">
+<div class="arch-baie-head"> <span class="arch-label">Baie du BTS · Proxmox VE</span> <span class="arch-mono">VLAN 17 · 172.31.17.0/24</span>
+</div>
+<div class="arch-vm is-main">
+<div class="arch-vm-head"><span><b>VM OMV : le NAS</b></span><span class="arch-mono">172.31.17.10 · pve-3 · OMV 8 · 2 vCPU · 2 Go</span>
+</div>
+<div class="arch-omv">
+<div class="arch-list"> <span>RAID 5 logiciel (mdadm)</span> <span>Partages SMB3 + comptes</span> <span>Jellyfin (Docker) · films libres</span> <span>Passerelle Tailscale</span> <span>Agent Zabbix</span>
+</div>
+<div class="arch-disks"> <span class="arch-disk"><span>Disque système</span><span class="arch-mono">20 Go</span></span> <span class="arch-disk is-raid"><span>RAID-D1</span><span class="arch-mono">10 Go</span></span> <span class="arch-disk is-raid"><span>RAID-D2</span><span class="arch-mono">10 Go</span></span> <span class="arch-disk is-raid"><span>RAID-D3</span><span class="arch-mono">10 Go</span></span> <span class="arch-raid"><b>RAID 5</b><span>20 Go utiles</span><span>tolère 1 panne</span></span>
+</div>
+</div>
+<div class="arch-ports arch-detail"> <span>Joignable par le tunnel :</span> <span class="arch-tag is-gold">OMV web :8443</span><span class="arch-tag is-gold">Jellyfin :8096</span><span class="arch-tag is-gold">SMB :445</span><span class="arch-tag is-gold">SSH :22</span>
+</div>
+</div>
+<div class="arch-sup"><b>↑</b> Zabbix supervise les VM : agents sur TCP 10050
+</div>
+<div class="arch-row">
+<div class="arch-vm">
+<div class="arch-vm-head"><span><b>VM Zabbix</b></span><span class="arch-mono">172.31.17.11 · pve-2 · 2 vCPU · 2 Go</span>
+</div>
+<div>CPU, RAM, disques, état du RAID, services (SMB, Jellyfin, Tailscale) : alertes et tableau de bord. Disque de 20 Go.
+</div>
+</div>
+<div class="arch-vm">
+<div class="arch-vm-head"><span><b>VM Windows</b></span><span class="arch-mono">172.31.17.12 · pve-1 · 4 vCPU · 8 Go</span>
+</div>
+<div>Poste utilisateur et admin graphique : navigateur, explorateur SMB, agent Zabbix. Disque de 64 Go.
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="arch-legend"> <span><b>Aucun port ouvert</b> pour la maquette</span> <span><b>Snapshot :</b> photo d'une VM dans l'hyperviseur, tous ses disques inclus — sur les trois VM</span> <span><b>Pare-feu :</b> seuls Tailscale et les VM entre elles sont acceptés</span>
+</div>
+<p class="doc-note">Architecture réalisée. Également disponible dans l'onglet <a href="#doc-schema">Schéma d'architecture</a>.
+</p>
+<aside class="doc-callout is-info">
+<p><b>Écart avec la conception —</b> le dossier v1 prévoyait WireGuard comme seule entrée. L'accès par Tailscale s'est révélé plus simple, car il ne demande aucune redirection de port. WireGuard a été écarté, y compris pour le jury : l'accès passe par Tailscale, validé avec l'administrateur du réseau (§3.4).
+</p>
+</aside>
+<h5 class="doc-h2">2.2 Les quatre éléments
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Élément</th><th>Rôle</th><th>Ressources</th></tr></thead><tbody><tr><td><b>VM OMV<br><code>sflix-omv</code></b></td><td>Le NAS : RAID 5, partages SMB3, Jellyfin (Docker), passerelle Tailscale, agent Zabbix</td><td>pve-3 · 2 vCPU · 2 Go<br>20 Go + 3 × 10 Go</td></tr><tr><td><b>VM Zabbix<br><code>sflix-zbx</code></b></td><td>Supervision en Docker : serveur, interface web et base PostgreSQL</td><td>pve-2 · 2 vCPU · 2 Go<br>20 Go</td></tr><tr><td><b>VM Windows<br><code>SFLIX-WIN</code></b></td><td>Poste graphique, accessible en Bureau à distance, agent Zabbix</td><td>pve-1 · 4 vCPU · 8 Go<br>64 Go</td></tr><tr><td><b>Mon PC portable</b></td><td>Pilotage de la maquette et client « utilisateur distant »</td><td>—</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">2.3 Choix structurants
+</h5>
+<ul>
+<li><b>Zabbix séparé de l'OMV, sur un autre nœud.</b> Le superviseur survit à la panne de la VM supervisée, et même à celle de son nœud.
+</li>
+<li><b>Aucun port ouvert pour la maquette.</b> Tailscale établit le tunnel depuis l'intérieur : la maquette n'ajoute aucune redirection sur le pare-feu du BTS.
+</li>
+<li><b>Le réseau de la baie est considéré comme non fiable.</b> Une vingtaine de personnes partagent le cluster : les services n'acceptent que Tailscale et mes propres VM.
+</li>
+<li><b>Production isolée.</b> La maquette partage le réseau Tailscale de mon NAS, mais une étiquette l'empêche de l'atteindre (§3.3).
+</li>
+</ul>
+<aside class="doc-callout is-warn">
+<p><b>Le routeur virtuel, écarté —</b> un pfSense placé derrière le pare-feu du BTS <b>ne crée pas d'accès entrant</b> : il faut toujours qu'un équipement en amont laisse entrer le trafic. Un VPN à traversée de NAT répond au besoin sans ajouter de VM.
+</p>
+</aside>
+<h4 class="doc-h1" id="lab-s4"><span class="doc-num">3</span><span>Réseau et accès</span>
+</h4>
+<h5 class="doc-h2">3.1 Plan d'adressage réel
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Élément</th><th>Adresse</th><th>Détail</th></tr></thead><tbody><tr><td><b>Hyperviseur</b></td><td><code>Proxmox VE 9.2.2</code></td><td>Cluster de 3 nœuds, un pool par étudiant</td></tr><tr><td><b>Réseau des VM</b></td><td><code>172.31.17.0/24</code></td><td>VLAN 17, sur le pont <code>vmbr1</code> (trunk)</td></tr><tr><td><b>Passerelle</b></td><td><code>172.31.17.254</code></td><td>Trouvée par test : aucun DHCP sur ce VLAN</td></tr><tr><td><b>DNS</b></td><td><code>1.1.1.1</code></td><td>Internet et DNS testés depuis les VM</td></tr><tr class="is-hi"><td><b>VM OMV</b></td><td><code>172.31.17.10</code></td><td>VM 103 · pve-3 · <code>ens18</code></td></tr><tr class="is-hi"><td><b>VM Zabbix</b></td><td><code>172.31.17.11</code></td><td>VM 105 · pve-2</td></tr><tr class="is-hi"><td><b>VM Windows</b></td><td><code>172.31.17.12</code></td><td>VM 106 · pve-1</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">3.2 Réseaux Docker
+</h5>
+<p>Les plages par défaut de Docker vont jusqu'à <code>172.31.0.0/16</code>, ce qui couvre le réseau du BTS. Elles sont donc fixées dans le bloc réservé <code>10.77.0.0/16</code>, vérifié par un réseau de test :
+</p>
+<div class="doc-table">
+<table><thead><tr><th>Hôte</th><th>Pont docker0</th><th>Réseaux Compose</th><th>Méthode</th></tr></thead><tbody><tr><td><b>VM OMV</b></td><td><code>10.77.100.1/24</code></td><td><code>10.77.104.0/22</code></td><td>Complément systemd du service Docker</td></tr><tr><td><b>VM Zabbix</b></td><td><code>10.77.110.1/24</code></td><td><code>10.77.112.0/22</code></td><td><code>daemon.json</code></td></tr></tbody>
+</table>
+</div>
+<aside class="doc-callout is-warn">
+<p><b>Risque confirmé —</b> le dossier v1 l'avait anticipé : le plugin Compose d'OMV <b>réécrit</b> <code>daemon.json</code>. Jellyfin s'est ainsi retrouvé en <code>172.17.0.2</code>. Le réglage a été déplacé dans un complément systemd, que le plugin ne touche pas.
+</p>
+</aside>
+<h5 class="doc-h2">3.3 Accès à distance par Tailscale
+</h5>
+<p>L'OMV a rejoint Tailscale sous l'adresse <code>100.83.187.67</code> et annonce la route <code>172.31.17.0/24</code>. Depuis mon PC, les trois VM gardent donc leur adresse habituelle, sans aucune redirection de port.
+</p> <figure class="doc-code"><figcaption>VM OMV — <b>rejoindre le réseau</b></figcaption><pre><code><span class="p">#</span> tailscale up --advertise-tags=tag:lab \
+      --advertise-routes=172.31.17.0/24 --accept-dns=false</code></pre></figure>
+<aside class="doc-callout is-warn">
+<p><b>Le risque traité —</b> mon NAS de production est sur le même réseau Tailscale, et le jury sera administrateur de l'OMV. Sans précaution, il aurait pu tenter de l'atteindre. L'étiquette <code>tag:lab</code> règle ce point : mes règles d'accès n'autorisent que mes appareils personnels à ouvrir des connexions, et une machine étiquetée n'en fait pas partie.
+</p>
+</aside>
+<div class="doc-table">
+<table><thead><tr><th>Test d'isolation réel</th><th>Attendu</th><th>Résultat</th></tr></thead><tbody><tr><td><b>OMV → NAS de production</b></td><td>Bloqué</td><td class="s-ok">ping : 100 % de perte</td></tr><tr><td><b>PC → OMV par Tailscale</b></td><td>Joignable</td><td class="s-ok">SSH répond</td></tr><tr><td><b>PC → OMV sur le VLAN</b></td><td>Joignable, via Tailscale</td><td class="s-ok">interface Tailscale</td></tr><tr><td><b>PC → NAS de production</b></td><td>Toujours joignable</td><td class="s-ok">SSH répond</td></tr><tr><td><b>OMV → NAS en TCP (port 22)</b></td><td>Bloqué</td><td class="s-ok">Bloqué, alors que mon PC l'ouvre (témoin)</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">3.4 L'accès du jury : par Tailscale
+</h5>
+<p>Le jury se connecte depuis l'extérieur <b>par Tailscale</b>, comme mon PC, avec les mêmes droits que moi et des comptes distincts (<code>jury1</code>, <code>jury2</code>) sur l'OMV, Zabbix, Jellyfin et Windows. Aucune redirection de port n'est nécessaire, et la solution a été <b>validée avec l'administrateur du réseau</b>. Les identifiants sont remis sur une fiche d'accès jury séparée.
+</p>
+<div class="doc-table">
+<table><thead><tr><th>Option étudiée</th><th>Principe</th><th>Décision</th></tr></thead><tbody><tr><td><b>WireGuard</b></td><td>Redirection UDP 51820 vers l'OMV, un profil par personne</td><td>Écartée</td></tr><tr class="is-hi"><td><b>Tailscale</b></td><td>Aucun port ouvert, sans jamais donner accès au NAS de production</td><td class="s-ok">Retenue, validée avec l'admin</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">3.5 Services joignables
+</h5>
+<p>Le pare-feu filtre <b>par provenance</b> : sur le réseau du BTS, l'OMV et Zabbix n'acceptent que les autres VM de la maquette et Tailscale. Sur Windows, seule la règle du Bureau à distance est restreinte. Le trafic arrivant par Tailscale est relayé par l'OMV.
+</p>
+<div class="doc-table">
+<table><thead><tr><th>Service</th><th>Adresse</th><th>Port</th><th>Protection</th></tr></thead><tbody><tr><td><b>OMV web</b></td><td><code>172.31.17.10</code></td><td>TCP 8443</td><td>HTTPS, redirection forcée</td></tr><tr><td><b>Jellyfin</b></td><td><code>172.31.17.10</code></td><td>TCP 8096</td><td>Chiffré par le tunnel</td></tr><tr><td><b>Partages SMB</b></td><td><code>172.31.17.10</code></td><td>TCP 445</td><td>SMB3 minimum, chiffré</td></tr><tr><td><b>SSH OMV et Zabbix</b></td><td><code>.10</code> · <code>.11</code></td><td>TCP 22</td><td>Clé uniquement, sans root</td></tr><tr><td><b>Zabbix web</b></td><td><code>172.31.17.11</code></td><td>TCP 443</td><td>HTTPS, port 80 fermé</td></tr><tr><td><b>Windows</b></td><td><code>172.31.17.12</code></td><td>TCP 3389</td><td>RDP limité à <code>.10</code> et <code>.11</code></td></tr><tr><td><b>Agents Zabbix</b></td><td>Les 3 VM</td><td>TCP 10050</td><td>Serveur Zabbix uniquement (réglage de l'agent)</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">3.6 Contrôle de collision
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Réseau</th><th>Où</th><th>Conflit ?</th></tr></thead><tbody><tr><td><code>192.168.1.0/24</code></td><td>LAN de mon domicile</td><td class="s-ok">Aucun</td></tr><tr><td><code>10.192.1.0/24</code></td><td>WireGuard de la production</td><td class="s-ok">Aucun</td></tr><tr><td><code>100.64.0.0/10</code></td><td>Tailscale</td><td class="s-ok">Aucun</td></tr><tr><td><code>172.31.114.x</code></td><td>Administration de Proxmox</td><td class="s-ok">Aucun</td></tr><tr><td><code>172.31.0.0/16</code></td><td>Plage Docker par défaut</td><td class="s-ok">Remplacée (§3.2)</td></tr><tr><td><code>10.77.0.0/16</code></td><td>Bloc réservé sur le réseau du BTS</td><td class="s-mid">À confirmer avec l'admin</td></tr></tbody>
+</table>
+</div>
+<h4 class="doc-h1" id="lab-s5"><span class="doc-num">4</span><span>Création des machines virtuelles</span>
+</h4>
+<h5 class="doc-h2">4.1 Configuration retenue dans Proxmox
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Réglage</th><th>OMV</th><th>Zabbix</th><th>Windows</th></tr></thead><tbody><tr><td><b>Nom dans Proxmox</b></td><td><code>Projet-1-sflix-omv</code></td><td><code>Projet-1-sflix-zbx</code></td><td><code>Projet-1-sflix-win</code></td></tr><tr><td><b>VM ID · nœud</b></td><td>103 · pve-3</td><td>105 · pve-2</td><td>106 · pve-1</td></tr><tr><td><b>ISO</b></td><td>OMV 8.3.1</td><td>Debian 13.4 netinst</td><td>Windows 11 25H2</td></tr><tr><td><b>Machine · BIOS</b></td><td>i440fx · SeaBIOS</td><td>i440fx · SeaBIOS</td><td>q35 · OVMF + TPM 2.0</td></tr><tr><td><b>Disque système</b></td><td>SCSI 20 Gio</td><td>SCSI 20 Gio</td><td>SATA 64 Gio</td></tr><tr><td><b>Disques RAID</b></td><td>3 × SCSI 10 Gio</td><td>—</td><td>—</td></tr><tr><td><b>vCPU · RAM</b></td><td>2 · 2 Go</td><td>2 · 2 Go</td><td>4 · 8 Go</td></tr><tr><td><b>Type de processeur</b></td><td>par défaut</td><td>par défaut</td><td><code>host</code></td></tr><tr><td><b>Carte réseau</b></td><td>VirtIO</td><td>VirtIO</td><td>VirtIO</td></tr><tr><td><b>Réseau</b></td><td colspan="3"><code>vmbr1</code>, VLAN 17, pool personnel</td></tr></tbody>
+</table>
+</div>
+<p class="doc-note">Ma copie locale de l'ISO OMV correspond à l'empreinte SHA-256 officielle ; l'ISO installée, en même version 8.3.1, vient du stockage réseau <code>qnap</code>. Les disques sont sur <code>local-lvm</code>, avec libération de l'espace activée (« Abandonner »).
+</p>
+<aside class="doc-callout is-warn">
+<p><b>Installation avec le seul disque système —</b> les disques RAID ont été ajoutés après coup, pour éviter d'installer sur le mauvais disque. Attention : les lettres changent d'un démarrage à l'autre. Le système est passé de <code>sdd</code> à <code>sda</code> après un redémarrage. <b>On contrôle donc avec <code>lsblk</code> avant toute manipulation de disque.</b>
+</p>
+</aside>
+<h5 class="doc-h2">4.2 Les instantanés
+</h5>
+<p>Un instantané est une photo d'une VM à un instant donné, prise dans l'hyperviseur, avec tous ses disques. Proxmox exige un nom commençant par une lettre. Chaque étape réussie a le sien :
+</p>
+<div class="doc-table">
+<table><thead><tr><th>VM</th><th>Instantanés</th></tr></thead><tbody><tr><td><b>OMV</b></td><td><code>s01-omv-installe</code> → <code>s02-disques-raid</code> → … → <code>s15-services-ok</code> → <code>s99-etat-demo-propre</code></td></tr><tr><td><b>Zabbix</b></td><td><code>s01-zbx-installe</code> → <code>s03-zabbix-ok</code> → … → <code>s07-services-ok</code> → <code>s99-etat-demo-propre</code></td></tr><tr><td><b>Windows</b></td><td><code>s01-win-installe</code> → <code>s03-parefeu</code> → <code>s99-etat-demo-propre</code></td></tr></tbody>
+</table>
+</div>
+<aside class="doc-callout is-info">
+<p><b>Bonne pratique —</b> décocher « Inclure la mémoire vive » : sur le stockage partagé, l'écriture de la RAM a verrouillé la VM plusieurs minutes, console comprise.
+</p>
+</aside>
+<h4 class="doc-h1" id="lab-s6"><span class="doc-num">5</span><span>Services du NAS</span>
+</h4>
+<h5 class="doc-h2">5.1 RAID 5 et système de fichiers
+</h5>
+<p>Le RAID a été créé depuis l'interface OMV, avec le plugin <code>openmediavault-md</code> : 3 disques de 10 Gio, soit <b>19,98 Gio utiles</b>, formatés en EXT4. La synchronisation initiale a atteint environ 200 Mo/s.
+</p>
+<figure class="doc-figure"><img src="assets/img/e6/raid-volumes.png" alt="Volume RAID dans OMV" loading="lazy"><figcaption>Capture réelle — le volume <code>/dev/md0</code> pendant sa synchronisation initiale.</figcaption>
+</figure>
+<h5 class="doc-h2">5.2 Dossiers et comptes
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Dossier partagé</th><th>Usage</th><th>Droits</th></tr></thead><tbody><tr><td><b><code>Film</code> · <code>Series</code></b></td><td>Médiathèque, lue par Jellyfin</td><td>Groupe <code>users</code> en lecture/écriture</td></tr><tr><td><b><code>Partage</code></b></td><td>Démonstration SMB</td><td>Groupe <code>users</code> en lecture/écriture</td></tr><tr><td><b><code>compose</code></b></td><td>Fichiers Docker Compose</td><td>Utilisateurs en lecture seule</td></tr></tbody>
+</table>
+</div>
+<p class="doc-note">Sur l'OMV, les comptes <code>swann</code>, <code>jury1</code> et <code>jury2</code> ont les mêmes groupes : <code>users</code>, <code>openmediavault-admin</code> et <code>_ssh</code>. <b>Mêmes droits, identités distinctes</b> : je supprime les comptes du jury après l'examen sans toucher au mien, et les journaux distinguent qui a fait quoi.
+</p>
+<h5 class="doc-h2">5.3 Partages SMB
+</h5>
+<p>SMB est configuré en <b>SMB3 minimum</b>, sans NetBIOS, WINS ni accès invité, avec le chiffrement forcé sur chaque partage. Le contrôle sur le serveur confirme le résultat, depuis un vrai poste client :
+</p> <figure class="doc-code"><figcaption>VM OMV — <b>smbstatus -b</b></figcaption><pre><code>swann   users   SMB3_11   partial(AES-128-GCM)   AES-128-GMAC</code></pre></figure>
+<p class="doc-note"><code>partial</code> est normal : le partage est chiffré, mais pas <code>IPC$</code>, le canal technique qui sert à lister les partages.
+</p>
+<h5 class="doc-h2">5.4 Jellyfin en Docker
+</h5>
+<p>Jellyfin tourne sous un <b>compte dédié sans droit de connexion</b>, avec ses données sur le disque système, comme en production. Les médias restent sur le RAID, <b>en lecture seule</b> pour le conteneur.
+</p> <figure class="doc-code"><figcaption>Plugin Compose — <b>jellyfin.yml</b></figcaption><pre><code><span class="k">services</span>:
+  <span class="k">jellyfin</span>:
+    image: jellyfin/jellyfin:latest
+    user: "994:100"             <span class="c"># compte dédié, groupe users</span>
+    ports: ["8096:8096"]
+    volumes:
+      - /opt/appdata/jellyfin/config:/config
+      - /opt/appdata/jellyfin/cache:/cache
+      - .../Film:/media/Film<span class="v">:ro</span>     <span class="c"># lecture seule</span>
+      - .../Series:/media/Series<span class="v">:ro</span>
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped</code></pre></figure>
+<h5 class="doc-h2">5.5 Médiathèque libre de droits
+</h5>
+<figure class="doc-figure"><img src="assets/img/e6/jellyfin-films.png" alt="Médiathèque Jellyfin" loading="lazy"><figcaption>Capture réelle — <i>Big Buck Bunny</i>, <i>Sintel</i> et <i>Tears of Steel</i>, en 720p. Films ouverts de la Blender Foundation, sous licence Creative Commons BY.</figcaption>
+</figure>
+<aside class="doc-callout is-info">
+<p><b>Pourquoi le 720p ?</b> Avec 2 vCPU et sans accélération matérielle, un film 1080p risquerait de saccader s'il fallait le convertir à la volée.
+</p>
+</aside>
+<h4 class="doc-h1" id="lab-s7"><span class="doc-num">6</span><span>Supervision avec Zabbix</span>
+</h4>
+<h5 class="doc-h2">6.1 Déploiement
+</h5>
+<p><b>Zabbix 7.0 LTS</b> (support complet jusqu'au 30/06/2027 ; la version 8.0 LTS est sortie le 05/11/2026) tourne en Docker Compose sur sa propre VM, avec trois conteneurs : base PostgreSQL, serveur et interface web. Le mot de passe de la base est généré aléatoirement dans un fichier protégé, hors du fichier Compose. Les trois VM ont un agent qui n'accepte que le serveur Zabbix.
+</p>
+<figure class="doc-figure"><img src="assets/img/e6/zabbix-hotes.png" alt="Hôtes supervisés" loading="lazy"><figcaption>Capture réelle — les 3 hôtes supervisés, avec leur pastille <b>ZBX</b> verte.</figcaption>
+</figure>
+<h5 class="doc-h2">6.2 Ce qui déclenche une alerte
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Alerte</th><th>Clé surveillée</th><th>Gravité</th></tr></thead><tbody><tr class="is-hi"><td><b>RAID md0 dégradé</b></td><td><code>sflix.raid.degraded</code> &gt; 0 et &lt; 99</td><td>High</td></tr><tr class="is-hi"><td><b>RAID md0 introuvable</b></td><td><code>sflix.raid.degraded</code> = 99, ou aucune donnée depuis 5 min</td><td>High</td></tr><tr><td><b>SMB arrêté</b></td><td><code>net.tcp.port[127.0.0.1,445]</code> = 0</td><td>High</td></tr><tr><td><b>Jellyfin arrêté</b></td><td><code>net.tcp.port[127.0.0.1,8096]</code> = 0</td><td>High</td></tr><tr><td><b>Tailscale arrêté</b></td><td><code>proc.num[tailscaled]</code> = 0</td><td>High</td></tr><tr><td><b>CPU, RAM, disques</b></td><td>Modèles Linux et Windows de Zabbix</td><td>Selon le modèle</td></tr></tbody>
+</table>
+</div>
+<p>L'état du RAID n'existe pas nativement : je l'ai ajouté à l'agent de l'OMV, en lisant directement le noyau.
+</p> <figure class="doc-code"><figcaption>VM OMV — <b>zabbix_agentd.conf.d/sflix-raid.conf</b></figcaption><pre><code><span class="k">UserParameter</span>=sflix.raid.degraded,cat /sys/block/md0/md/degraded 2&gt;/dev/null || echo 99
+<span class="k">UserParameter</span>=sflix.raid.action,cat /sys/block/md0/md/sync_action</code></pre></figure>
+<aside class="doc-callout is-info">
+<p><b>Test réel —</b> avec <code>docker stop jellyfin</code>, l'alerte est apparue dans la minute, puis s'est résolue une minute après <code>docker start jellyfin</code>. En faisant lire un RAID inexistant (<code>md9</code>), l'alerte « RAID md0 introuvable » est apparue en une minute, sans fausse alerte « dégradé ».
+</p>
+</aside>
+<figure class="doc-figure"><img src="assets/img/e6/zabbix-introuvable.webp" alt="Alerte RAID introuvable" loading="lazy"><figcaption>Capture réelle (09/11/2026) — l'alerte <b>High</b> « RAID md0 introuvable », déclenchée par le test.</figcaption>
+</figure>
+<h4 class="doc-h1" id="lab-s8"><span class="doc-num">7</span><span>Durcissement</span>
+</h4>
+<div class="doc-table">
+<table><thead><tr><th>Mesure</th><th>Réalisation</th><th>Vérification</th></tr></thead><tbody><tr><td><b>HTTPS</b></td><td>OMV sur le port 8443, redirection forcée. Zabbix sur le port 443, port 80 fermé</td><td class="s-ok">Testé</td></tr><tr><td><b>SSH par clé</b></td><td>Clé protégée par une phrase de passe. Mot de passe et connexion root refusés sur OMV et Zabbix</td><td class="s-ok">Refus constatés</td></tr><tr><td><b>Pare-feu des VM</b></td><td>OMV et Zabbix : Tailscale et les autres VM uniquement. Windows : RDP limité à l'OMV et à Zabbix</td><td class="s-ok">Testé sur les 3 VM, avec témoin</td></tr><tr><td><b>SMB</b></td><td>SMB3 minimum, chiffré, sans invité</td><td class="s-ok"><code>smbstatus</code></td></tr><tr><td><b>Jellyfin</b></td><td>Compte sans connexion, médias en lecture seule</td><td class="s-ok">Fonctionnel</td></tr><tr><td><b>Production</b></td><td>Étiquette <code>tag:lab</code> sur Tailscale</td><td class="s-ok">NAS injoignable</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">Le pare-feu et Docker
+</h5>
+<p>Docker publie ses ports en contournant les règles d'entrée classiques. Le script filtre donc aussi le chaînage <code>DOCKER-USER</code> : sans lui, Jellyfin serait resté ouvert à tout le réseau. Le service relance les règles à chaque démarrage et ne filtre que la carte du réseau local : Tailscale n'est pas concerné.
+</p>
+<p><b>Test réel :</b> depuis le VLAN 17, une adresse non autorisée (<code>.19</code>) n'obtient aucune réponse sur les ports 8443 et 8096 de l'OMV, alors qu'une adresse autorisée (<code>.11</code>) reçoit les codes 200 et 302. Même méthode le 09/11 depuis l'OMV : Zabbix répond 200 à <code>.10</code> et rien à <code>.19</code> ; le Bureau à distance de Windows accepte <code>.10</code> et ignore <code>.19</code>.
+</p> <figure class="doc-code"><figcaption>VM OMV — <b>sflix-firewall.sh (extrait)</b></figcaption><pre><code>iptables -A SFLIX-IN -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A SFLIX-IN -s 172.31.17.11 -j ACCEPT
+iptables -A SFLIX-IN -s 172.31.17.12 -j ACCEPT
+iptables -A SFLIX-IN -j <span class="v">DROP</span>
+iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour Docker</span></code></pre></figure>
+<figure class="doc-figure"><img src="assets/img/e6/ssh-durci.png" alt="Tests SSH" loading="lazy"><figcaption>Capture réelle — la clé fonctionne, le mot de passe et la connexion root sont refusés sur l'OMV.</figcaption>
+</figure>
+<aside class="doc-callout is-info">
+<p><b>À retenir —</b> SSH reste sur le port 22. Le déplacer n'apporterait rien : la sécurité vient de la <b>non-exposition</b> et de la clé, pas d'un port exotique.
+</p>
+</aside>
+<h4 class="doc-h1" id="lab-s9"><span class="doc-num">8</span><span>La démonstration maîtresse</span>
+</h4>
+<p>Le scénario a été répété de bout en bout, avec un <b>vrai disque neuf branché à chaud</b> dans Proxmox. Chaque commande est expliquée pas à pas dans la <b>fiche technique de la panne</b>, fournie à part.
+</p> <figure class="doc-code"><figcaption>Scénario — <b>panne et remplacement en direct</b></figcaption><pre><code><span class="p">1</span>  Tableau de bord Zabbix sans problème, film lancé sur Jellyfin
+<span class="p">2</span>  Proxmox : ajout à chaud d'un disque de 10 Gio
+<span class="p">3</span>  lsblk                                <span class="c"># repérer les disques</span>
+<span class="p">4</span>  sysctl -w dev.raid.speed_limit_max=50000   <span class="c"># voir la progression</span>
+<span class="p">5</span>  mdadm /dev/md0 --fail /dev/sdd       <span class="c"># la panne</span>
+<span class="p">6</span>  Zabbix : alerte <span class="v">High</span> en moins d'une minute
+<span class="p">7</span>  mdadm /dev/md0 --remove /dev/sdd
+<span class="p">8</span>  OMV : Volumes RAID → Récupérer → le disque neuf
+<span class="p">9</span>  cat /proc/mdstat                     <span class="c"># recovery, puis [UUU]</span>
+<span class="p">10</span> Zabbix : l'alerte passe en <span class="k">RESOLVED</span></code></pre></figure>
+<figure class="doc-figure"><img src="assets/img/e6/panne-mdstat.png" alt="Panne du disque" loading="lazy"><figcaption>Capture réelle — le disque marqué <code>(F)</code>, le RAID en <code>[UU_]</code>, et la valeur surveillée à <code>1</code>.</figcaption>
+</figure>
+<figure class="doc-figure"><img src="assets/img/e6/alerte-raid.png" alt="Alerte Zabbix" loading="lazy"><figcaption>Capture réelle — l'alerte <b>High</b> dans Zabbix.</figcaption>
+</figure>
+<figure class="doc-figure"><img src="assets/img/e6/recovery.png" alt="Reconstruction" loading="lazy"><figcaption>Capture réelle — la reconstruction sur le disque neuf, limitée à environ 50 Mo/s pour rester visible.</figcaption>
+</figure>
+<h5 class="doc-h2">8.1 Résultats constatés
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Étape</th><th>Résultat</th></tr></thead><tbody><tr><td><b>Branchement à chaud</b></td><td class="s-ok">Disque détecté sans redémarrage</td></tr><tr><td><b>Détection de la panne</b></td><td class="s-ok">Alerte High en moins d'une minute</td></tr><tr><td><b>Service pendant la panne</b></td><td class="s-ok">Film ininterrompu pendant la panne, confirmé à nouveau le 09/11</td></tr><tr><td><b>Reconstruction</b></td><td class="s-ok">Environ 3 minutes à 50 Mo/s, environ une minute sans limite</td></tr><tr><td><b>Retour à la normale</b></td><td class="s-ok"><code>[3/3] [UUU]</code>, valeur à 0</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">8.2 La remise à zéro
+</h5>
+<p>Après chaque répétition, un retour à l'instantané <code>s99-etat-demo-propre</code> (pris le 09/11 après tous les tests) rend la maquette à son état d'origine en quelques minutes. Le disque ajouté apparaît alors comme inutilisé et se retire d'un clic. Le retour en arrière a été testé : RAID en <code>[UUU]</code> sur ses 3 disques d'origine, Jellyfin <code>healthy</code>, Tailscale connecté et vitesse de reconstruction revenue à la normale.
+</p>
+<aside class="doc-callout is-warn">
+<p><b>Pourquoi l'instantané plutôt qu'une suppression à la main ?</b> Le disque retiré du RAID fait partie des anciens instantanés : Proxmox ne pourrait pas l'effacer. Le retour en arrière est plus propre, et il sert de preuve.
+</p>
+</aside>
+<aside class="doc-callout is-info">
+<p><b>Ce que voit le jury —</b> en une seule séquence : RAID, tolérance de panne, supervision, réaction à incident, remplacement à chaud et retour à la normale. <b>Impossible à faire sur la production.</b>
+</p>
+</aside>
+<h5 class="doc-h2">8.3 Les limites à connaître
+</h5>
+<ul>
+<li><b>Une 2ᵉ panne</b> pendant la reconstruction ferait perdre les données : le RAID 5 ne tolère qu'un disque, et il ne remplace pas une sauvegarde.
+</li>
+<li><b>La panne est simulée</b> : <code>mdadm --fail</code> retire logiquement un disque. Elle démontre la réaction du RAID et de la supervision, pas une vraie défaillance matérielle.
+</li>
+<li><b>Les noms de disques changent</b> : la commande de panne se vérifie toujours avec <code>lsblk</code> le jour J.
+</li>
+<li><b>L'ajout à chaud passe par Proxmox</b> : il doit rester accessible pendant la démonstration.
+</li>
+</ul>
+<h4 class="doc-h1" id="lab-s10"><span class="doc-num">9</span><span>Retour d'expérience</span>
+</h4>
+<h5 class="doc-h2">9.1 Difficultés rencontrées pendant le déploiement
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Difficulté</th><th>Cause</th><th>Solution</th></tr></thead><tbody><tr><td><b>Pas d'adresse sur le VLAN 17</b></td><td>Aucun DHCP (adresse <code>169.254</code>)</td><td>IP fixes, passerelle trouvée par test</td></tr><tr><td><b>Réseau OMV non appliqué</b></td><td>Service <code>monit</code> arrêté, déploiement interrompu</td><td>Démarrer <code>monit</code>, relancer <code>omv-firstaid</code></td></tr><tr><td><b>IP inconnue à l'écran</b></td><td>Affichage hérité de l'ISO</td><td>Contrôle avec <code>ip -br a</code></td></tr><tr><td><b><code>CONNECTION LOST</code> dans OMV</b></td><td>Service relancé pendant la tâche</td><td>Contrôle en SSH : plugin bien installé</td></tr><tr><td><b>Plages Docker perdues</b></td><td>Plugin qui réécrit <code>daemon.json</code></td><td>Complément systemd</td></tr><tr><td><b>Paquets introuvables</b></td><td>Debian installé sans miroir</td><td>Sources APT renseignées</td></tr><tr><td><b>VM bloquée pendant un instantané</b></td><td>RAM incluse, stockage partagé</td><td>Attendre, puis décocher la RAM</td></tr><tr><td><b>PC sans accès aux VM</b></td><td>Tailscale ne donnait que Proxmox</td><td>Route annoncée par l'OMV</td></tr><tr><td><b>RDP fermé après activation</b></td><td>Service déjà démarré</td><td>Redémarrage de Windows</td></tr><tr><td><b>Clé SSH inutilisée sur l'OMV</b></td><td>Clé absente du compte <code>swann</code></td><td>Ajout dans OMV, au format <code>ssh-keygen -e</code></td></tr><tr><td><b><code>Zabbix server</code> en rouge</b></td><td>Agent absent, interface en <code>127.0.0.1</code></td><td>Agent installé, IP de la VM</td></tr><tr><td><b>VM Windows très lente</b></td><td>Ressources au minimum de Windows 11, processeur générique</td><td>4 cœurs, type <code>host</code>, 8 Go</td></tr><tr><td><b>« Délai dépassé » pris pour une preuve</b></td><td>Test sans Tailscale depuis l'extérieur : aucune route</td><td>Adresse interdite et adresse témoin</td></tr><tr><td><b>Alerte « RAID disparu » muette</b></td><td>Lecture en erreur : élément « non supporté », <code>nodata</code> ne réagit pas</td><td>Code 99 si <code>md0</code> absent, testé</td></tr><tr><td><b>Alerte <code>AppXSvc</code></b></td><td>Service Windows lancé à la demande</td><td>Ce seul trigger désactivé</td></tr><tr><td><b>Windows injoignable (24/11)</b></td><td>Carte passée en VirtIO : nouvelle carte pour Windows, IP fixe restée sur l'ancienne. Conflit d'IP écarté (table ARP de l'OMV)</td><td>IP fixe, passerelle et profil Privé sur la nouvelle carte</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">9.2 Leçons de la production appliquées
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Incident en production</th><th>Mesure dans la maquette</th></tr></thead><tbody><tr><td><b>N°1 · Carte réseau en trop</b></td><td>Une seule carte par VM</td></tr><tr><td><b>N°3 · Plugins absents</b></td><td><code>omv-extras</code> installé avant Compose</td></tr><tr><td><b>N°6-7 · Droits Jellyfin</b></td><td>Médias en lecture seule, compte dédié</td></tr><tr><td><b>N°8 · Espace dans un nom</b></td><td>Ni espace ni accent dans les noms</td></tr><tr><td><b>N°16 · Compte OMV verrouillé</b></td><td><code>omv-firstaid</code> et console Proxmox prêts le jour J</td></tr><tr><td><b>N°19 · IP partagée (CGNAT)</b></td><td>Tailscale, qui n'a pas besoin de port entrant</td></tr></tbody>
+</table>
+</div>
+<h4 class="doc-h1" id="lab-s11"><span class="doc-num">10</span><span>Feuille de route</span>
+</h4>
+<h5 class="doc-h2">10.1 Reste à faire (au 24/11/2026)
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Point</th><th>Dépend de</th><th>Statut</th></tr></thead><tbody><tr><td><b>Accès du jury</b></td><td>Tailscale, validé avec l'admin</td><td class="s-ok">Fait</td></tr><tr><td><b>Bloc <code>10.77.0.0/16</code> libre sur le réseau</b></td><td>Réponse de l'admin</td><td class="s-mid">À confirmer</td></tr><tr><td><b>Comptes jury sur Zabbix, Jellyfin et Windows</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait, testés le 24/11</td></tr><tr><td><b>Fiche d'accès du jury</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait</td></tr><tr><td><b>Actions de l'audit</b></td><td>Priorités du §11.2</td><td class="s-none">À faire</td></tr><tr><td><b>Migration vers Zabbix 8.0 LTS</b></td><td>Tests sur instantané</td><td class="s-none">À évaluer</td></tr><tr><td><b>Pilotes VirtIO pour Windows</b></td><td>Fenêtre de maintenance</td><td class="s-mid">Réseau fait (24/11) · disque à faire</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">10.2 Journal des décisions
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Décision</th><th>Raison</th></tr></thead><tbody><tr><td><b>3 VM + mon PC, une VM par nœud</b></td><td>Strict nécessaire, supervision séparée de l'OMV</td></tr><tr><td><b>RAID 5 sur 3 disques de 10 Gio</b></td><td>Disques identiques, panne démontrable en direct</td></tr><tr><td><b>Films libres de droits</b></td><td>Aucune donnée personnelle, aucun problème de droits</td></tr><tr><td><b>Tailscale pour mon accès</b></td><td>Aucun port entrant, déjà maîtrisé en production</td></tr><tr><td><b>Étiquette <code>tag:lab</code></b></td><td>La maquette ne peut pas atteindre la production</td></tr><tr><td><b>Jury : mêmes droits, identités distinctes</b></td><td>Révocation après l'examen, traçabilité</td></tr><tr><td><b>Bloc réservé <code>10.77.0.0/16</code></b></td><td>Évite tout conflit avec les réseaux du BTS</td></tr><tr><td><b>Disque neuf branché à chaud</b></td><td>Geste réel de remplacement</td></tr><tr><td><b>Pare-feu limité à Tailscale et aux VM</b></td><td>Le réseau de la baie est partagé</td></tr><tr><td><b>Plages Docker dans un complément systemd</b></td><td>Le plugin réécrit <code>daemon.json</code></td></tr><tr><td><b>Films en 720p</b></td><td>2 vCPU, sans accélération matérielle</td></tr><tr><td><b>Pare-feu validé par un test avec témoin</b></td><td>Un échec seul ne prouve pas un blocage</td></tr><tr><td><b>Trigger <code>AppXSvc</code> désactivé</b></td><td>Service lancé à la demande : fausse alerte</td></tr><tr><td><b>Windows : 4 cœurs <code>host</code>, 8 Go</b></td><td>VM trop lente au minimum de Windows 11</td></tr><tr><td><b>VM préfixées « Projet-1- » dans Proxmox</b></td><td>Un second projet partage le cluster : aucune confusion possible</td></tr><tr><td><b>Code 99 si le RAID disparaît</b></td><td><code>nodata</code> seul ne réagit pas à une mesure en erreur</td></tr><tr><td><b>Carte réseau Windows en VirtIO</b></td><td>Plus fluide que l'E1000 émulée ; la configuration IP est reportée sur la nouvelle carte</td></tr></tbody>
+</table>
+</div>
+<h4 class="doc-h1" id="lab-s12"><span class="doc-num">11</span><span>Audit technique</span>
+</h4>
+<p>Relecture critique du projet, de ses commandes et de ses points clés. L'objectif : séparer ce qui est <b>prouvé</b> de ce qui est seulement <b>prévu</b>.
+</p>
+<h5 class="doc-h2">11.1 Corrections intégrées à cette version
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Formulation précédente</th><th>Problème</th><th>Correction</th></tr></thead><tbody><tr><td><b>« Maquette isomorphe »</b></td><td>Stockage, accès et matériel diffèrent de la production</td><td>« Représentative » : mêmes services, mêmes principes</td></tr><tr><td><b>« Surface exposée nulle »</b></td><td>Le pare-feu du BTS n'a pas été audité</td><td>« Aucun port ouvert pour la maquette »</td></tr><tr><td><b>« ISO contrôlée par SHA-256 »</b></td><td>Seule ma copie locale a été contrôlée, pas celle de <code>qnap</code></td><td>Formulation exacte (§4.1)</td></tr><tr><td><b>Isolation sans précision</b></td><td>Le test depuis l'OMV n'a utilisé que le ping</td><td>Test TCP fait le 09/11 : bloqué depuis l'OMV, ouvert depuis mon PC (témoin)</td></tr><tr><td><b>Comptes jury sans précision</b></td><td>Ils n'existent que sur l'OMV</td><td>Précisé (§5.2), ajouté à la feuille de route</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">11.2 Actions à mener sur la maquette
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Priorité</th><th>Constat</th><th>Action</th></tr></thead><tbody><tr><td class="s-ok">Réglée</td><td>Accès du jury non finalisé, comptes incomplets</td><td class="s-ok">Tailscale validé avec l'admin, comptes et fiche d'accès faits</td></tr><tr><td class="s-mid">Moyenne</td><td>Disque Windows saturé (contrôleur SATA émulé)</td><td>Pilotes VirtIO pour le disque (réseau fait le 24/11)</td></tr><tr><td class="s-mid">Moyenne</td><td>Les instantanés restent sur le nœud : ce n'est pas une sauvegarde</td><td>Sauvegarde Proxmox vers <code>qnap</code>, si l'admin l'autorise</td></tr><tr><td class="s-mid">Moyenne</td><td>Trafic de l'agent Zabbix en clair sur un VLAN partagé</td><td>Activer le chiffrement PSK</td></tr><tr><td class="s-mid">Moyenne</td><td>Alertes visibles dans le tableau de bord seulement</td><td>Configurer une notification (mail)</td></tr><tr><td class="s-mid">Moyenne</td><td>Images Docker non figées (<code>latest</code>, <code>alpine-7.0-latest</code>)</td><td>Figer les versions avant l'examen</td></tr><tr><td class="s-mid">Moyenne</td><td>Mises à jour de sécurité manuelles</td><td>Planifier un contrôle, ou activer les mises à jour automatiques sur Zabbix</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">11.2 Actions à mener (suite) : priorité basse
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Constat</th><th>Action</th></tr></thead><tbody><tr><td>Complément systemd : ligne <code>ExecStart</code> figée</td><td>Contrôler <code>systemctl cat docker</code> après une mise à jour</td></tr><tr><td>Windows installé sans clé de produit</td><td>Clarifier la licence avec le BTS</td></tr><tr><td>Instantanés pris avec la mémoire vive</td><td>Les supprimer : le stockage est partagé</td></tr><tr><td>Rapport S-FLIX, incident n°1 : l'IP <code>192.168.178.x</code> vient peut-être d'un affichage de l'ISO</td><td>Vérifier avant l'oral</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">11.3 Ce qui a été vérifié et reste valable
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Point</th><th>Vérification</th></tr></thead><tbody><tr><td><b>Filtrage de Docker</b></td><td class="s-ok"><code>DOCKER-USER</code> est la chaîne prévue par Docker, et le test le confirme sur le port 8096</td></tr><tr><td><b>État du RAID dans Zabbix</b></td><td class="s-ok"><code>degraded</code> passe à 1 à la panne, puis revient à 0 à la fin de la reconstruction</td></tr><tr><td><b>Isolation par Tailscale</b></td><td class="s-ok">La règle s'applique côté serveur Tailscale : l'étiquette limite l'OMV même si un administrateur le modifie</td></tr><tr><td><b>Étiquette et expiration</b></td><td class="s-ok">Une machine étiquetée n'a pas d'expiration de clé par défaut : pas de coupure surprise le jour J</td></tr><tr><td><b>SMB3 chiffré</b></td><td class="s-ok"><code>SMB3_11</code>, <code>AES-128-GCM</code>, relevés sur le serveur</td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">11.4 Limites assumées
+</h5>
+<ul>
+<li><b>Administrateur OMV, donc quasi root.</b> Un compte web administrateur peut agir sur tout le système de l'OMV. C'est voulu pour le jury : la protection de la production ne repose donc pas sur l'OMV, mais sur les règles de Tailscale.
+</li>
+<li><b>Traçabilité par compte.</b> Le trafic Tailscale arrive sur Zabbix et Windows avec l'adresse de l'OMV : ce sont les comptes qui distinguent les personnes, pas les adresses IP.
+</li>
+<li><b>Certificats auto-signés.</b> Le chiffrement est réel, mais le navigateur affiche un avertissement : à signaler au jury.
+</li>
+<li><b>Jellyfin en HTTP.</b> Il n'est chiffré que dans le tunnel : un accès par le réseau de la baie resterait en clair, d'où le pare-feu.
+</li>
+</ul>
+<h5 class="doc-h2">11.5 Points clés retenus
+</h5>
+<aside class="doc-callout is-info">
+<p><b>Production / démonstration —</b> « Je ne donne pas accès à des données réelles : j'ai reconstruit les mêmes services dans un environnement dédié. »
+</p>
+</aside>
+<aside class="doc-callout is-info">
+<p><b>RAID 5 / SnapRAID —</b> « Disques hétérogènes en production, donc parité planifiée. Disques identiques en maquette, donc redondance en temps réel. Dans les deux cas, ce n'est pas une sauvegarde. »
+</p>
+</aside>
+<aside class="doc-callout is-info">
+<p><b>Méthode —</b> « Un échec de connexion ne prouve rien sans témoin : je teste une adresse interdite et une adresse autorisée. »
+</p>
+</aside>
+              <p class="doc-end"><a href="#documents"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Revenir aux onglets</a></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="reader-panel" role="tabpanel" id="doc-schema" aria-labelledby="tab-schema" hidden>
+          <header class="doc-cover">
+            <p class="doc-kicker">Schéma d'architecture · v3.2 du 23/11/2026</p>
+            <h3 class="doc-title">Architecture de la maquette S-FLIX Lab</h3>
+            <p class="doc-subtitle">3 VM sur la baie du BTS · données factices et comptes dédiés · accès depuis l'extérieur par Tailscale, sans port ouvert pour la maquette</p>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e6/E6-S-FLIX-Lab-Schema-Architecture.pdf" download="E6-S-FLIX-Lab-Schema-Architecture.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">1 page · 1,7 Mo</span>
+            </div>
+          </header>
+          <div class="doc-schema">
+<div class="arch">
+  <div class="arch-ext">
+    <div class="arch-label">Extérieur · Internet</div>
+    <div class="arch-node">
+      <b>Mon PC portable</b>
+      <span class="arch-small">hors réseau du BTS</span>
+      <span>Pilotage de la maquette et client « utilisateur distant ». Accès complet.</span>
+      <span class="arch-tags"><span class="arch-tag is-gold">Tailscale</span><span class="arch-tag arch-detail">pas de snapshot</span></span>
+    </div>
+    <div class="arch-node">
+      <b>Jury (×2)</b>
+      <span class="arch-small">PC ou smartphone</span>
+      <span>Mêmes droits que moi, avec des comptes propres (jury1, jury2).</span>
+      <span class="arch-tags"><span class="arch-tag is-gold">accès par Tailscale</span></span>
+    </div>
+  </div>
+  <div class="arch-link">
+    <div class="arch-box is-tunnel"><b>Tunnel Tailscale</b><span>chiffré, ouvert depuis l'intérieur</span></div>
+    <div class="arch-arrow" aria-hidden="true"></div>
+    <div class="arch-box is-fw"><b>Pare-feu du BTS</b><span>aucune redirection demandée, aucun port ouvert pour la maquette</span></div>
+  </div>
+  <div class="arch-baie">
+    <div class="arch-baie-head">
+      <span class="arch-label">Baie du BTS · Proxmox VE</span>
+      <span class="arch-mono">VLAN 17 · 172.31.17.0/24</span>
+    </div>
+    <div class="arch-vm is-main">
+      <div class="arch-vm-head"><span><b>VM OMV : le NAS</b></span><span class="arch-mono">172.31.17.10 · pve-3 · OMV 8 · 2 vCPU · 2 Go</span></div>
+      <div class="arch-omv">
+        <div class="arch-list">
+          <span>RAID 5 logiciel (mdadm)</span>
+          <span>Partages SMB3 + comptes</span>
+          <span>Jellyfin (Docker) · films libres</span>
+          <span>Passerelle Tailscale</span>
+          <span>Agent Zabbix</span>
+        </div>
+        <div class="arch-disks">
+          <span class="arch-disk"><span>Disque système</span><span class="arch-mono">20 Go</span></span>
+          <span class="arch-disk is-raid"><span>RAID-D1</span><span class="arch-mono">10 Go</span></span>
+          <span class="arch-disk is-raid"><span>RAID-D2</span><span class="arch-mono">10 Go</span></span>
+          <span class="arch-disk is-raid"><span>RAID-D3</span><span class="arch-mono">10 Go</span></span>
+          <span class="arch-raid"><b>RAID 5</b><span>20 Go utiles</span><span>tolère 1 panne</span></span>
+        </div>
+      </div>
+      <div class="arch-ports arch-detail">
+        <span>Joignable par le tunnel :</span>
+        <span class="arch-tag is-gold">OMV web :8443</span><span class="arch-tag is-gold">Jellyfin :8096</span><span class="arch-tag is-gold">SMB :445</span><span class="arch-tag is-gold">SSH :22</span>
+      </div>
+    </div>
+    <div class="arch-sup"><b>↑</b> Zabbix supervise les VM : agents sur TCP 10050</div>
+    <div class="arch-row">
+      <div class="arch-vm">
+        <div class="arch-vm-head"><span><b>VM Zabbix</b></span><span class="arch-mono">172.31.17.11 · pve-2 · 2 vCPU · 2 Go</span></div>
+        <div>CPU, RAM, disques, état du RAID, services (SMB, Jellyfin, Tailscale) : alertes et tableau de bord. Disque de 20 Go.</div>
+      </div>
+      <div class="arch-vm">
+        <div class="arch-vm-head"><span><b>VM Windows</b></span><span class="arch-mono">172.31.17.12 · pve-1 · 4 vCPU · 8 Go</span></div>
+        <div>Poste utilisateur et admin graphique : navigateur, explorateur SMB, agent Zabbix. Disque de 64 Go.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="arch-legend">
+  <span><b>Aucun port ouvert</b> pour la maquette</span>
+  <span><b>Snapshot :</b> photo d'une VM dans l'hyperviseur, tous ses disques inclus — sur les trois VM</span>
+  <span><b>Pare-feu :</b> seuls Tailscale et les VM entre elles sont acceptés</span>
+</div>
+          </div>
+        </article>
+
+        <article class="reader-panel" role="tabpanel" id="doc-adresses" aria-labelledby="tab-adresses" hidden>
+          <header class="doc-cover">
+            <p class="doc-kicker">Fiche d'accès · 13/11/2026</p>
+            <h3 class="doc-title">S-FLIX Lab : les adresses</h3>
+            <p class="doc-subtitle">Accès aux services, connexions SSH et plan réseau du VLAN 17 · aucun mot de passe sur cette fiche</p>
+            <div class="doc-actions">
+              <a class="btn btn-primary btn-sm" href="documents/e6/E6-S-FLIX-Lab-Adresses.pdf" download="E6-S-FLIX-Lab-Adresses.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
+              <span class="doc-file">1 page · 223 Ko</span>
+            </div>
+          </header>
+          <div class="doc-body doc-sheet">
+
+<h5 class="doc-h2">Accès aux services
+</h5>
+<div class="doc-table"><table><thead><tr><th>Service</th><th>Adresse à utiliser</th><th>Remarque</th></tr></thead><tbody><tr><td><b>Proxmox</b></td><td>Sur place : <code>https://172.31.114.1:8006</code><br>À distance : <code>https://100.79.210.24:8006</code></td><td>Machine partagée par l'admin</td></tr><tr><td><b>OMV (web)</b></td><td><code>https://172.31.17.10:8443</code></td><td rowspan="3">Passe par l'OMV, qui a une adresse Tailscale à lui : <code>100.83.187.67</code></td></tr><tr><td><b>Jellyfin</b></td><td><code>http://172.31.17.10:8096</code></td></tr><tr><td><b>Partages SMB</b></td><td><code>\\172.31.17.10\Partage</code><br><code>\\172.31.17.10\Film</code><br><code>\\172.31.17.10\Series</code></td></tr><tr><td><b>Zabbix (web)</b></td><td><code>https://172.31.17.11</code></td><td rowspan="2"><b>Pas d'adresse Tailscale :</b> on la joint par son adresse du VLAN, à travers l'OMV</td></tr><tr><td><b>Windows (RDP)</b></td><td><code>mstsc /v:172.31.17.12</code></td></tr></tbody></table></div>
+<h5 class="doc-h2">Connexions SSH (clé <code>sflix_lab</code>)
+</h5>
+<div class="doc-table"><table><thead><tr><th>VM</th><th>Commande</th></tr></thead><tbody><tr><td><b>OMV</b></td><td><code>ssh -i $env:USERPROFILE\.ssh\sflix_lab swann@172.31.17.10</code></td></tr><tr><td><b>Zabbix</b></td><td><code>ssh -i $env:USERPROFILE\.ssh\sflix_lab swann@172.31.17.11</code></td></tr></tbody></table></div>
+<h5 class="doc-h2">Plan réseau
+</h5>
+<div class="doc-table"><table><thead><tr><th>Élément</th><th>Adresse</th><th>Détail</th></tr></thead><tbody><tr><td><b>VLAN 17</b></td><td><code>172.31.17.0/24</code></td><td>sur <code>vmbr1</code></td></tr><tr><td><b>Passerelle</b></td><td><code>172.31.17.254</code></td><td></td></tr><tr><td><b>DNS</b></td><td><code>1.1.1.1</code></td><td></td></tr><tr><td><b>VM OMV</b></td><td><code>172.31.17.10</code></td><td>VM 103 <code>Projet-1-sflix-omv</code> · pve-3 · <code>100.83.187.67</code> sur Tailscale</td></tr><tr><td><b>VM Zabbix</b></td><td><code>172.31.17.11</code></td><td>VM 105 <code>Projet-1-sflix-zbx</code> · pve-2</td></tr><tr><td><b>VM Windows</b></td><td><code>172.31.17.12</code></td><td>VM 106 <code>Projet-1-sflix-win</code> · pve-1</td></tr></tbody></table></div>
+<aside class="doc-callout is-info"><p><b>Une seule machine a une adresse Tailscale : l'OMV</b> (<code>100.83.187.67</code>). Il annonce la route <code>172.31.17.0/24</code> : Tailscale fait passer par lui tout le trafic vers le VLAN 17. Zabbix et Windows n'ont donc pas d'adresse Tailscale, et ce n'est pas nécessaire : on garde leur adresse habituelle.</p>
+</aside>
+<aside class="doc-callout is-info"><p><b>Tailscale doit toujours être connecté</b>, même sur place au BTS : sans lui, le pare-feu des VM bloque l'accès. Seul Proxmox reste joignable.</p>
+</aside>
+          </div>
+        </article>
+      </div>
+      <!-- DOCS:END -->
+    </section>
+
+    <section class="section" id="autres">
+      <h2 class="section-title">Autres réalisations</h2>
+      <p class="section-lead">Les rapports de mes autres projets systèmes et réseaux, consultables et téléchargeables.</p>
+      <div data-docs="e6_autres"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/deck.js"></script>
+  <script src="assets/js/reader.js"></script>
+</body>
+</html>
