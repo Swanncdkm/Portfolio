@@ -17,7 +17,7 @@ window.SITE = {
   initiales: "SC",
   formation: "BTS SIO option SISR",
   promo: "2025 – 2027",
-  enRedaction: true, // badge « Site en cours de rédaction »
+  enRedaction: false, // badge « Site en cours de rédaction »
 
   entreprise: {
     role: "Alternance",
