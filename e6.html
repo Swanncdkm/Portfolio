@@ -553,7 +553,7 @@
             <nav class="doc-toc" aria-label="Sommaire du document">
               <details open>
                 <summary>Sommaire</summary>
-                <ol><li><a href="#lab-s1">Résumé exécutif</a></li><li><a href="#lab-s2"><span>1</span>Contexte et objectifs</a></li><li><a href="#lab-s3"><span>2</span>Architecture réalisée</a></li><li><a href="#lab-s4"><span>3</span>Réseau et accès</a></li><li><a href="#lab-s5"><span>4</span>Création des machines virtuelles</a></li><li><a href="#lab-s6"><span>5</span>Services du NAS</a></li><li><a href="#lab-s7"><span>6</span>Supervision avec Zabbix</a></li><li><a href="#lab-s8"><span>7</span>Durcissement</a></li><li><a href="#lab-s9"><span>8</span>La démonstration maîtresse</a></li><li><a href="#lab-s10"><span>9</span>Retour d'expérience</a></li><li><a href="#lab-s11"><span>10</span>Feuille de route</a></li><li><a href="#lab-s12"><span>11</span>Audit technique</a></li><li><a href="#lab-s13"><span>12</span>Évolutions demandées par le jury</a></li></ol>
+                <ol><li><a href="#lab-s1">Résumé exécutif</a></li><li><a href="#lab-s2"><span>1</span>Contexte et objectifs</a></li><li><a href="#lab-s3"><span>2</span>Architecture réalisée</a></li><li><a href="#lab-s4"><span>3</span>Réseau et accès</a></li><li><a href="#lab-s5"><span>4</span>Création des machines virtuelles</a></li><li><a href="#lab-s6"><span>5</span>Services du NAS</a></li><li><a href="#lab-s7"><span>6</span>Supervision avec Zabbix</a></li><li><a href="#lab-s8"><span>7</span>Durcissement</a></li><li><a href="#lab-s9"><span>8</span>La démonstration maîtresse</a></li><li><a href="#lab-s10"><span>9</span>Retour d'expérience</a></li><li><a href="#lab-s11"><span>10</span>Feuille de route</a></li><li><a href="#lab-s12"><span>11</span>Audit technique</a></li><li><a href="#lab-s13"><span>12</span>HTTPS et noms de domaine</a></li></ol>
               </details>
             </nav>
             <div class="doc-body">
@@ -584,7 +584,7 @@
 </p>
 </aside>
 <aside class="doc-callout is-info">
-<p><b>État du document (v3.6, 14/12/2026) —</b> la maquette est <b>fonctionnelle et testée</b> : 3 VM, RAID 5, SMB, Jellyfin, Zabbix, durcissement vérifié avec témoin et démonstration répétée. L'accès du jury passe par Tailscale, validé avec l'administrateur du réseau (§3.4). Nouveau : les services sont en <b>HTTPS par leur nom</b> (<code>omv.sflix.lab</code>…), à la demande du jury (chapitre 12). Le chapitre 11 présente l'audit de cette version.
+<p><b>État du document (v3.6, 14/12/2026) —</b> la maquette est <b>fonctionnelle et testée</b> : 3 VM, RAID 5, SMB, Jellyfin, Zabbix, durcissement vérifié avec témoin et démonstration répétée. L'accès du jury passe par Tailscale, validé avec l'administrateur du réseau (§3.4). Les services web sont en <b>HTTPS et appelés par leur nom</b> (<code>omv.sflix.lab</code>…), grâce à un reverse proxy et un DNS local (chapitre 12). Le chapitre 11 présente l'audit de cette version.
 </p>
 </aside>
 <h4 class="doc-h1" id="lab-s2"><span class="doc-num">1</span><span>Contexte et objectifs</span>
@@ -974,7 +974,7 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
 <h5 class="doc-h2">10.1 Reste à faire (au 14/12/2026)
 </h5>
 <div class="doc-table">
-<table><thead><tr><th>Point</th><th>Dépend de</th><th>Statut</th></tr></thead><tbody><tr><td><b>Accès du jury</b></td><td>Tailscale, validé avec l'admin</td><td class="s-ok">Fait</td></tr><tr><td><b>Bloc <code>10.77.0.0/16</code> libre sur le réseau</b></td><td>Réponse de l'admin</td><td class="s-mid">À confirmer</td></tr><tr><td><b>Comptes jury sur Zabbix, Jellyfin et Windows</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait, testés le 24/11</td></tr><tr><td><b>Fiche d'accès du jury</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait</td></tr><tr><td><b>Problématiques du jury A et B</b></td><td>HTTPS, noms de domaine</td><td class="s-ok">Fait (§12)</td></tr><tr><td><b>Problématique C : montage automatique du partage</b></td><td>Script central sur le NAS</td><td class="s-none">À faire</td></tr><tr><td><b>Actions de l'audit</b></td><td>Priorités du §11.2</td><td class="s-none">À faire</td></tr><tr><td><b>Migration vers Zabbix 8.0 LTS</b></td><td>Tests sur instantané</td><td class="s-none">À évaluer</td></tr><tr><td><b>Pilotes VirtIO pour Windows</b></td><td>Fenêtre de maintenance</td><td class="s-mid">Réseau fait (24/11) · disque à faire</td></tr></tbody>
+<table><thead><tr><th>Point</th><th>Dépend de</th><th>Statut</th></tr></thead><tbody><tr><td><b>Accès du jury</b></td><td>Tailscale, validé avec l'admin</td><td class="s-ok">Fait</td></tr><tr><td><b>Bloc <code>10.77.0.0/16</code> libre sur le réseau</b></td><td>Réponse de l'admin</td><td class="s-mid">À confirmer</td></tr><tr><td><b>Comptes jury sur Zabbix, Jellyfin et Windows</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait, testés le 24/11</td></tr><tr><td><b>Fiche d'accès du jury</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait</td></tr><tr><td><b>HTTPS et noms de domaine</b></td><td>Reverse proxy, DNS local</td><td class="s-ok">Fait (§12)</td></tr><tr><td><b>Montage automatique du partage</b></td><td>Script central sur le NAS</td><td class="s-none">À faire</td></tr><tr><td><b>Actions de l'audit</b></td><td>Priorités du §11.2</td><td class="s-none">À faire</td></tr><tr><td><b>Migration vers Zabbix 8.0 LTS</b></td><td>Tests sur instantané</td><td class="s-none">À évaluer</td></tr><tr><td><b>Pilotes VirtIO pour Windows</b></td><td>Fenêtre de maintenance</td><td class="s-mid">Réseau fait (24/11) · disque à faire</td></tr></tbody>
 </table>
 </div>
 <h5 class="doc-h2">10.2 Journal des décisions
@@ -1037,9 +1037,9 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
 <p><b>Méthode —</b> « Un échec de connexion ne prouve rien sans témoin : je teste une adresse interdite et une adresse autorisée. »
 </p>
 </aside>
-<h4 class="doc-h1" id="lab-s13"><span class="doc-num">12</span><span>Évolutions demandées par le jury</span>
+<h4 class="doc-h1" id="lab-s13"><span class="doc-num">12</span><span>HTTPS et noms de domaine</span>
 </h4>
-<p>Le formateur a posé deux problématiques sur la maquette : <b>A</b>, accéder à Jellyfin en HTTPS sur le port 443 et interdire le port HTTP ; <b>B</b>, remplacer les couples IP:port par des noms explicites. Elles ont été réalisées le 02/12/2026 ; le détail, commandes et captures, est dans la fiche <b>« Mise en place A et B »</b>.
+<p>Deux objectifs complètent la maquette : accéder à Jellyfin en <b>HTTPS sur le port 443</b>, en interdisant l'accès en clair, et remplacer les couples IP:port par des <b>noms explicites</b>. Ils ont été réalisés le 02/12/2026 ; le détail, commandes et captures, est dans la fiche de mise en place <b>« HTTPS et noms de domaine »</b>.
 </p>
 <h5 class="doc-h2">12.1 Les deux briques ajoutées sur l'OMV
 </h5>
@@ -1060,7 +1060,7 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
 </table>
 </div>
 <aside class="doc-callout is-warn">
-<p><b>Limites —</b> l'interface OMV reste joignable en direct sur <code>:8443</code> ; le DNS dépend de l'OMV ; l'autorité de certification s'installe poste par poste (une GPO le ferait en entreprise). La problématique <b>C</b>, montage automatique du partage, reste à réaliser.
+<p><b>Limites —</b> l'interface OMV reste joignable en direct sur <code>:8443</code> ; le DNS dépend de l'OMV ; l'autorité de certification s'installe poste par poste (une GPO le ferait en entreprise). Prochaine étape : le <b>montage automatique du partage</b> sur les postes.
 </p>
 </aside>
 <aside class="doc-callout is-info">
