@@ -184,6 +184,7 @@
           <span>Partages SMB3 + comptes</span>
           <span>Jellyfin (Docker) · films libres</span>
           <span>Passerelle Tailscale</span>
+          <span>HTTPS Caddy · DNS sflix.lab</span>
           <span>Agent Zabbix</span>
         </div>
         <div class="arch-disks">
@@ -196,7 +197,7 @@
       </div>
       <div class="arch-ports arch-detail">
         <span>Joignable par le tunnel :</span>
-        <span class="arch-tag is-gold">OMV web :8443</span><span class="arch-tag is-gold">Jellyfin :8096</span><span class="arch-tag is-gold">SMB :445</span><span class="arch-tag is-gold">SSH :22</span>
+        <span class="arch-tag is-gold">HTTPS :443 (Caddy)</span><span class="arch-tag is-gold">DNS :53</span><span class="arch-tag is-gold">SMB :445</span><span class="arch-tag is-gold">SSH :22</span>
       </div>
     </div>
     <div class="arch-sup"><b>↑</b> Zabbix supervise les VM : agents sur TCP 10050</div>
@@ -498,7 +499,7 @@
       <!-- DOCS:START (généré par _lab/build_lab.py) -->
       <div class="reader" data-reader>
         <div class="reader-tabs" role="tablist" aria-label="Documents du projet">
-          <button type="button" role="tab" id="tab-lab" aria-controls="doc-lab" aria-selected="true"><span class="reader-tab-num">01</span><span class="reader-tab-label">Dossier de maquette</span><span class="reader-tab-meta">22 p.</span></button>
+          <button type="button" role="tab" id="tab-lab" aria-controls="doc-lab" aria-selected="true"><span class="reader-tab-num">01</span><span class="reader-tab-label">Dossier de maquette</span><span class="reader-tab-meta">23 p.</span></button>
           <button type="button" role="tab" id="tab-schema" aria-controls="doc-schema" aria-selected="false" tabindex="-1"><span class="reader-tab-num">02</span><span class="reader-tab-label">Schéma d'architecture</span><span class="reader-tab-meta">1 p.</span></button>
           <button type="button" role="tab" id="tab-adresses" aria-controls="doc-adresses" aria-selected="false" tabindex="-1"><span class="reader-tab-num">03</span><span class="reader-tab-label">Adresses</span><span class="reader-tab-meta">1 p.</span></button>
         </div>
@@ -512,19 +513,19 @@
             <dl class="doc-meta-list">
               <div><dt>Auteur</dt><dd>Swann Couppé</dd></div>
               <div><dt>Formation</dt><dd>BTS SIO, option SISR</dd></div>
-              <div><dt>Version</dt><dd>v3.5 du 24 novembre 2026, document évolutif</dd></div>
+              <div><dt>Version</dt><dd>v3.6 du 14 décembre 2026, document évolutif</dd></div>
               <div><dt>Contexte</dt><dd>Conception et réalisation, sur la baie du BTS</dd></div>
             </dl>
             <div class="doc-actions">
               <a class="btn btn-primary btn-sm" href="documents/e6/E6-S-FLIX-Lab-Dossier-Swann-Couppe.pdf" download="E6-S-FLIX-Lab-Dossier-Swann-Couppe.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
-              <span class="doc-file">22 pages · 6,4 Mo</span>
+              <span class="doc-file">23 pages · 6,5 Mo</span>
             </div>
           </header>
           <div class="doc-layout">
             <nav class="doc-toc" aria-label="Sommaire du document">
               <details open>
                 <summary>Sommaire</summary>
-                <ol><li><a href="#lab-s1">Résumé exécutif</a></li><li><a href="#lab-s2"><span>1</span>Contexte et objectifs</a></li><li><a href="#lab-s3"><span>2</span>Architecture réalisée</a></li><li><a href="#lab-s4"><span>3</span>Réseau et accès</a></li><li><a href="#lab-s5"><span>4</span>Création des machines virtuelles</a></li><li><a href="#lab-s6"><span>5</span>Services du NAS</a></li><li><a href="#lab-s7"><span>6</span>Supervision avec Zabbix</a></li><li><a href="#lab-s8"><span>7</span>Durcissement</a></li><li><a href="#lab-s9"><span>8</span>La démonstration maîtresse</a></li><li><a href="#lab-s10"><span>9</span>Retour d'expérience</a></li><li><a href="#lab-s11"><span>10</span>Feuille de route</a></li><li><a href="#lab-s12"><span>11</span>Audit technique</a></li></ol>
+                <ol><li><a href="#lab-s1">Résumé exécutif</a></li><li><a href="#lab-s2"><span>1</span>Contexte et objectifs</a></li><li><a href="#lab-s3"><span>2</span>Architecture réalisée</a></li><li><a href="#lab-s4"><span>3</span>Réseau et accès</a></li><li><a href="#lab-s5"><span>4</span>Création des machines virtuelles</a></li><li><a href="#lab-s6"><span>5</span>Services du NAS</a></li><li><a href="#lab-s7"><span>6</span>Supervision avec Zabbix</a></li><li><a href="#lab-s8"><span>7</span>Durcissement</a></li><li><a href="#lab-s9"><span>8</span>La démonstration maîtresse</a></li><li><a href="#lab-s10"><span>9</span>Retour d'expérience</a></li><li><a href="#lab-s11"><span>10</span>Feuille de route</a></li><li><a href="#lab-s12"><span>11</span>Audit technique</a></li><li><a href="#lab-s13"><span>12</span>Évolutions demandées par le jury</a></li></ol>
               </details>
             </nav>
             <div class="doc-body">
@@ -555,7 +556,7 @@
 </p>
 </aside>
 <aside class="doc-callout is-info">
-<p><b>État du document (v3.5, 24/11/2026) —</b> la maquette est <b>fonctionnelle et testée</b> : 3 VM, RAID 5, SMB, Jellyfin, Zabbix, durcissement vérifié avec témoin et démonstration répétée. L'accès du jury passe par Tailscale, validé avec l'administrateur du réseau (§3.4). Le chapitre 11 présente l'audit de cette version.
+<p><b>État du document (v3.6, 14/12/2026) —</b> la maquette est <b>fonctionnelle et testée</b> : 3 VM, RAID 5, SMB, Jellyfin, Zabbix, durcissement vérifié avec témoin et démonstration répétée. L'accès du jury passe par Tailscale, validé avec l'administrateur du réseau (§3.4). Nouveau : les services sont en <b>HTTPS par leur nom</b> (<code>omv.sflix.lab</code>…), à la demande du jury (chapitre 12). Le chapitre 11 présente l'audit de cette version.
 </p>
 </aside>
 <h4 class="doc-h1" id="lab-s2"><span class="doc-num">1</span><span>Contexte et objectifs</span>
@@ -650,12 +651,12 @@
 <div class="arch-vm-head"><span><b>VM OMV : le NAS</b></span><span class="arch-mono">172.31.17.10 · pve-3 · OMV 8 · 2 vCPU · 2 Go</span>
 </div>
 <div class="arch-omv">
-<div class="arch-list"> <span>RAID 5 logiciel (mdadm)</span> <span>Partages SMB3 + comptes</span> <span>Jellyfin (Docker) · films libres</span> <span>Passerelle Tailscale</span> <span>Agent Zabbix</span>
+<div class="arch-list"> <span>RAID 5 logiciel (mdadm)</span> <span>Partages SMB3 + comptes</span> <span>Jellyfin (Docker) · films libres</span> <span>Passerelle Tailscale</span> <span>HTTPS Caddy · DNS sflix.lab</span> <span>Agent Zabbix</span>
 </div>
 <div class="arch-disks"> <span class="arch-disk"><span>Disque système</span><span class="arch-mono">20 Go</span></span> <span class="arch-disk is-raid"><span>RAID-D1</span><span class="arch-mono">10 Go</span></span> <span class="arch-disk is-raid"><span>RAID-D2</span><span class="arch-mono">10 Go</span></span> <span class="arch-disk is-raid"><span>RAID-D3</span><span class="arch-mono">10 Go</span></span> <span class="arch-raid"><b>RAID 5</b><span>20 Go utiles</span><span>tolère 1 panne</span></span>
 </div>
 </div>
-<div class="arch-ports arch-detail"> <span>Joignable par le tunnel :</span> <span class="arch-tag is-gold">OMV web :8443</span><span class="arch-tag is-gold">Jellyfin :8096</span><span class="arch-tag is-gold">SMB :445</span><span class="arch-tag is-gold">SSH :22</span>
+<div class="arch-ports arch-detail"> <span>Joignable par le tunnel :</span> <span class="arch-tag is-gold">HTTPS :443 (Caddy)</span><span class="arch-tag is-gold">DNS :53</span><span class="arch-tag is-gold">SMB :445</span><span class="arch-tag is-gold">SSH :22</span>
 </div>
 </div>
 <div class="arch-sup"><b>↑</b> Zabbix supervise les VM : agents sur TCP 10050
@@ -749,10 +750,10 @@
 </div>
 <h5 class="doc-h2">3.5 Services joignables
 </h5>
-<p>Le pare-feu filtre <b>par provenance</b> : sur le réseau du BTS, l'OMV et Zabbix n'acceptent que les autres VM de la maquette et Tailscale. Sur Windows, seule la règle du Bureau à distance est restreinte. Le trafic arrivant par Tailscale est relayé par l'OMV.
+<p>Le pare-feu filtre <b>par provenance</b> : sur le réseau du BTS, l'OMV et Zabbix n'acceptent que les autres VM de la maquette et Tailscale. Sur Windows, seule la règle du Bureau à distance est restreinte. Le trafic arrivant par Tailscale est relayé par l'OMV. Depuis le chapitre 12, les interfaces web passent par le <b>reverse proxy Caddy</b>, sur le port 443, par leur nom.
 </p>
 <div class="doc-table">
-<table><thead><tr><th>Service</th><th>Adresse</th><th>Port</th><th>Protection</th></tr></thead><tbody><tr><td><b>OMV web</b></td><td><code>172.31.17.10</code></td><td>TCP 8443</td><td>HTTPS, redirection forcée</td></tr><tr><td><b>Jellyfin</b></td><td><code>172.31.17.10</code></td><td>TCP 8096</td><td>Chiffré par le tunnel</td></tr><tr><td><b>Partages SMB</b></td><td><code>172.31.17.10</code></td><td>TCP 445</td><td>SMB3 minimum, chiffré</td></tr><tr><td><b>SSH OMV et Zabbix</b></td><td><code>.10</code> · <code>.11</code></td><td>TCP 22</td><td>Clé uniquement, sans root</td></tr><tr><td><b>Zabbix web</b></td><td><code>172.31.17.11</code></td><td>TCP 443</td><td>HTTPS, port 80 fermé</td></tr><tr><td><b>Windows</b></td><td><code>172.31.17.12</code></td><td>TCP 3389</td><td>RDP limité à <code>.10</code> et <code>.11</code></td></tr><tr><td><b>Agents Zabbix</b></td><td>Les 3 VM</td><td>TCP 10050</td><td>Serveur Zabbix uniquement (réglage de l'agent)</td></tr></tbody>
+<table><thead><tr><th>Service</th><th>Adresse</th><th>Port</th><th>Protection</th></tr></thead><tbody><tr><td><b>OMV web</b></td><td><code>omv.sflix.lab</code></td><td>TCP 443</td><td>HTTPS par Caddy (8443 en interne)</td></tr><tr><td><b>Jellyfin</b></td><td><code>jellyfin.sflix.lab</code></td><td>TCP 443</td><td>HTTPS par Caddy, 8096 fermé au réseau</td></tr><tr><td><b>DNS local</b></td><td><code>172.31.17.10</code></td><td>UDP/TCP 53</td><td>dnsmasq, domaine <code>sflix.lab</code></td></tr><tr><td><b>Partages SMB</b></td><td><code>172.31.17.10</code></td><td>TCP 445</td><td>SMB3 minimum, chiffré</td></tr><tr><td><b>SSH OMV et Zabbix</b></td><td><code>.10</code> · <code>.11</code></td><td>TCP 22</td><td>Clé uniquement, sans root</td></tr><tr><td><b>Zabbix web</b></td><td><code>zabbix.sflix.lab</code></td><td>TCP 443</td><td>HTTPS par Caddy, vers <code>.11</code></td></tr><tr><td><b>Windows</b></td><td><code>172.31.17.12</code></td><td>TCP 3389</td><td>RDP limité à <code>.10</code> et <code>.11</code></td></tr><tr><td><b>Agents Zabbix</b></td><td>Les 3 VM</td><td>TCP 10050</td><td>Serveur Zabbix uniquement (réglage de l'agent)</td></tr></tbody>
 </table>
 </div>
 <h5 class="doc-h2">3.6 Contrôle de collision
@@ -816,7 +817,7 @@
   <span class="k">jellyfin</span>:
     image: jellyfin/jellyfin:latest
     user: "994:100"             <span class="c"># compte dédié, groupe users</span>
-    ports: ["8096:8096"]
+    ports: ["127.0.0.1:8096:8096"]  <span class="c"># interne, derrière Caddy (§12)</span>
     volumes:
       - /opt/appdata/jellyfin/config:/config
       - /opt/appdata/jellyfin/cache:/cache
@@ -843,7 +844,7 @@
 <h5 class="doc-h2">6.2 Ce qui déclenche une alerte
 </h5>
 <div class="doc-table">
-<table><thead><tr><th>Alerte</th><th>Clé surveillée</th><th>Gravité</th></tr></thead><tbody><tr class="is-hi"><td><b>RAID md0 dégradé</b></td><td><code>sflix.raid.degraded</code> &gt; 0 et &lt; 99</td><td>High</td></tr><tr class="is-hi"><td><b>RAID md0 introuvable</b></td><td><code>sflix.raid.degraded</code> = 99, ou aucune donnée depuis 5 min</td><td>High</td></tr><tr><td><b>SMB arrêté</b></td><td><code>net.tcp.port[127.0.0.1,445]</code> = 0</td><td>High</td></tr><tr><td><b>Jellyfin arrêté</b></td><td><code>net.tcp.port[127.0.0.1,8096]</code> = 0</td><td>High</td></tr><tr><td><b>Tailscale arrêté</b></td><td><code>proc.num[tailscaled]</code> = 0</td><td>High</td></tr><tr><td><b>CPU, RAM, disques</b></td><td>Modèles Linux et Windows de Zabbix</td><td>Selon le modèle</td></tr></tbody>
+<table><thead><tr><th>Alerte</th><th>Clé surveillée</th><th>Gravité</th></tr></thead><tbody><tr class="is-hi"><td><b>RAID md0 dégradé</b></td><td><code>sflix.raid.degraded</code> &gt; 0 et &lt; 99</td><td>High</td></tr><tr class="is-hi"><td><b>RAID md0 introuvable</b></td><td><code>sflix.raid.degraded</code> = 99, ou aucune donnée depuis 5 min</td><td>High</td></tr><tr><td><b>SMB arrêté</b></td><td><code>net.tcp.port[127.0.0.1,445]</code> = 0</td><td>High</td></tr><tr><td><b>Jellyfin arrêté</b></td><td><code>net.tcp.port[127.0.0.1,8096]</code> = 0</td><td>High</td></tr><tr><td><b>Jellyfin HTTPS (Caddy) injoignable</b></td><td><code>net.tcp.port[172.31.17.10,443]</code> = 0</td><td>High</td></tr><tr><td><b>Tailscale arrêté</b></td><td><code>proc.num[tailscaled]</code> = 0</td><td>High</td></tr><tr><td><b>CPU, RAM, disques</b></td><td>Modèles Linux et Windows de Zabbix</td><td>Selon le modèle</td></tr></tbody>
 </table>
 </div>
 <p>L'état du RAID n'existe pas nativement : je l'ai ajouté à l'agent de l'OMV, en lisant directement le noyau.
@@ -858,7 +859,7 @@
 <h4 class="doc-h1" id="lab-s8"><span class="doc-num">7</span><span>Durcissement</span>
 </h4>
 <div class="doc-table">
-<table><thead><tr><th>Mesure</th><th>Réalisation</th><th>Vérification</th></tr></thead><tbody><tr><td><b>HTTPS</b></td><td>OMV sur le port 8443, redirection forcée. Zabbix sur le port 443, port 80 fermé</td><td class="s-ok">Testé</td></tr><tr><td><b>SSH par clé</b></td><td>Clé protégée par une phrase de passe. Mot de passe et connexion root refusés sur OMV et Zabbix</td><td class="s-ok">Refus constatés</td></tr><tr><td><b>Pare-feu des VM</b></td><td>OMV et Zabbix : Tailscale et les autres VM uniquement. Windows : RDP limité à l'OMV et à Zabbix</td><td class="s-ok">Testé sur les 3 VM, avec témoin</td></tr><tr><td><b>SMB</b></td><td>SMB3 minimum, chiffré, sans invité</td><td class="s-ok"><code>smbstatus</code></td></tr><tr><td><b>Jellyfin</b></td><td>Compte sans connexion, médias en lecture seule</td><td class="s-ok">Fonctionnel</td></tr><tr><td><b>Production</b></td><td>Étiquette <code>tag:lab</code> sur Tailscale</td><td class="s-ok">NAS injoignable</td></tr></tbody>
+<table><thead><tr><th>Mesure</th><th>Réalisation</th><th>Vérification</th></tr></thead><tbody><tr><td><b>HTTPS</b></td><td>Reverse proxy Caddy sur le port 443 pour l'OMV, Jellyfin et Zabbix, par leur nom. Jellyfin n'écoute plus qu'en interne (§12)</td><td class="s-ok">Testé</td></tr><tr><td><b>SSH par clé</b></td><td>Clé protégée par une phrase de passe. Mot de passe et connexion root refusés sur OMV et Zabbix</td><td class="s-ok">Refus constatés</td></tr><tr><td><b>Pare-feu des VM</b></td><td>OMV et Zabbix : Tailscale et les autres VM uniquement. Windows : RDP limité à l'OMV et à Zabbix</td><td class="s-ok">Testé sur les 3 VM, avec témoin</td></tr><tr><td><b>SMB</b></td><td>SMB3 minimum, chiffré, sans invité</td><td class="s-ok"><code>smbstatus</code></td></tr><tr><td><b>Jellyfin</b></td><td>Compte sans connexion, médias en lecture seule</td><td class="s-ok">Fonctionnel</td></tr><tr><td><b>Production</b></td><td>Étiquette <code>tag:lab</code> sur Tailscale</td><td class="s-ok">NAS injoignable</td></tr></tbody>
 </table>
 </div>
 <h5 class="doc-h2">Le pare-feu et Docker
@@ -942,16 +943,16 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
 </div>
 <h4 class="doc-h1" id="lab-s11"><span class="doc-num">10</span><span>Feuille de route</span>
 </h4>
-<h5 class="doc-h2">10.1 Reste à faire (au 24/11/2026)
+<h5 class="doc-h2">10.1 Reste à faire (au 14/12/2026)
 </h5>
 <div class="doc-table">
-<table><thead><tr><th>Point</th><th>Dépend de</th><th>Statut</th></tr></thead><tbody><tr><td><b>Accès du jury</b></td><td>Tailscale, validé avec l'admin</td><td class="s-ok">Fait</td></tr><tr><td><b>Bloc <code>10.77.0.0/16</code> libre sur le réseau</b></td><td>Réponse de l'admin</td><td class="s-mid">À confirmer</td></tr><tr><td><b>Comptes jury sur Zabbix, Jellyfin et Windows</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait, testés le 24/11</td></tr><tr><td><b>Fiche d'accès du jury</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait</td></tr><tr><td><b>Actions de l'audit</b></td><td>Priorités du §11.2</td><td class="s-none">À faire</td></tr><tr><td><b>Migration vers Zabbix 8.0 LTS</b></td><td>Tests sur instantané</td><td class="s-none">À évaluer</td></tr><tr><td><b>Pilotes VirtIO pour Windows</b></td><td>Fenêtre de maintenance</td><td class="s-mid">Réseau fait (24/11) · disque à faire</td></tr></tbody>
+<table><thead><tr><th>Point</th><th>Dépend de</th><th>Statut</th></tr></thead><tbody><tr><td><b>Accès du jury</b></td><td>Tailscale, validé avec l'admin</td><td class="s-ok">Fait</td></tr><tr><td><b>Bloc <code>10.77.0.0/16</code> libre sur le réseau</b></td><td>Réponse de l'admin</td><td class="s-mid">À confirmer</td></tr><tr><td><b>Comptes jury sur Zabbix, Jellyfin et Windows</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait, testés le 24/11</td></tr><tr><td><b>Fiche d'accès du jury</b></td><td>Mode d'accès choisi</td><td class="s-ok">Fait</td></tr><tr><td><b>Problématiques du jury A et B</b></td><td>HTTPS, noms de domaine</td><td class="s-ok">Fait (§12)</td></tr><tr><td><b>Problématique C : montage automatique du partage</b></td><td>Script central sur le NAS</td><td class="s-none">À faire</td></tr><tr><td><b>Actions de l'audit</b></td><td>Priorités du §11.2</td><td class="s-none">À faire</td></tr><tr><td><b>Migration vers Zabbix 8.0 LTS</b></td><td>Tests sur instantané</td><td class="s-none">À évaluer</td></tr><tr><td><b>Pilotes VirtIO pour Windows</b></td><td>Fenêtre de maintenance</td><td class="s-mid">Réseau fait (24/11) · disque à faire</td></tr></tbody>
 </table>
 </div>
 <h5 class="doc-h2">10.2 Journal des décisions
 </h5>
 <div class="doc-table">
-<table><thead><tr><th>Décision</th><th>Raison</th></tr></thead><tbody><tr><td><b>3 VM + mon PC, une VM par nœud</b></td><td>Strict nécessaire, supervision séparée de l'OMV</td></tr><tr><td><b>RAID 5 sur 3 disques de 10 Gio</b></td><td>Disques identiques, panne démontrable en direct</td></tr><tr><td><b>Films libres de droits</b></td><td>Aucune donnée personnelle, aucun problème de droits</td></tr><tr><td><b>Tailscale pour mon accès</b></td><td>Aucun port entrant, déjà maîtrisé en production</td></tr><tr><td><b>Étiquette <code>tag:lab</code></b></td><td>La maquette ne peut pas atteindre la production</td></tr><tr><td><b>Jury : mêmes droits, identités distinctes</b></td><td>Révocation après l'examen, traçabilité</td></tr><tr><td><b>Bloc réservé <code>10.77.0.0/16</code></b></td><td>Évite tout conflit avec les réseaux du BTS</td></tr><tr><td><b>Disque neuf branché à chaud</b></td><td>Geste réel de remplacement</td></tr><tr><td><b>Pare-feu limité à Tailscale et aux VM</b></td><td>Le réseau de la baie est partagé</td></tr><tr><td><b>Plages Docker dans un complément systemd</b></td><td>Le plugin réécrit <code>daemon.json</code></td></tr><tr><td><b>Films en 720p</b></td><td>2 vCPU, sans accélération matérielle</td></tr><tr><td><b>Pare-feu validé par un test avec témoin</b></td><td>Un échec seul ne prouve pas un blocage</td></tr><tr><td><b>Trigger <code>AppXSvc</code> désactivé</b></td><td>Service lancé à la demande : fausse alerte</td></tr><tr><td><b>Windows : 4 cœurs <code>host</code>, 8 Go</b></td><td>VM trop lente au minimum de Windows 11</td></tr><tr><td><b>VM préfixées « Projet-1- » dans Proxmox</b></td><td>Un second projet partage le cluster : aucune confusion possible</td></tr><tr><td><b>Code 99 si le RAID disparaît</b></td><td><code>nodata</code> seul ne réagit pas à une mesure en erreur</td></tr><tr><td><b>Carte réseau Windows en VirtIO</b></td><td>Plus fluide que l'E1000 émulée ; la configuration IP est reportée sur la nouvelle carte</td></tr></tbody>
+<table><thead><tr><th>Décision</th><th>Raison</th></tr></thead><tbody><tr><td><b>3 VM + mon PC, une VM par nœud</b></td><td>Strict nécessaire, supervision séparée de l'OMV</td></tr><tr><td><b>RAID 5 sur 3 disques de 10 Gio</b></td><td>Disques identiques, panne démontrable en direct</td></tr><tr><td><b>Films libres de droits</b></td><td>Aucune donnée personnelle, aucun problème de droits</td></tr><tr><td><b>Tailscale pour mon accès</b></td><td>Aucun port entrant, déjà maîtrisé en production</td></tr><tr><td><b>Étiquette <code>tag:lab</code></b></td><td>La maquette ne peut pas atteindre la production</td></tr><tr><td><b>Jury : mêmes droits, identités distinctes</b></td><td>Révocation après l'examen, traçabilité</td></tr><tr><td><b>Bloc réservé <code>10.77.0.0/16</code></b></td><td>Évite tout conflit avec les réseaux du BTS</td></tr><tr><td><b>Disque neuf branché à chaud</b></td><td>Geste réel de remplacement</td></tr><tr><td><b>Pare-feu limité à Tailscale et aux VM</b></td><td>Le réseau de la baie est partagé</td></tr><tr><td><b>Plages Docker dans un complément systemd</b></td><td>Le plugin réécrit <code>daemon.json</code></td></tr><tr><td><b>Films en 720p</b></td><td>2 vCPU, sans accélération matérielle</td></tr><tr><td><b>Pare-feu validé par un test avec témoin</b></td><td>Un échec seul ne prouve pas un blocage</td></tr><tr><td><b>Trigger <code>AppXSvc</code> désactivé</b></td><td>Service lancé à la demande : fausse alerte</td></tr><tr><td><b>Windows : 4 cœurs <code>host</code>, 8 Go</b></td><td>VM trop lente au minimum de Windows 11</td></tr><tr><td><b>VM préfixées « Projet-1- » dans Proxmox</b></td><td>Un second projet partage le cluster : aucune confusion possible</td></tr><tr><td><b>Code 99 si le RAID disparaît</b></td><td><code>nodata</code> seul ne réagit pas à une mesure en erreur</td></tr><tr><td><b>Carte réseau Windows en VirtIO</b></td><td>Plus fluide que l'E1000 émulée ; la configuration IP est reportée sur la nouvelle carte</td></tr><tr><td><b>Reverse proxy Caddy, DNS dnsmasq</b></td><td>HTTPS et noms sans port, en quelques lignes de configuration</td></tr></tbody>
 </table>
 </div>
 <h4 class="doc-h1" id="lab-s12"><span class="doc-num">11</span><span>Audit technique</span>
@@ -989,9 +990,9 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
 </li>
 <li><b>Traçabilité par compte.</b> Le trafic Tailscale arrive sur Zabbix et Windows avec l'adresse de l'OMV : ce sont les comptes qui distinguent les personnes, pas les adresses IP.
 </li>
-<li><b>Certificats auto-signés.</b> Le chiffrement est réel, mais le navigateur affiche un avertissement : à signaler au jury.
+<li><b>Autorité de certification interne.</b> Les certificats sont signés par l'autorité de Caddy : sans l'installer sur le poste, le navigateur affiche un avertissement. En entreprise, une GPO la diffuserait.
 </li>
-<li><b>Jellyfin en HTTP.</b> Il n'est chiffré que dans le tunnel : un accès par le réseau de la baie resterait en clair, d'où le pare-feu.
+<li><b>DNS sur l'OMV.</b> Si l'OMV tombe, la résolution des noms <code>sflix.lab</code> tombe aussi.
 </li>
 </ul>
 <h5 class="doc-h2">11.5 Points clés retenus
@@ -1008,6 +1009,36 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
 <p><b>Méthode —</b> « Un échec de connexion ne prouve rien sans témoin : je teste une adresse interdite et une adresse autorisée. »
 </p>
 </aside>
+<h4 class="doc-h1" id="lab-s13"><span class="doc-num">12</span><span>Évolutions demandées par le jury</span>
+</h4>
+<p>Le formateur a posé deux problématiques sur la maquette : <b>A</b>, accéder à Jellyfin en HTTPS sur le port 443 et interdire le port HTTP ; <b>B</b>, remplacer les couples IP:port par des noms explicites. Elles ont été réalisées le 02/12/2026 ; le détail, commandes et captures, est dans la fiche <b>« Mise en place A et B »</b>.
+</p>
+<h5 class="doc-h2">12.1 Les deux briques ajoutées sur l'OMV
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Brique</th><th>Rôle</th><th>Configuration</th></tr></thead><tbody><tr><td><b>Caddy (Docker)</b></td><td>Reverse proxy : HTTPS sur le port 443, aiguillage selon le nom demandé, certificats d'une autorité interne</td><td><code>/opt/caddy/Caddyfile</code></td></tr><tr><td><b>dnsmasq</b></td><td>DNS local : traduit les noms <code>sflix.lab</code>, transmet le reste à <code>1.1.1.1</code></td><td><code>/etc/dnsmasq.d/sflix.conf</code></td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">12.2 Avant / après
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Service</th><th>Avant</th><th>Après</th></tr></thead><tbody><tr><td><b>OMV</b></td><td><code>https://172.31.17.10:8443</code></td><td><code>https://omv.sflix.lab</code></td></tr><tr><td><b>Jellyfin</b></td><td><code>http://172.31.17.10:8096</code></td><td><code>https://jellyfin.sflix.lab</code></td></tr><tr><td><b>Zabbix</b></td><td><code>https://172.31.17.11</code></td><td><code>https://zabbix.sflix.lab</code></td></tr><tr><td><b>Partage SMB</b></td><td><code>\\172.31.17.10\Partage</code></td><td><code>\\omv.sflix.lab\Partage</code></td></tr></tbody>
+</table>
+</div>
+<h5 class="doc-h2">12.3 Ce qui a été fait et prouvé
+</h5>
+<div class="doc-table">
+<table><thead><tr><th>Mesure</th><th>Preuve</th></tr></thead><tbody><tr><td><b>Jellyfin limité à <code>127.0.0.1:8096</code></b></td><td class="s-ok">Depuis Windows : port 443 <code>True</code>, port 8096 <code>False</code></td></tr><tr><td><b>Alerte Zabbix sur le port 443</b></td><td class="s-ok"><code>docker stop caddy</code> : alerte High en moins d'une minute, résolue au redémarrage</td></tr><tr><td><b>Windows (VM 106) utilise le DNS <code>.10</code></b></td><td class="s-ok"><code>nslookup omv.sflix.lab</code> → <code>172.31.17.10</code></td></tr><tr><td><b>Split DNS Tailscale (<code>sflix.lab</code> → <code>.10</code>)</b></td><td class="s-ok">Les noms marchent aussi depuis mon PC, à distance</td></tr><tr><td><b>Autorité de Caddy installée sur les postes</b></td><td class="s-ok">Cadenas sans avertissement sur les 3 services</td></tr></tbody>
+</table>
+</div>
+<aside class="doc-callout is-warn">
+<p><b>Limites —</b> l'interface OMV reste joignable en direct sur <code>:8443</code> ; le DNS dépend de l'OMV ; l'autorité de certification s'installe poste par poste (une GPO le ferait en entreprise). La problématique <b>C</b>, montage automatique du partage, reste à réaliser.
+</p>
+</aside>
+<aside class="doc-callout is-info">
+<p><b>À retenir —</b> « Un reverse proxy chiffre tout sur le port 443 et aiguille chaque nom vers le bon service ; un DNS local traduit ces noms. Les services restent cachés derrière le proxy : les ports disparaissent des adresses. »
+</p>
+</aside>
               <p class="doc-end"><a href="#documents"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>Revenir aux onglets</a></p>
             </div>
           </div>
@@ -1015,7 +1046,7 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
 
         <article class="reader-panel" role="tabpanel" id="doc-schema" aria-labelledby="tab-schema" hidden>
           <header class="doc-cover">
-            <p class="doc-kicker">Schéma d'architecture · v3.2 du 23/11/2026</p>
+            <p class="doc-kicker">Schéma d'architecture · v3.3 du 14/12/2026</p>
             <h3 class="doc-title">Architecture de la maquette S-FLIX Lab</h3>
             <p class="doc-subtitle">3 VM sur la baie du BTS · données factices et comptes dédiés · accès depuis l'extérieur par Tailscale, sans port ouvert pour la maquette</p>
             <div class="doc-actions">
@@ -1058,6 +1089,7 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
           <span>Partages SMB3 + comptes</span>
           <span>Jellyfin (Docker) · films libres</span>
           <span>Passerelle Tailscale</span>
+          <span>HTTPS Caddy · DNS sflix.lab</span>
           <span>Agent Zabbix</span>
         </div>
         <div class="arch-disks">
@@ -1070,7 +1102,7 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
       </div>
       <div class="arch-ports arch-detail">
         <span>Joignable par le tunnel :</span>
-        <span class="arch-tag is-gold">OMV web :8443</span><span class="arch-tag is-gold">Jellyfin :8096</span><span class="arch-tag is-gold">SMB :445</span><span class="arch-tag is-gold">SSH :22</span>
+        <span class="arch-tag is-gold">HTTPS :443 (Caddy)</span><span class="arch-tag is-gold">DNS :53</span><span class="arch-tag is-gold">SMB :445</span><span class="arch-tag is-gold">SSH :22</span>
       </div>
     </div>
     <div class="arch-sup"><b>↑</b> Zabbix supervise les VM : agents sur TCP 10050</div>
@@ -1096,25 +1128,25 @@ iptables -I DOCKER-USER -i ens18 -j SFLIX-DOCKER   <span class="c"># idem pour D
 
         <article class="reader-panel" role="tabpanel" id="doc-adresses" aria-labelledby="tab-adresses" hidden>
           <header class="doc-cover">
-            <p class="doc-kicker">Fiche d'accès · 13/11/2026</p>
+            <p class="doc-kicker">Fiche d'accès · 14/12/2026</p>
             <h3 class="doc-title">S-FLIX Lab : les adresses</h3>
             <p class="doc-subtitle">Accès aux services, connexions SSH et plan réseau du VLAN 17 · aucun mot de passe sur cette fiche</p>
             <div class="doc-actions">
               <a class="btn btn-primary btn-sm" href="documents/e6/E6-S-FLIX-Lab-Adresses.pdf" download="E6-S-FLIX-Lab-Adresses.pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Télécharger le PDF</a>
-              <span class="doc-file">1 page · 223 Ko</span>
+              <span class="doc-file">1 page · 224 Ko</span>
             </div>
           </header>
           <div class="doc-body doc-sheet">
 
 <h5 class="doc-h2">Accès aux services
 </h5>
-<div class="doc-table"><table><thead><tr><th>Service</th><th>Adresse à utiliser</th><th>Remarque</th></tr></thead><tbody><tr><td><b>Proxmox</b></td><td>Sur place : <code>https://172.31.114.1:8006</code><br>À distance : <code>https://100.79.210.24:8006</code></td><td>Machine partagée par l'admin</td></tr><tr><td><b>OMV (web)</b></td><td><code>https://172.31.17.10:8443</code></td><td rowspan="3">Passe par l'OMV, qui a une adresse Tailscale à lui : <code>100.83.187.67</code></td></tr><tr><td><b>Jellyfin</b></td><td><code>http://172.31.17.10:8096</code></td></tr><tr><td><b>Partages SMB</b></td><td><code>\\172.31.17.10\Partage</code><br><code>\\172.31.17.10\Film</code><br><code>\\172.31.17.10\Series</code></td></tr><tr><td><b>Zabbix (web)</b></td><td><code>https://172.31.17.11</code></td><td rowspan="2"><b>Pas d'adresse Tailscale :</b> on la joint par son adresse du VLAN, à travers l'OMV</td></tr><tr><td><b>Windows (RDP)</b></td><td><code>mstsc /v:172.31.17.12</code></td></tr></tbody></table></div>
+<div class="doc-table"><table><thead><tr><th>Service</th><th>Adresse à utiliser</th><th>Remarque</th></tr></thead><tbody><tr><td><b>Proxmox</b></td><td>Sur place : <code>https://172.31.114.1:8006</code><br>À distance : <code>https://100.79.210.24:8006</code></td><td>Machine partagée par l'admin</td></tr><tr><td><b>OMV (web)</b></td><td><code>https://omv.sflix.lab</code></td><td rowspan="3">Passe par l'OMV, qui a une adresse Tailscale à lui : <code>100.83.187.67</code></td></tr><tr><td><b>Jellyfin</b></td><td><code>https://jellyfin.sflix.lab</code></td></tr><tr><td><b>Partages SMB</b></td><td><code>\\omv.sflix.lab\Partage</code><br><code>\\omv.sflix.lab\Film</code><br><code>\\omv.sflix.lab\Series</code></td></tr><tr><td><b>Zabbix (web)</b></td><td><code>https://zabbix.sflix.lab</code></td><td rowspan="2"><b>Pas d'adresse Tailscale :</b> on la joint par son adresse du VLAN, à travers l'OMV</td></tr><tr><td><b>Windows (RDP)</b></td><td><code>mstsc /v:172.31.17.12</code></td></tr></tbody></table></div>
 <h5 class="doc-h2">Connexions SSH (clé <code>sflix_lab</code>)
 </h5>
 <div class="doc-table"><table><thead><tr><th>VM</th><th>Commande</th></tr></thead><tbody><tr><td><b>OMV</b></td><td><code>ssh -i $env:USERPROFILE\.ssh\sflix_lab swann@172.31.17.10</code></td></tr><tr><td><b>Zabbix</b></td><td><code>ssh -i $env:USERPROFILE\.ssh\sflix_lab swann@172.31.17.11</code></td></tr></tbody></table></div>
 <h5 class="doc-h2">Plan réseau
 </h5>
-<div class="doc-table"><table><thead><tr><th>Élément</th><th>Adresse</th><th>Détail</th></tr></thead><tbody><tr><td><b>VLAN 17</b></td><td><code>172.31.17.0/24</code></td><td>sur <code>vmbr1</code></td></tr><tr><td><b>Passerelle</b></td><td><code>172.31.17.254</code></td><td></td></tr><tr><td><b>DNS</b></td><td><code>1.1.1.1</code></td><td></td></tr><tr><td><b>VM OMV</b></td><td><code>172.31.17.10</code></td><td>VM 103 <code>Projet-1-sflix-omv</code> · pve-3 · <code>100.83.187.67</code> sur Tailscale</td></tr><tr><td><b>VM Zabbix</b></td><td><code>172.31.17.11</code></td><td>VM 105 <code>Projet-1-sflix-zbx</code> · pve-2</td></tr><tr><td><b>VM Windows</b></td><td><code>172.31.17.12</code></td><td>VM 106 <code>Projet-1-sflix-win</code> · pve-1</td></tr></tbody></table></div>
+<div class="doc-table"><table><thead><tr><th>Élément</th><th>Adresse</th><th>Détail</th></tr></thead><tbody><tr><td><b>VLAN 17</b></td><td><code>172.31.17.0/24</code></td><td>sur <code>vmbr1</code></td></tr><tr><td><b>Passerelle</b></td><td><code>172.31.17.254</code></td><td></td></tr><tr><td><b>DNS</b></td><td><code>172.31.17.10</code></td><td>dnsmasq sur l'OMV, domaine <code>sflix.lab</code> (le reste part vers <code>1.1.1.1</code>)</td></tr><tr><td><b>VM OMV</b></td><td><code>172.31.17.10</code></td><td>VM 103 <code>Projet-1-sflix-omv</code> · pve-3 · <code>100.83.187.67</code> sur Tailscale</td></tr><tr><td><b>VM Zabbix</b></td><td><code>172.31.17.11</code></td><td>VM 105 <code>Projet-1-sflix-zbx</code> · pve-2</td></tr><tr><td><b>VM Windows</b></td><td><code>172.31.17.12</code></td><td>VM 106 <code>Projet-1-sflix-win</code> · pve-1</td></tr></tbody></table></div>
 <aside class="doc-callout is-info"><p><b>Une seule machine a une adresse Tailscale : l'OMV</b> (<code>100.83.187.67</code>). Il annonce la route <code>172.31.17.0/24</code> : Tailscale fait passer par lui tout le trafic vers le VLAN 17. Zabbix et Windows n'ont donc pas d'adresse Tailscale, et ce n'est pas nécessaire : on garde leur adresse habituelle.</p>
 </aside>
 <aside class="doc-callout is-info"><p><b>Tailscale doit toujours être connecté</b>, même sur place au BTS : sans lui, le pare-feu des VM bloque l'accès. Seul Proxmox reste joignable.</p>
