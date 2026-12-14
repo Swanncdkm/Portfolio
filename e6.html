@@ -306,7 +306,35 @@
             </div>
           </section>
 
-          <!-- 8 · La supervision -->
+          <!-- 8 · HTTPS et noms -->
+          <section class="slide" data-titre="Des services en HTTPS, appelés par leur nom" hidden>
+            <div>
+              <p class="sl-kicker">03 · Sécurité</p>
+              <h3 class="sl-title">Des services en HTTPS, appelés par leur nom</h3>
+              <p class="sl-sub">Plus d'adresse ni de port à retenir, et plus rien en clair</p>
+            </div>
+            <div class="sl-body">
+              <table class="sl-table is-compact">
+                <thead><tr><th scope="col">Service</th><th scope="col">Adresse et port</th><th scope="col" class="is-pick">Un nom, en HTTPS</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">OMV</th><td><code class="sl-mono">172.31.17.10:8443</code></td><td class="is-pick"><code class="sl-mono">omv.sflix.lab</code></td></tr>
+                  <tr><th scope="row">Jellyfin</th><td><code class="sl-mono">172.31.17.10:8096</code> (en clair)</td><td class="is-pick"><code class="sl-mono">jellyfin.sflix.lab</code></td></tr>
+                  <tr><th scope="row">Zabbix</th><td><code class="sl-mono">172.31.17.11</code></td><td class="is-pick"><code class="sl-mono">zabbix.sflix.lab</code></td></tr>
+                </tbody>
+              </table>
+              <div class="sl-row" style="grid-template-columns: 1fr 1fr 1.3fr; align-items: start">
+                <div class="sl-card"><p class="sl-h"><i data-ico="lock"></i>Caddy, en Docker</p><p class="sl-p">HTTPS sur le port 443, aiguillage selon le nom. Jellyfin n'écoute plus qu'en interne.</p></div>
+                <div class="sl-card"><p class="sl-h"><i data-ico="link"></i>dnsmasq</p><p class="sl-p">Les noms en <code class="sl-mono">sflix.lab</code>, sur place et à distance par Tailscale.</p></div>
+                <figure class="sl-shot is-wide"><figcaption>Le test : le port 443 répond, l'ancien port 8096 est refusé</figcaption><img src="assets/img/e6/https-ports.png" alt="Test-NetConnection : port 443 joignable (True), port 8096 refusé (False)"></figure>
+              </div>
+            </div>
+            <div class="slide-notes">
+              <p>Pour accéder aux services, je ne voulais ni adresses ni ports à retenir, ni Jellyfin qui passe en clair. J'ai donc ajouté deux briques sur le NAS. Caddy, un reverse proxy en Docker, reçoit tout en HTTPS sur le port 443 et envoie chaque demande vers le bon service selon le nom tapé. Jellyfin n'écoute plus qu'en interne : son ancien port est fermé, comme le montre ce test.</p>
+              <p>Et dnsmasq, un petit serveur DNS, traduit les noms en sflix.lab. On tape simplement jellyfin.sflix.lab, et on obtient un cadenas sans avertissement, sur place comme à distance grâce au DNS de Tailscale. Si Caddy s'arrête, Zabbix déclenche une alerte.</p>
+            </div>
+          </section>
+
+          <!-- 9 · La supervision -->
           <section class="slide" data-titre="La supervision avec Zabbix" hidden>
             <div>
               <p class="sl-kicker">04 · Supervision</p>
@@ -317,12 +345,12 @@
               <div class="sl-row" style="grid-template-columns: auto 1fr; align-items: center; gap: 3.5em">
                 <div class="sl-stats" style="grid-template-columns: repeat(2, auto)">
                   <div class="sl-stat"><b>3</b><span>machines surveillées</span></div>
-                  <div class="sl-stat"><b>5</b><span>alertes High</span></div>
+                  <div class="sl-stat"><b>6</b><span>alertes High</span></div>
                 </div>
                 <div class="sl-chips is-row">
                   <span class="sl-chip"><i data-ico="database"></i>RAID dégradé ou disparu</span>
                   <span class="sl-chip"><i data-ico="cloud"></i>SMB arrêté</span>
-                  <span class="sl-chip"><i data-ico="monitor"></i>Jellyfin arrêté</span>
+                  <span class="sl-chip"><i data-ico="monitor"></i>Jellyfin ou HTTPS arrêté</span>
                   <span class="sl-chip"><i data-ico="link"></i>Tailscale arrêté</span>
                 </div>
               </div>
@@ -334,7 +362,7 @@
             </div>
           </section>
 
-          <!-- 9 · La démonstration -->
+          <!-- 10 · La démonstration -->
           <section class="slide" data-titre="La démonstration : une panne en direct" hidden>
             <div>
               <p class="sl-kicker">04 · Démonstration</p>
@@ -364,7 +392,7 @@
             </div>
           </section>
 
-          <!-- 10 · Veille -->
+          <!-- 11 · Veille -->
           <section class="slide" data-titre="Veille technologique" hidden>
             <div>
               <p class="sl-kicker">05 · Veille</p>
@@ -394,7 +422,7 @@
             </div>
           </section>
 
-          <!-- 11 · Bilan -->
+          <!-- 12 · Bilan -->
           <section class="slide" data-titre="Bilan" hidden>
             <div>
               <p class="sl-kicker">05 · Bilan</p>
@@ -436,7 +464,7 @@
             </div>
           </section>
 
-          <!-- 12 · Conclusion -->
+          <!-- 13 · Conclusion -->
           <section class="slide slide-cover" data-titre="Merci de votre écoute" hidden>
             <div class="sl-cover">
               <div>
